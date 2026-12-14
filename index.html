@@ -4,6 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>نقاط مبيعات فاكتيف</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#F6F1E7">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="نقاط فاكتيف">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <meta name="claude:search" content="صفحة تجريبية لنظام نقاط مبيعات يومي لفريق مبيعات بتصميم هادي وفخم بألوان أوف وايت وأسود وبرتقالي. الموظف يكتب رقم العميل، ويختار الباقة من بطاقات مثل بطاقات العضوية (فضية، ذهبية، ماسية، سودا ملكية)، ويعبي تفاصيل الاشتراك، وتنحسب نقاطه وكم باقي على هدفه للحد الأدنى والتارقت. فيها ترتيبه بين الفريق، ولوحة صدارة، وملخص أسبوعي وشارات.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Almarai:wght@400;700;800&display=swap" rel="stylesheet">
@@ -14,7 +22,7 @@
    COLOUR and TYPE: ألوان فاكتيف: أوف وايت، أسود، برتقالي بقلة · Almarai
    LAYOUT: عمود واحد، مسافات واسعة، خطوط رفيعة */
 :root{--burnt:#C4521A;--cream:#FFF7EE;--sand:#EFE6D6;color-scheme:light;--bg:#F6F1E7;--ink:#111111;--sub:#6B655A;--line:#E8E0CF;--soft:#FCE6D6;--acc:#F26A1B;--surf:rgba(255,255,255,.6)}
-*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}body.is-live .demoOnly{display:none!important}#liveLoad{position:fixed;inset:0;z-index:20;background:rgba(246,241,231,.92);display:flex;align-items:center;justify-content:center}#liveLoad>div{display:flex;flex-direction:column;align-items:center;gap:14px;font-size:15px;text-align:center;padding:24px}#liveLoad .lsp{width:34px;height:34px;border-radius:50%;border:3px solid #F2D9C4;border-top-color:#F26A1B;animation:lspin .8s linear infinite}@keyframes lspin{to{transform:rotate(360deg)}}#liveRetry{height:44px;padding:0 18px;border-radius:999px;border:0;background:#111;color:#fff;font:800 14px 'Almarai',system-ui,sans-serif}#liveMsg{position:fixed;left:50%;bottom:96px;z-index:21;transform:translate(-50%,30px);opacity:0;transition:.3s;background:#111;color:#fff;padding:10px 16px;border-radius:999px;font-size:13.5px;pointer-events:none;max-width:90vw;text-align:center}#liveMsg.on{opacity:1;transform:translate(-50%,0)}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}.inst{margin-top:14px;border:1px solid var(--line);background:#FCE6D6;border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:10px;text-align:right}.inst .ih{display:flex;align-items:center;gap:12px}.inst .it{display:flex;flex-direction:column;gap:3px}.inst .it b{font-size:15.5px}.inst .it small{font-size:13px;color:var(--sub);line-height:1.5}#instGo{height:46px;border:0;border-radius:999px;background:var(--acc);color:#fff;font:800 15px 'Almarai',system-ui,sans-serif}.inst ol{margin:0;padding:0 20px 0 0;display:flex;flex-direction:column;gap:6px;font-size:14px;line-height:1.6}.inst .in{margin:0;font-size:12.5px;color:var(--sub)}body.is-live .demoOnly{display:none!important}#liveLoad{position:fixed;inset:0;z-index:20;background:rgba(246,241,231,.92);display:flex;align-items:center;justify-content:center}#liveLoad>div{display:flex;flex-direction:column;align-items:center;gap:14px;font-size:15px;text-align:center;padding:24px}#liveLoad .lsp{width:34px;height:34px;border-radius:50%;border:3px solid #F2D9C4;border-top-color:#F26A1B;animation:lspin .8s linear infinite}@keyframes lspin{to{transform:rotate(360deg)}}#liveRetry{height:44px;padding:0 18px;border-radius:999px;border:0;background:#111;color:#fff;font:800 14px 'Almarai',system-ui,sans-serif}#liveMsg{position:fixed;left:50%;bottom:96px;z-index:21;transform:translate(-50%,30px);opacity:0;transition:.3s;background:#111;color:#fff;padding:10px 16px;border-radius:999px;font-size:13.5px;pointer-events:none;max-width:90vw;text-align:center}#liveMsg.on{opacity:1;transform:translate(-50%,0)}
 body{margin:0;background:radial-gradient(rgba(107,101,90,.14) 1px,transparent 1.4px) 0 0/18px 18px,var(--bg);color:var(--ink);font:16px/1.6 'Almarai',system-ui,sans-serif;overflow-x:clip;min-height:100vh;-webkit-font-smoothing:antialiased}
 button{font:inherit;color:inherit;cursor:pointer}
 button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
@@ -130,7 +138,12 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
 <p class="eyebrow" style="margin:2px 0 0;font-size:15px;text-align:center">اختر اسمك مرة وحدة بس، والموقع بيتذكرك</p>
 <div class="names" id="names"></div>
 <button type="button" class="nm2 vw" id="goView" style="--d:.5s;margin-top:10px"><span class="av" style="background:var(--acc)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></span><span class="tx"><b>صفحة الإدارة</b><span class="sh" style="white-space:normal">للإدارة بس، فيها النتائج ومهام الموظفين، وتحتاج كلمة سر</span></span><span class="go"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></span></button>
-<p class="eyebrow" style="margin:16px 0 0;padding-top:14px;border-top:1px solid var(--line);text-align:center">نسخة تجريبية للعرض: الأسماء والأرقام تجريبية، والتسجيلات ما تنحفظ.</p></div>
+<div id="inst" class="inst" hidden><div class="ih"><svg width="46" height="46" viewBox="0 0 512 512" aria-hidden="true" style="border-radius:12px;flex:none"><rect width="512" height="512" fill="#111"/><g transform="translate(256 268)"><rect x="-118" y="10" width="62" height="86" rx="16" fill="#FCE6D6"/><rect x="-31" y="-46" width="62" height="142" rx="16" fill="#F6A06A"/><rect x="56" y="-102" width="62" height="198" rx="16" fill="#F26A1B"/><path transform="translate(87 -150)" d="M0 -34 L9.5 -11 L34 -10 L15 5.5 L21.5 30 L0 16.5 L-21.5 30 L-15 5.5 L-34 -10 L-9.5 -11 Z" fill="#F26A1B"/></g></svg><div class="it"><b>ثبّت الأداة على تلفونك</b><small>تفتح مثل التطبيق من الشاشة الرئيسية، وعلى حسابك على طول</small></div></div>
+<button type="button" id="instGo" hidden>ثبّتها الحين</button>
+<ol id="instIos" hidden><li>اضغط زر <b>المشاركة</b> بسفاري (المربع اللي طالع منه سهم)</li><li>انزل واختار <b>«إضافة إلى الشاشة الرئيسية»</b></li><li>اضغط <b>«إضافة»</b>، وافتح الأداة من أيقونتها</li></ol>
+<ol id="instAnd" hidden><li>افتح قائمة كروم <b>⋮</b> فوق</li><li>اختار <b>«تثبيت التطبيق»</b> أو <b>«إضافة إلى الشاشة الرئيسية»</b></li><li>افتح الأداة من أيقونتها</li></ol>
+<p class="in">بعد التثبيت، ادخل برمزك مرة وحدة من داخل الأداة.</p></div>
+<p class="eyebrow demoOnly" style="margin:16px 0 0;padding-top:14px;border-top:1px solid var(--line);text-align:center">نسخة تجريبية للعرض: الأسماء والأرقام تجريبية، والتسجيلات ما تنحفظ.</p></div>
 </section>
 
 <div id="app" hidden>
@@ -1654,9 +1667,9 @@ async function boot(){if(!LIVE){render();maybeShift();return}
 async function pinLive(v){const el=$('pinIn'),id=S.pinFor;$('pinErr').hidden=true;$('pinErr').textContent='الرمز غلط، جرب مرة ثانية';
   try{const r=await api('login',{id,pin:v});
     if(r&&r.ok){TOKEN=r.tk;try{localStorage.setItem(TKK,TOKEN);localStorage.setItem(AUTHK+id,'1')}catch(e){}$('pin').hidden=true;buzz(12);showLoad(true);try{await loadAll()}catch(e){}showLoad(false);enterAs(id);return}
-    if(r&&r.err==='no_pin')$('pinErr').textContent='ما انحط لك رمز للحين، كلم أحمد العلي'}catch(e){$('pinErr').textContent='تعذر الاتصال، تأكد من الإنترنت'}
+    if(r&&r.err==='no_pin')$('pinErr').textContent='ما انحط لك رمز للحين، كلم أحمد العلي';if(r&&r.err==='locked')$('pinErr').textContent='محاولات غلط كثير. جرب بعد ربع ساعة أو كلم أحمد العلي'}catch(e){$('pinErr').textContent='تعذر الاتصال، تأكد من الإنترنت'}
   const b=$('pinBx');b.classList.remove('bad');void b.offsetWidth;b.classList.add('bad');$('pinErr').hidden=false;buzz([30,40,30]);setTimeout(()=>{el.value='';pinDots()},350)}
-async function pwLive(v){try{const r=await api('login',{role:'admin',pw:v});
+async function pwLive(v){$('pwErr').textContent='كلمة السر غلط، جرب مرة ثانية';try{const r=await api('login',{role:'admin',pw:v});if(r&&r.err==='locked')$('pwErr').textContent='محاولات غلط كثير. جرب بعد ربع ساعة';
     if(r&&r.ok){TOKEN=r.tk;try{localStorage.setItem(TKK,TOKEN);localStorage.setItem(KEY,'viewer')}catch(e){}$('pw').hidden=true;S.me='viewer';showLoad(true);try{await loadAll()}catch(e){}showLoad(false);render();window.scrollTo(0,0);return}}catch(e){}
   $('pwErr').hidden=false;const i=$('pwIn');i.classList.remove('shake');void i.offsetWidth;i.classList.add('shake')}
 function openDet(){S.d={platform:null,type:null,hes:null,extra:[]};$('dHesOther').value='';$('dNotes').value='';$('dWin').value='';renderDet();$('det').hidden=false;$('detForm').scrollTop=0}
@@ -1778,6 +1791,14 @@ $('phIn').addEventListener('change',()=>{const f=$('phIn').files&&$('phIn').file
   im.onerror=()=>URL.revokeObjectURL(url);im.src=url});
 $('detForm').addEventListener('submit',ev=>{ev.preventDefault();const m=missing();if(m.length){$('detMiss').textContent='لازم تعبي: '+m.join('، ');$('detMiss').style.color='var(--ink)';return}$('det').hidden=true;submit()});
 $('form').addEventListener('submit',ev=>{ev.preventDefault();$('client').blur();if($('client').value.trim()){$('warn').textContent='اختر الباقة تحت';$('warn').hidden=false}});
+// ===== تثبيت الأداة على التلفون =====
+if(LIVE&&'serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+(()=>{if(!LIVE)return;const st=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone;if(st)return;
+  const box=$('inst'),ios=/iPhone|iPad|iPod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);let ev=null;
+  box.hidden=false;$(ios?'instIos':'instAnd').hidden=false;
+  addEventListener('beforeinstallprompt',e=>{e.preventDefault();ev=e;$('instGo').hidden=false;$('instAnd').hidden=true});
+  $('instGo').addEventListener('click',async()=>{if(!ev)return;ev.prompt();try{const r=await ev.userChoice;if(r.outcome==='accepted')box.hidden=true}catch(e){}ev=null;$('instGo').hidden=true});
+  addEventListener('appinstalled',()=>{box.hidden=true})})();
 boot();
 }
 </script>
