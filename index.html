@@ -301,6 +301,7 @@ body.mgrm .avx{background:#2A303B;color:var(--di)}
 .dlive i{width:7px;height:7px;border-radius:50%;background:var(--dgood);animation:dpl 2s ease-in-out infinite}
 @keyframes dpl{50%{box-shadow:0 0 0 4px rgba(83,197,86,.18)}}
 .dbtn{height:38px;padding:0 14px;border-radius:999px;border:1px solid var(--dl);background:var(--dc2);color:var(--di);font:800 13px 'Almarai',system-ui,sans-serif;cursor:pointer}
+.dsml{display:flex;flex-direction:column;gap:8px}.dsmr{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;background:var(--dc2);font-size:13.5px;line-height:1.55}.dsmr time{flex:none;font-weight:800;font-size:15px;min-width:62px}.dsmr span{flex:1}.dsmr b{font-weight:800}.dsmr .bad{color:#FF8A7A;font-weight:800}.dsmr .ok{color:#7EE2A8;font-weight:800}
 .dcard{background:var(--dc);border:1px solid var(--dl);border-radius:20px;padding:16px;display:flex;flex-direction:column;gap:14px;min-width:0}
 .dch{display:flex;align-items:center;gap:10px}
 .dch .dico{width:34px;height:34px;border-radius:10px;background:var(--dc2);display:flex;align-items:center;justify-content:center;color:var(--ds);flex:none}
@@ -476,6 +477,7 @@ body.mgrm .avx{background:#2A303B;color:var(--di)}
 <div class="dseg" id="dPer" role="tablist" aria-label="الفترة"><button type="button" role="tab" data-per="day" aria-selected="true">اليوم</button><button type="button" role="tab" data-per="week" aria-selected="false">هالأسبوع</button><button type="button" role="tab" data-per="month" aria-selected="false">هالشهر</button></div>
 <div class="dgrid">
 <div class="dkpi hero" id="k1" data-s="sum"></div><div class="dkpi" id="k2" data-s="sum"></div><div class="dkpi" id="k3" data-s="sum"></div><div class="dkpi" id="k4" data-s="sum"></div>
+<div class="dcard s12" data-s="sum" id="dSamC"><div class="dch"><span class="dico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 6.5 12 13l8.5-6.5"/></svg></span><div><b>إيميل سامر اليوم</b><small>متى وصل كل إيميل بالضبط، ومين تواصل مع الأسماء وبعد كم دقيقة</small></div></div><div id="dSamL" class="dsml"></div></div>
 <div class="dcard s8" data-s="sum"><div class="dch"><span class="dico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16"/><path d="M4 16l5-5 4 3 7-8"/></svg></span><div><b id="dMainT"></b><small id="dMainS"></small></div><button type="button" class="dtg" data-tv="main" aria-pressed="false">جدول</button></div><div class="plot" id="dMain"></div><div class="dleg" id="dMainL"></div></div>
 <div class="dcard s4" data-s="sum"><div class="dch"><span class="dico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.6"/><path d="M17 14c2.5 0 4.5 2 4.5 4.5"/></svg></span><div><b>مساهمة كل موظف</b><small>نصيب كل واحد من نقاط الفريق</small></div></div><div class="dsg" id="dShare"></div><div class="dsl" id="dShareL"></div></div>
 <div class="dcard s12" data-s="emp"><div class="dch"><span class="dico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18M3 12h18M3 19h18"/><path d="M8 5v14"/></svg></span><div><b>أداء الموظفين</b><small id="dEmpS"></small></div></div><div class="ehd"><span>الموظف</span><span>النقاط</span><span>الاشتراكات</span><span>نقاط لكل اشتراك</span><span>نقاط لكل ساعة</span><span>المهام</span><span>الهدف الشخصي</span><span id="dSpkH"></span></div><div class="etb" id="dEmp"></div></div>
@@ -1397,9 +1399,9 @@ function renderFriday(){const d=new Date(),fri=new Date(d);fri.setDate(d.getDate
   const dp=[];for(let j=WB;j>=1;j--)dp.push(dpts(DHj(j)));dp.push(total());let last=0;for(let j=WB+7;j>WB;j--)last+=dpts(DHj(j));const wk=dp.reduce((a,b)=>a+b,0);const okd=dp.filter(x=>x>=GT[0]).length;
   const sams=[];for(let j=WB;j>=1;j--)sams.push(DHj(j).sam);if(S.sam.by&&S.sam.doneAt)sams.push(Math.round((S.sam.doneAt-S.sam.at)/6e4));
   const wkL=S.leads.filter(x=>dKey(x.t)>=dKey(fri)),lc=(id,k)=>wkL.filter(x=>x.emp===id&&x.kind===k).length;
-  const L=['أرقام الأسبوع (من الجمعة '+fd(fri)+' إلى الخميس '+fd(thu)+')','','الفريق: '+pw(wk)+' (الأسبوع اللي طاف '+last+') · وصلنا الحد الأدنى '+okd+' من '+dp.length+' أيام'+(sams.length?' · التواصل بعد إيميل سامر خلال '+Math.round(sams.reduce((a,b)=>a+b,0)/sams.length)+' دقيقة بالمتوسط':''),''];
+  const L=['أرقام الأسبوع (من الجمعة '+fd(fri)+' إلى الخميس '+fd(thu)+')','','مر من الأسبوع '+(dp.length===1?'يوم واحد (اليوم الجمعة)':dp.length===2?'يومين (الجمعة واليوم)':dp.length===7?'7 أيام (الأسبوع كامل)':dp.length+' أيام (من الجمعة لين اليوم)'),'','الفريق: '+pw(wk)+' (الأسبوع اللي طاف '+last+') · وصلنا الحد الأدنى '+okd+' من '+dp.length+' أيام'+(sams.length?' · التواصل بعد إيميل سامر خلال '+Math.round(sams.reduce((a,b)=>a+b,0)/sams.length)+' دقيقة بالمتوسط':''),''];
   EM.forEach(e=>{const w=WK[e.id],today=S.entries.filter(x=>has(x,e.id)),cl=w.cl+today.length,v=w.v+today.filter(x=>x.pkg==='vvip').length,days=w.days+(tasksDone(e.id)>=TK.length?1:0);
-    L.push(e.name+': '+cntC(cl)+(v?' (منها '+v+' VVIP)':'')+' · '+pw(weekOf(e))+' · عربون '+lc(e.id,'dep')+' · مواعيد متابعة '+lc(e.id,'fu')+' · خلّص كل مهامه '+days+' من '+dp.length+' أيام')});
+    L.push(e.name+': '+cntC(cl)+(v?' (منها '+v+' VVIP)':'')+' · '+pw(weekOf(e))+' · عربون '+lc(e.id,'dep')+' · مواعيد متابعة '+lc(e.id,'fu')+' · خلّص كل مهامه '+days+' من '+dp.length+' أيام لين اليوم')});
   $('frT').value=L.join('\n')}
 
 // ===== لوحة الإدارة =====
@@ -1437,6 +1439,7 @@ function agg(days){const E={},TM={s3:0,s6:0,m3:0,m6:0,m12:0,vvip:0};let p=0,n=0;
     EM.forEach(e=>{const o=E[e.id],t=d.tk[e.id]||0;o.hrs+=Math.max(0,Math.min(H,e.h[1])-e.h[0]);o.daily.push(dp[e.id]);if(dp[e.id]>=GP()[0])o.ok++;o.tk+=t;o.tkN+=TK.length;if(t>=TK.length)o.full++});
     daily.push(dt)});
   return {E,p,n,daily,TM}}
+const TOOL_START='2026-12-15'; // أول يوم استخدام للأداة
 let AVG28=DH.slice(-28).reduce((a,d)=>a+dpts(d),0)/28;
 let FR=(()=>{const a=[];for(let H=0;H<=24;H++){let s=0,c=0;DH.slice(-28).forEach(d=>{const t=dpts(d);if(t){s+=cumAt(d.c,H)/t;c++}});a.push(c?s/c:0)}a[24]=1;return a})();
 const fracAt=h=>{h=Math.max(0,Math.min(24,h));const i=Math.floor(h),f=h-i;return i>=24?1:FR[i]*(1-f)+FR[i+1]*f};
@@ -1497,8 +1500,11 @@ function renderKPIs(per,C,P,cur,prv){const cmp=CMP[per],N=cur.length,T=cur[N-1].
   const per_=per==='day'?'اليوم':per==='week'?'هالأسبوع':'هالشهر';
   let k1=`<span class="dkl">نقاط الفريق ${per_}</span><div class="dkv"><b>${C.p}</b><small>${per==='day'?'من التارقت '+GT[1]:'معدل '+(C.p/N).toFixed(1)+' باليوم'}</small></div>`;
   if(per==='day'){const f=v=>(Math.min(1,v/GT[2])*100).toFixed(1);k1+=`<div class="dmtr" role="img" aria-label="${C.p} من ${GT[2]}"><i style="width:${f(C.p)}%"></i><s style="right:${f(GT[0])}%"></s><s style="right:${f(GT[1])}%"></s></div><div class="dmtl"><span style="right:${f(GT[0])}%">${GT[0]}</span><span style="right:${f(GT[1])}%">${GT[1]}</span><span style="right:96%">${GT[2]}</span></div>`}
-  if(LIVE&&S.teamFile!=null){const off=cur.reduce((a,d)=>a+(d.today?S.teamFile:((S.teamDays||{})[dKey(d.d)]||0)),0);k1+=`<div class="dkd">الرسمي بملف النقاط: <b style="color:#F7A06A">${off}</b> · المسجّل فوق من الأداة</div>`}
-  k1+=`<div class="dkd">${dchip(C.p-P.p)}${cmp}</div>`+spark(sTeam,'#EEF0F3');
+  if(LIVE&&S.teamFile!=null){const offD=cur.map(d=>d.today?S.teamFile:((S.teamDays||{})[dKey(d.d)]||0)),off=offD.reduce((a,b)=>a+b,0),pre=dKey(cur[0].d)<TOOL_START,f=v=>(Math.min(1,v/GT[2])*100).toFixed(1);
+    k1=`<span class="dkl">نقاط الفريق ${per_} · الرسمي من ملف النقاط</span><div class="dkv"><b>${off}</b><small>${per==='day'?'من التارقت '+GT[1]:'معدل '+(off/N).toFixed(1)+' باليوم'}</small></div>`;
+    if(per==='day')k1+=`<div class="dmtr" role="img" aria-label="${off} من ${GT[2]}"><i style="width:${f(off)}%"></i><s style="right:${f(GT[0])}%"></s><s style="right:${f(GT[1])}%"></s></div><div class="dmtl"><span style="right:${f(GT[0])}%">${GT[0]}</span><span style="right:${f(GT[1])}%">${GT[1]}</span><span style="right:96%">${GT[2]}</span></div>`;
+    k1+=`<div class="dkd">المسجّل بالأداة: <b style="color:#F7A06A">${C.p}</b>${off>C.p?' · الفرق '+(off-C.p)+' '+lbl(off-C.p)+' ما انسجلت بالأداة':''}</div>`+(pre?`<div class="dkd">بدينا نستخدم الأداة يوم ${dLong(new Date(TOOL_START+'T12:00:00'))}، فاللي قبله موجود بملف النقاط بس، وما تحسبه الأداة</div>`:'')+(per==='day'?'':spark(offD,'#EEF0F3'))}
+  else k1+=`<div class="dkd">${dchip(C.p-P.p)}${cmp}</div>`+spark(sTeam,'#EEF0F3');
   $('k1').innerHTML=k1;
   $('k2').innerHTML=`<span class="dkl">الاشتراكات</span><div class="dkv"><b>${C.n}</b>${per!=='day'?`<small>معدل ${(C.n/N).toFixed(1)} باليوم</small>`:''}</div><div class="dkd">${dchip(C.n-P.n)}${cmp}</div>`+spark(sN,'#EEF0F3');
   {const sm=D=>{const v=D.map(d=>d.sam).filter(x=>x!=null);return v.length?Math.round(v.reduce((x,y)=>x+y,0)/v.length):null},a=sm(cur),b=sm(prv),k=a==null?null:a<=15?'good':a<=30?'serious':'critical';
@@ -1543,6 +1549,9 @@ function renderHeat(per,cur){const HRS=[...Array(15)].map((_,i)=>9+i);let rows;
   $('dHeatL').innerHTML='قليل<span>'+HEAT.map(c=>`<i style="background:${c}"></i>`).join('')+'</span>كثير';
   const onD=EM.filter(e=>H0>=e.h[0]&&H0<e.h[1]).map(e=>short(e));
   $('dHeatI').innerHTML=ic('<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8v.01"/>',15,2)+'<span>'+(tot[pk]?`أكثر وقت فيه اشتراكات: من ${hLbl(H0)} إلى ${hLbl(H0+1)} (${cntC(tot[pk])})${onD.length?'، وبالدوام وقتها: '+onD.join(' و'):''}.`:'ما في اشتراكات بهالفترة للحين')+'</span>'}
+function renderSamC(){const st=S.state||{},loc=S.samLocal||{},L=(S.samList&&S.samList.length?S.samList:(S.sam.at?[{id:'x',at:S.sam.at,_by:S.sam.by,_done:S.sam.doneAt}]:[]));
+  $('dSamL').innerHTML=L.length?L.map(m=>{const x=st['sam|'+m.id]||loc[m.id]||(m._by?{by:m._by,done:m._done}:null),e=x&&EM.find(y=>y.id===x.by),mins=x?Math.max(0,Math.round((x.done-m.at)/6e4)):Math.round((Date.now()-m.at)/6e4);
+    return `<div class="dsmr"><time>${hm(m.at)}</time><span>${x?`<span class="${mins<=15?'ok':'bad'}">تواصل ${e?e.name:''}</span> الساعة ${hm(x.done)}، بعد ${mins} ${mins===1?'دقيقة':mins===2?'دقيقتين':mins<=10?'دقايق':'دقيقة'} من وصوله`:`<span class="bad">ما أحد تواصل للحين</span> · وصل من ${mins} ${mins<=10?'دقايق':'دقيقة'}`}</span></div>`}).join(''):'<div class="dsmr"><span>ما وصل إيميل من سامر اليوم للحين. أول ما يوصل يطلع هني بوقته بالضبط، ويوصل الشباب تنبيه</span></div>'}
 function renderDTasks(per,C,cur){const hr=nowH(),m=S.sam;
   $('dTkS').textContent=per==='day'?'مين خلّص شنو ومتى، تسجيل تلقائي':'نسبة المهام اللي انخلصت، وكم يوم خلّص كل مهامه';
   if(per==='day'){$('dSam').innerHTML=ic(MAIL,18,1.8)+'<span>'+(m.at?(m.by?`إيميل سامر: وصل ${hm(m.at)} · تواصل ${EM.find(e=>e.id===m.by).name} الساعة ${hm(m.doneAt)}`:`إيميل سامر: وصل ${hm(m.at)} · <span style="color:${ST.critical[1]}">ما أحد تواصل للحين</span>`):'إيميل سامر: ما وصل للحين')+'</span>';
@@ -1579,7 +1588,7 @@ function renderViewer(){RAREC.t=0;rareHide();{const sec=S.sec||'sum';document.qu
     if(per==='day'){const T=cur[0].c,L=DHj(7).c,rows=[];for(let H=9;H<=24;H++){if(H>nowH()+1&&H<24)continue;rows.push([hLbl(H),H<=nowH()?cumAt(T,H):'—',cumAt(L,H)])}el.innerHTML=tbl(['لين الساعة','اليوم','الأسبوع اللي طاف'],rows)}
     else el.innerHTML=tbl(['اليوم'].concat(EM.map(e=>short(e)),['الفريق']),cur.map(d=>[d.today?'اليوم':dShort(d.d)].concat(EM.map(e=>dpts(d,e.id)),[dpts(d)])))}
   else if(per==='day')chartDay(el,lg);else chartCols(el,lg,per,cur);
-  renderShare(C);renderEmp(per,C,P,cur);renderMix(C);renderHeat(per,cur);renderHes(per,cur);renderDCh();renderDTasks(per,C,cur);renderLog(per,cur);renderLeads(cur);renderFriday();renderRec()}
+  renderShare(C);renderEmp(per,C,P,cur);renderMix(C);renderHeat(per,cur);renderHes(per,cur);renderDCh();renderDTasks(per,C,cur);renderSamC();renderLog(per,cur);renderLeads(cur);renderFriday();renderRec()}
 function subAfter(l){const n=normNum(l.client);return (S.allCloses||[]).concat(S.entries).some(c=>normNum(c.client)===n&&c.t>=l.t)||(!LIVE&&DH.some(d=>d.c.some(c=>normNum(c.client)===n)))}
 function renderLeads(cur){const from=dKey(cur[0].d),L=S.leads.filter(x=>dKey(x.t)>=from),row=a=>{const d=a.filter(x=>x.kind==='dep'),f=a.filter(x=>x.kind==='fu'),cv=a.filter(subAfter).length;return [d.length,f.length,a.length?cv+' من '+a.length:'—']};
   $('dLead').innerHTML=tbl(['','عربون','تاريخ متابعة','اشتركوا'],EM.map(e=>[e.name].concat(row(L.filter(x=>x.emp===e.id)))).concat([['الفريق'].concat(row(L))]));

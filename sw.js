@@ -1,5 +1,5 @@
 // يخلي الأداة تنثبت مثل التطبيق. يجيب آخر نسخة من النت دايمًا، ولو النت مقطوع يفتح آخر نسخة محفوظة.
-const C = 'factive-points-v5';
+const C = 'factive-points-v6';
 self.addEventListener('install', e => {
   self.skipWaiting();
   e.waitUntil(caches.open(C).then(c => c.addAll(['./', './manifest.webmanifest', './icon-192.png?v=2'])).catch(() => {}));
@@ -23,7 +23,9 @@ self.addEventListener('push', e => {
   try { d = e.data ? e.data.json() : {}; } catch (x) { d = { title: 'مبيعات فاكتيف', body: e.data ? e.data.text() : '' }; }
   e.waitUntil(self.registration.showNotification(d.title || 'مبيعات فاكتيف', {
     body: d.body || '', icon: 'icon-192.png?v=2', badge: 'badge-96.png?v=2', tag: d.tag || undefined, renotify: !!d.tag,
-    data: { url: d.url || './' }, lang: 'ar', dir: 'rtl'
+    data: { url: d.url || './' }, lang: 'ar', dir: 'rtl',
+    // التنبيهات المهمة (إيميل سامر): تظل ظاهرة لين تنضغط، واهتزاز أطول
+    requireInteraction: !!d.important, silent: false, vibrate: d.important ? [500, 150, 500, 150, 500] : [120, 60, 120]
   }));
 });
 self.addEventListener('notificationclick', e => {
