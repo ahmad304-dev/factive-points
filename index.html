@@ -4,18 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>نقاط مبيعات فاكتيف</title>
-<link rel="manifest" href="manifest.webmanifest">
+<link rel="manifest" href="manifest.webmanifest?v=2">
 <meta name="theme-color" content="#F6F1E7">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="نقاط فاكتيف">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=2">
 <meta name="claude:search" content="صفحة تجريبية لنظام نقاط مبيعات يومي لفريق مبيعات بتصميم هادي وفخم بألوان أوف وايت وأسود وبرتقالي. الموظف يكتب رقم العميل، ويختار الباقة من بطاقات مثل بطاقات العضوية (فضية، ذهبية، ماسية، سودا ملكية)، ويعبي تفاصيل الاشتراك، وتنحسب نقاطه وكم باقي على هدفه للحد الأدنى والتارقت. فيها ترتيبه بين الفريق، ولوحة صدارة، وملخص أسبوعي وشارات.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Almarai:wght@400;700;800&display=swap" rel="stylesheet">
 <style>
+.hmark{flex:none;width:44px;height:44px;border-radius:12px;background:#111111;display:grid;place-items:center;box-shadow:inset 0 -3px 0 #F26A1B}.hmark svg{width:34px;height:auto;display:block}
 /* VOICE: هادي وفخم، مثل علامة تجارية راقية
    IDEA: بطاقات عضوية: كل باقة بطاقة بمعدنها، فضة وذهب وماس وأسود ملكي
    PICTURE: بطاقات الباقات وعداد نقاطك
@@ -102,9 +103,10 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
 <body>
 
 <header class="wrap" style="padding-block:calc(14px + env(safe-area-inset-top)) 4px"><div class="panel white" style="flex-direction:row;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px 12px 12px">
-<div><div class="eyebrow">فاكتيف</div><h1 style="margin:0;font-size:20px;font-weight:800;line-height:1.2">نقاط المبيعات</h1></div>
+<div style="display:flex;align-items:center;gap:11px"><span class="hmark" aria-hidden="true"><svg id="hmark" viewBox="15 -36 672 541"><polygon class="e" data-c="435 156" data-k="4" points="130,15 462,127 408,185 110,90 205,390 150,445 33,100" fill="#F26A1B" stroke="#111111" stroke-width="6"/><polygon class="e" data-c="435 156" data-k="3" points="130,15 462,127 408,185 110,90 205,390 150,445 33,100" fill="#F26A1B" stroke="#111111" stroke-width="6"/><polygon class="e" data-c="435 156" data-k="2" points="130,15 462,127 408,185 110,90 205,390 150,445 33,100" fill="#F26A1B" stroke="#111111" stroke-width="6"/><polygon class="e" data-c="435 156" data-k="1" points="130,15 462,127 408,185 110,90 205,390 150,445 33,100" fill="#F26A1B" stroke="#111111" stroke-width="6"/><polygon points="130,15 462,127 408,185 110,90 205,390 150,445 33,100" fill="#F6F1E7"/><polygon class="e" data-c="299 312" data-k="4" points="583,25 670,360 605,455 270,340 328,285 615,375 527,82" fill="#6B655A" stroke="#111111" stroke-width="6"/><polygon class="e" data-c="299 312" data-k="3" points="583,25 670,360 605,455 270,340 328,285 615,375 527,82" fill="#6B655A" stroke="#111111" stroke-width="6"/><polygon class="e" data-c="299 312" data-k="2" points="583,25 670,360 605,455 270,340 328,285 615,375 527,82" fill="#6B655A" stroke="#111111" stroke-width="6"/><polygon class="e" data-c="299 312" data-k="1" points="583,25 670,360 605,455 270,340 328,285 615,375 527,82" fill="#6B655A" stroke="#111111" stroke-width="6"/><polygon points="583,25 670,360 605,455 270,340 328,285 615,375 527,82" fill="#F26A1B"/></svg></span><div><div class="eyebrow">فاكتيف</div><h1 style="margin:0;font-size:20px;font-weight:800;line-height:1.2">نقاط المبيعات</h1></div></div>
 <div id="who" hidden style="display:flex;align-items:center;gap:10px"><input type="file" id="phIn" accept="image/*" hidden><span id="meName" hidden style="font-size:14px;font-weight:700"></span><button class="btn2" id="change" type="button" style="display:inline-flex;align-items:center;gap:6px"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h11l-3-3M17 17H6l3 3"/></svg><span id="changeT">تغيير الموظف</span></button></div>
 </div></header>
+<script>(function(){const E=[...document.querySelectorAll('#hmark .e')];if(!E.length)return;const STEP=-2.6;const set=(el,a)=>el.setAttribute('transform','rotate('+a.toFixed(2)+' '+el.dataset.c+')');if(matchMedia('(prefers-reduced-motion: reduce)').matches){E.forEach(el=>set(el,STEP*el.dataset.k));return}let t0=0;function f(ts){if(!t0)t0=ts;const t=(ts-t0)/1000-.25;let mv=false;E.forEach(el=>{const k=+el.dataset.k,d=Math.min(1,Math.max(0,(t-.08*(4-k))/.9));set(el,STEP*k*(1-Math.pow(1-d,3)));if(d<1)mv=true});if(mv)requestAnimationFrame(f)}E.forEach(el=>set(el,0));requestAnimationFrame(f)})();</script>
 
 <section id="pick" class="wrap" hidden style="padding-block:12px 48px">
 <style>
