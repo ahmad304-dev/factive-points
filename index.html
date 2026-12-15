@@ -225,6 +225,10 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
 <div class="cards" id="tiles"></div>
 <span class="stepl stud" style="font-size:14px;color:var(--sub);gap:8px;padding-top:4px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></svg>باقات الطلاب</span>
 <div class="cards" id="tiles2"></div>
+<style>.ldw{display:flex;flex-direction:column;gap:10px;padding-top:6px;border-top:1px solid rgba(255,255,255,.14);margin-top:2px}.ldg{display:grid;grid-template-columns:1fr 1fr;gap:10px}.ldb{min-height:66px;border-radius:16px;border:1px solid rgba(255,255,255,.24);background:rgba(255,255,255,.08);color:#fff;display:flex;align-items:center;gap:10px;padding:10px 12px;text-align:right;transition:background .2s,transform .15s;-webkit-tap-highlight-color:transparent}.ldb:active{transform:scale(.97)}@media (hover:hover){.ldb:hover{background:rgba(255,255,255,.14)}}.ldb b{display:block;font-size:15px;font-weight:800;line-height:1.3}.ldb small{display:block;font-size:12px;color:rgba(255,255,255,.72);line-height:1.4;margin-top:2px}.ldi{width:36px;height:36px;flex:none;border-radius:12px;background:rgba(242,106,27,.22);color:#FFB27A;display:grid;place-items:center}.fub{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:14px;background:#F6F1E7;color:var(--ink);font-size:14px;font-weight:700}.fub span{flex:1;line-height:1.5}.fub button{flex:none;height:38px;padding:0 14px;border:0;border-radius:999px;background:var(--ink);color:var(--bg);font-weight:800;font-size:13.5px}.fi .lch{flex:none;padding:3px 9px;border-radius:999px;background:var(--soft);color:var(--burnt);font-size:12px;font-weight:800}</style>
+<div class="ldw"><span class="stepl" style="font-size:14px;color:rgba(255,255,255,.8)">ما اشترك؟ سجّل اللي صار على نفس الرقم</span>
+<div class="ldg"><button type="button" class="ldb" data-lead="dep"><span class="ldi"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="7" rx="7" ry="3"/><path d="M5 7v5c0 1.7 3.1 3 7 3s7-1.3 7-3V7"/><path d="M5 12v5c0 1.7 3.1 3 7 3s7-1.3 7-3v-5"/></svg></span><span><b>دفع عربون</b><small><bdi dir="ltr">+15</bdi> خبرة</small></span></button><button type="button" class="ldb" data-lead="fu"><span class="ldi"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17M8.5 14.5l2 2 4-4"/></svg></span><span><b>أخذت تاريخ متابعة</b><small><bdi dir="ltr">+10</bdi> خبرة · يفتح نموذج المواعيد</small></span></button></div>
+<div class="fub" id="fuBar" hidden><span id="fuBarT"></span><button type="button" data-fuok="1">إيه، سجّلته</button></div></div>
 </div>
 
 <div class="panel warm" id="waysBox">
@@ -471,6 +475,7 @@ body.mgrm .avx{background:#2A303B;color:var(--di)}
 <div class="dcard s6" data-s="sales"><div class="dch"><span class="dico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3 2"/></svg></span><div><b>أوقات الاشتراك</b><small>متى يدفعون العملاء، ومين بالدوام وقتها</small></div><button type="button" class="dtg" data-tv="heat" aria-pressed="false">جدول</button></div><div id="dHeat"></div><div class="dhsc" id="dHeatL"></div><div class="dins" id="dHeatI"></div></div>
 <div class="dcard s6" data-s="sales"><div class="dch"><span class="dico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.4A8.5 8.5 0 1 1 21 12z"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.4 2.3c-.6.3-.9.8-.9 1.4M12 16v.01"/></svg></span><div><b>تردد العملاء قبل الاشتراك</b><small>شنو التردد اللي صادفه الشباب مع العميل قبل ما يشترك، وشلون اشترك بالنهاية</small></div></div><div class="dfl" id="dHesF"></div><div id="dHes" style="display:flex;flex-direction:column;gap:14px"></div><div class="dins" id="dHesI"></div></div><div class="dcard s6" data-s="more" id="dChC"><div class="dch"><span class="dico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg></span><div><b>تحدي الأسبوع</b><small>تحطه للفريق، ويطلع لكل الموظفين بصفحتهم الرئيسية</small></div></div><div id="dCh" style="display:flex;flex-direction:column;gap:12px"></div></div>
 <div class="dcard s12" data-s="emp"><div class="dch"><span class="dico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M3.5 6l1.2 1.2L7 5M3.5 12l1.2 1.2L7 11M3.5 18l1.2 1.2L7 17"/></svg></span><div><b>الالتزام بالمهام</b><small id="dTkS"></small></div></div><div class="sam2" id="dSam"></div><div id="dTk" style="display:flex;flex-direction:column;gap:8px"></div></div>
+<div class="dcard s6" data-s="sales"><div class="dch"><span class="dico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17M8.5 14.5l2 2 4-4"/></svg></span><div><b>العربون ومواعيد المتابعة</b><small>كم سجّل كل موظف، وكم واحد منهم صار مشترك بعدها</small></div></div><div id="dLead"></div><div class="dins" id="dLeadI"></div></div>
 <div class="dcard s6" data-s="sales"><div class="dch"><span class="dico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/></svg></span><div><b>سجل الاشتراكات</b><small id="dLogS"></small></div></div><div class="dlgr" id="dLog"></div><button type="button" class="dmore" id="dLogMore" hidden></button></div>
 <div class="dcard s6" data-s="more"><div class="dch"><span class="dico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/></svg></span><div><b>أرقام تقرير الجمعة</b><small>أرقام بس، انسخها وحطها فوق ملاحظاتك</small></div></div><textarea id="frT" class="dfr" readonly></textarea><button class="dcopy" id="frC" type="button">انسخ الأرقام</button></div>
 <div class="dcard s6" data-s="more"><div class="dch"><span class="dico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg></span><div><b>الأرقام القياسية</b><small>من آخر شهرين</small></div></div><div class="drg" id="dRec"></div></div>
@@ -858,6 +863,7 @@ const API='https://script.google.com/macros/s/AKfycbyjMv5_OYIu8ppe1rm5f6DA495LZf
 const LIVE=!!API,TKK='factive-points-tk';let TOKEN=null;try{TOKEN=localStorage.getItem(TKK)}catch(e){}
 const KEY='factive-points-me', NM=['الحد الأدنى','التارقت','المثالي'], RN=['الأول','الثاني','الثالث','الرابع'];
 const S={xp:{ali:1850,abbas:920,abdullah:2700,halabi:410},xpT:{ali:35,abbas:20,abdullah:135,halabi:0},done:{ali:{gala:atT(9,20),l1:atT(9,45)},abbas:{gala:atT(14,10)},abdullah:{gala:atT(16,5),l1:atT(16,20),l2:atT(16,30),l3:atT(16,45),l4:atT(17,0),l5:atT(17,10)},halabi:{}},bon:{abdullah:true},sam:{at:atT(9,12),n:14,by:null,doneAt:null},fastT:{},pendLv:null,me:null,tab:'log',board:'day',pick:null,timer:0,d:null,entries:[{emp:'ali',pkg:'m12',client:'965 5512 3344',d:{platform:'واتساب بزنس',type:'بعد رسالة متابعة',hes:'النتائج',extra:[]},t:Date.now()-96*6e4},{emp:'ali',pkg:'s3',client:'965 6678 2210',d:{platform:'واتساب بزنس',type:'اشتراك مباشر',hes:'السعر',extra:[]},t:Date.now()-71*6e4},{emp:'abbas',pkg:'m3',client:'965 9901 4527',d:{platform:'واتساب بزنس',type:'بعد عربون',hes:'السعر',extra:[]},t:Date.now()-43*6e4},{emp:'abbas',pkg:'m3',client:'966 55 812 7730',d:{platform:'واتساب بزنس',type:'بعد رسالة متابعة مع الفيديو الثاني',hes:'ما عنده وقت',extra:[]},t:Date.now()-19*6e4},{emp:'abdullah',pkg:'m6',client:'965 5023 8816',d:{platform:'واتساب بزنس',type:'اشتراك مباشر',hes:'ما كان عنده تردد',extra:[]},t:Date.now()-6*6e4}]};
+S.leads=LIVE?[]:[{id:'dl1',t:Date.now()-38*6e4,emp:'ali',client:'96551234567',kind:'dep'},{id:'dl2',t:Date.now()-2.2*36e5,emp:'abbas',client:'96599001122',kind:'fu'}];
 if(LIVE){S.xp={};S.xpT={};S.done={};S.bon={};S.entries=[];S.sam={at:null,n:0,by:null,doneAt:null,ids:[]};S.samLocal={};EM.forEach(e=>{S.xp[e.id]=0;S.xpT[e.id]=0;S.done[e.id]={}});Object.keys(LIFE).forEach(k=>{LIFE[k]={m3:0,m6:0,m12:0,vvip:0,s:0,streak:0,perfect:0,full:0,fast:0,tid:0}});document.body.classList.add('is-live')}
 try{const m=localStorage.getItem(KEY);if((!LIVE||TOKEN)&&(m==='viewer'||(EM.some(e=>e.id===m)&&localStorage.getItem('factive-points-auth-'+m)==='1')))S.me=m}catch(e){}
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -937,8 +943,8 @@ function renderTeam(me,team,bar='tbr',leg='tleg'){const mid=me?me.id:null, den=M
 }
 function ago(t){const m=Math.floor((Date.now()-t)/6e4);if(m<1)return 'الحين';if(m===1)return 'قبل دقيقة';if(m===2)return 'قبل دقيقتين';if(m<=10)return 'قبل '+m+' دقايق';if(m<60)return 'قبل '+m+' دقيقة';const h=Math.floor(m/60);return h===1?'قبل ساعة':h===2?'قبل ساعتين':h<=10?'قبل '+h+' ساعات':'قبل '+h+' ساعة'}
 function renderFeed(el='feed'){
-  const L=S.entries.slice(-4).reverse();
-  $(el).innerHTML=L.length?L.map((x,i)=>{const e=EM.find(y=>y.id===x.emp),p=pkg(x.pkg),me=x.emp===S.me;return `<div class="fi${Date.now()-x.t<6e4?' new':''}" data-pf="${x.emp}" style="cursor:pointer;--d:${(i*.07).toFixed(2)}s">${avx(e,true)}<div class="ft"><b>${me?'أنت':short(e)}</b> ${me?'سجّلت':'سجّل'} ${p.name}${esc(coTxt(x,S.me))}<small>${ago(x.t)}</small></div><span class="mc c-${p.id}"></span><span class="plus" dir="ltr">+${p.pts}</span></div>`}).join(''):'<span style="color:var(--sub);font-size:14px">ما في نشاط اليوم للحين</span>';
+  const td=dKey(Date.now()),L=S.entries.map(x=>x).concat(S.leads.filter(x=>dKey(x.t)===td).map(x=>({...x,lead:true}))).sort((a,b)=>b.t-a.t).slice(0,4);
+  $(el).innerHTML=L.length?L.map((x,i)=>{const e=EM.find(y=>y.id===x.emp);if(!e)return '';const me=x.emp===S.me;if(x.lead)return `<div class="fi${Date.now()-x.t<6e4?' new':''}" data-pf="${x.emp}" style="cursor:pointer;--d:${(i*.07).toFixed(2)}s">${avx(e,true)}<div class="ft"><b>${me?'أنت':short(e)}</b> ${me?'سجّلت':'سجّل'} ${LNM[x.kind]}<small>${ago(x.t)}</small></div><span class="lch"><bdi dir="ltr">+${LXP[x.kind]}</bdi> خبرة</span></div>`;const p=pkg(x.pkg);return `<div class="fi${Date.now()-x.t<6e4?' new':''}" data-pf="${x.emp}" style="cursor:pointer;--d:${(i*.07).toFixed(2)}s">${avx(e,true)}<div class="ft"><b>${me?'أنت':short(e)}</b> ${me?'سجّلت':'سجّل'} ${p.name}${esc(coTxt(x,S.me))}<small>${ago(x.t)}</small></div><span class="mc c-${p.id}"></span><span class="plus" dir="ltr">+${p.pts}</span></div>`}).join(''):'<span style="color:var(--sub);font-size:14px">ما في نشاط اليوم للحين</span>';
 }
 setInterval(()=>{if($('app').hidden)return;if(S.me==='viewer')renderViewer();else if(S.tab==='log')renderFeed()},30000);
 const CROWN='<svg width="26" height="20" viewBox="0 0 26 20" aria-hidden="true"><path d="M2 6l5.5 5L13 2l5.5 9L24 6l-2.2 12H4.2z" fill="currentColor"/><circle cx="2" cy="5" r="2" fill="currentColor"/><circle cx="13" cy="2" r="2" fill="currentColor"/><circle cx="24" cy="5" r="2" fill="currentColor"/></svg>';
@@ -980,7 +986,7 @@ const hm=t=>{try{return new Date(t).toLocaleTimeString('ar-KW-u-nu-latn',{hour:'
 const lvOf=x=>{let i=0;LV.forEach(([v],k)=>{if(x>=v)i=k});return i};
 function xpInfo(id){const x=S.xp[id],i=lvOf(x),cur=LV[i][0],nx=LV[i+1];return {x,i,name:LV[i][1],next:nx?nx[0]:null,nextName:nx?nx[1]:null,pct:nx?(x-cur)/(nx[0]-cur)*100:100}}
 const lvEmb=(i,fs=22)=>`<div class="ew"><div class="emb got e-fire"><span class="ein" style="font-size:${fs}px;font-weight:800">${i+1}</span></div></div>`;
-function addXP(n,el,quiet,why,key){if(LIVE&&n&&S.me&&S.me!=='viewer')send('xp',{emp:S.me,n,why:why||'',key:key||''});const me=S.me,b=lvOf(S.xp[me]);S.xp[me]=Math.max(0,S.xp[me]+n);S.xpT[me]=Math.max(0,(S.xpT[me]||0)+n);
+function addXP(n,el,quiet,why,key,local){if(LIVE&&!local&&n&&S.me&&S.me!=='viewer')send('xp',{emp:S.me,n,why:why||'',key:key||''});const me=S.me,b=lvOf(S.xp[me]);S.xp[me]=Math.max(0,S.xp[me]+n);S.xpT[me]=Math.max(0,(S.xpT[me]||0)+n);
   if(n>0&&el&&!reduce&&S.tab==='tasks'&&$('tXpToday')&&!$('v-tasks').hidden){flyXP(el,n)}else if(n>0&&el&&!reduce){const r=el.getBoundingClientRect(),f=document.createElement('span');f.className='xfly';f.innerHTML='<bdi dir="ltr">+'+n+'</bdi> خبرة';f.style.left=(r.left+12)+'px';f.style.top=(r.top+r.height/2-12)+'px';document.body.appendChild(f);setTimeout(()=>f.remove(),1200)}
   const a=lvOf(S.xp[me]);if(a>b){if(quiet)S.pendLv=a;else setTimeout(()=>showLv(a),700)}}
 function showLv(i){$('lvEm').innerHTML=`<div style="position:relative;isolation:isolate"><span class="rays" style="--rc:#F26A1B;opacity:.2"></span>${lvEmb(i,52)}</div>`;$('lvT').textContent=LV[i][1];$('lvS').textContent=LV[i+1]?'وصلت المستوى '+(i+1)+'. المستوى الجاي: «'+LV[i+1][1]+'»':'وصلت أعلى مستوى في الفريق';$('lvup').hidden=false;$('lvGo').focus({preventScroll:true});chime(true);buzz([20,60,20,60,40])}
@@ -1343,9 +1349,10 @@ const tasksDone=id=>TK.filter(t=>(S.done[id]||{})[t.id]).length;
 function renderFriday(){const d=new Date(),fri=new Date(d);fri.setDate(d.getDate()-WB);const thu=new Date(fri);thu.setDate(fri.getDate()+6);const fd=x=>x.getDate()+'/'+(x.getMonth()+1);
   const dp=[];for(let j=WB;j>=1;j--)dp.push(dpts(DHj(j)));dp.push(total());let last=0;for(let j=WB+7;j>WB;j--)last+=dpts(DHj(j));const wk=dp.reduce((a,b)=>a+b,0);const okd=dp.filter(x=>x>=GT[0]).length;
   const sams=[];for(let j=WB;j>=1;j--)sams.push(DHj(j).sam);if(S.sam.by&&S.sam.doneAt)sams.push(Math.round((S.sam.doneAt-S.sam.at)/6e4));
+  const wkL=S.leads.filter(x=>dKey(x.t)>=dKey(fri)),lc=(id,k)=>wkL.filter(x=>x.emp===id&&x.kind===k).length;
   const L=['أرقام الأسبوع (من الجمعة '+fd(fri)+' إلى الخميس '+fd(thu)+')','','الفريق: '+pw(wk)+' (الأسبوع اللي طاف '+last+') · وصلنا الحد الأدنى '+okd+' من '+dp.length+' أيام'+(sams.length?' · التواصل بعد إيميل سامر خلال '+Math.round(sams.reduce((a,b)=>a+b,0)/sams.length)+' دقيقة بالمتوسط':''),''];
   EM.forEach(e=>{const w=WK[e.id],today=S.entries.filter(x=>has(x,e.id)),cl=w.cl+today.length,v=w.v+today.filter(x=>x.pkg==='vvip').length,days=w.days+(tasksDone(e.id)>=TK.length?1:0);
-    L.push(e.name+': '+cntC(cl)+(v?' (منها '+v+' VVIP)':'')+' · '+pw(weekOf(e))+' · خلّص كل مهامه '+days+' من '+dp.length+' أيام')});
+    L.push(e.name+': '+cntC(cl)+(v?' (منها '+v+' VVIP)':'')+' · '+pw(weekOf(e))+' · عربون '+lc(e.id,'dep')+' · مواعيد متابعة '+lc(e.id,'fu')+' · خلّص كل مهامه '+days+' من '+dp.length+' أيام')});
   $('frT').value=L.join('\n')}
 
 // ===== لوحة الإدارة =====
@@ -1525,7 +1532,11 @@ function renderViewer(){RAREC.t=0;rareHide();{const sec=S.sec||'sum';document.qu
     if(per==='day'){const T=cur[0].c,L=DHj(7).c,rows=[];for(let H=9;H<=24;H++){if(H>nowH()+1&&H<24)continue;rows.push([hLbl(H),H<=nowH()?cumAt(T,H):'—',cumAt(L,H)])}el.innerHTML=tbl(['لين الساعة','اليوم','الأسبوع اللي طاف'],rows)}
     else el.innerHTML=tbl(['اليوم'].concat(EM.map(e=>short(e)),['الفريق']),cur.map(d=>[d.today?'اليوم':dShort(d.d)].concat(EM.map(e=>dpts(d,e.id)),[dpts(d)])))}
   else if(per==='day')chartDay(el,lg);else chartCols(el,lg,per,cur);
-  renderShare(C);renderEmp(per,C,P,cur);renderMix(C);renderHeat(per,cur);renderHes(per,cur);renderDCh();renderDTasks(per,C,cur);renderLog(per,cur);renderFriday();renderRec()}
+  renderShare(C);renderEmp(per,C,P,cur);renderMix(C);renderHeat(per,cur);renderHes(per,cur);renderDCh();renderDTasks(per,C,cur);renderLog(per,cur);renderLeads(cur);renderFriday();renderRec()}
+function subAfter(l){const n=normNum(l.client);return (S.allCloses||[]).concat(S.entries).some(c=>normNum(c.client)===n&&c.t>=l.t)||(!LIVE&&DH.some(d=>d.c.some(c=>normNum(c.client)===n)))}
+function renderLeads(cur){const from=dKey(cur[0].d),L=S.leads.filter(x=>dKey(x.t)>=from),row=a=>{const d=a.filter(x=>x.kind==='dep'),f=a.filter(x=>x.kind==='fu'),cv=a.filter(subAfter).length;return [d.length,f.length,a.length?cv+' من '+a.length:'—']};
+  $('dLead').innerHTML=tbl(['','عربون','تاريخ متابعة','اشتركوا'],EM.map(e=>[e.name].concat(row(L.filter(x=>x.emp===e.id)))).concat([['الفريق'].concat(row(L))]));
+  $('dLeadI').textContent=L.length?'كل عربون +'+LXP.dep+' خبرة، وكل تاريخ متابعة +'+LXP.fu+'، مرة وحدة لكل عميل. وأرقام العملاء محفوظة بتبويب «العرابين والمواعيد» بملف سجل الاشتراكات':'ما في عربون ولا تاريخ متابعة بهالفترة'}
 $('v-view').addEventListener('pointermove',ev=>{const el=ev.target.closest('[data-tip]');if(el){showTip(JSON.parse(el.dataset.tip),ev.clientX,ev.clientY);return}if(!ev.target.closest('[data-xh]'))hideTip()});
 $('v-view').addEventListener('pointerleave',hideTip);
 $('v-view').addEventListener('pointerdown',ev=>{const el=ev.target.closest('[data-tip]');if(el)showTip(JSON.parse(el.dataset.tip),ev.clientX,ev.clientY)});
@@ -1539,7 +1550,7 @@ function applyGoals(){const P=GP();
   document.querySelectorAll('.tk[data-gp]').forEach(el=>el.style.right=(GT[+el.dataset.gp]/GT[2]*100).toFixed(1)+'%');
   document.querySelectorAll('[data-p]').forEach(el=>el.textContent=P[+el.dataset.p]);
   document.querySelectorAll('[data-pp]').forEach(el=>el.style.right=(P[+el.dataset.pp]/P[2]*100).toFixed(1)+'%');}
-function render(){applyGoals();RAREC.t=0;rareHide();try{renderPush()}catch(e){}
+function render(){applyGoals();RAREC.t=0;rareHide();try{renderPush()}catch(e){}try{renderFuBar()}catch(e){}
   const viewer=S.me==='viewer', me=EM.find(e=>e.id===S.me), inn=!!(me||viewer);
   document.body.classList.toggle('mgrm',viewer&&!!inn);
   $('pick').hidden=inn;$('app').hidden=!inn;$('who').hidden=!inn;
@@ -1610,6 +1621,26 @@ function renderDet(){const p=pkg(S.pick);
   document.querySelectorAll('#det [data-qq]').forEach(el=>{const q=el.dataset.qq,d=q==='extra'?S.d.extra.length>0:q==='co'?S.d.co.length>0:q==='notes'?!!$('dNotes').value.trim():q==='hes'?!!S.d.hes&&(S.d.hes!=='آخر'||!!$('dHesOther').value.trim()):!!S.d[q];el.classList.toggle('done',d);el.querySelector('.qn').innerHTML=d?ic(I.check,14,2.6):el.dataset.n||(el.dataset.n=el.querySelector('.qn').textContent)});
   $('dCo').innerHTML=EM.filter(e=>e.id!==S.me).map(e=>`<button type="button" class="to" data-co="${e.id}" aria-pressed="${S.d.co.includes(e.id)}">${avx(e)}<span>${e.name}</span></button>`).join('');
   $('dHesOther').hidden=S.d.hes!=='آخر';updMiss()}
+// ===== العربون وتاريخ المتابعة: خبرة بس، بدون نقاط =====
+const LXP={dep:15,fu:10},LNM={dep:'عربون',fu:'تاريخ متابعة'};
+const FU_FORM='https://docs.google.com/forms/d/e/1FAIpQLSeez1P3RQib6-P4SaR4yOp41OjFQH3F-lCW0amEYZF-p9jrrQ/viewform';
+const FU_WHO={ali:'أحمد العلي',halabi:'احمد الحلبي',abbas:'عباس القلاف',abdullah:'عبدالله'};
+const leadOf=(n,k)=>S.leads.find(x=>(!k||x.kind===k)&&normNum(x.client)===n);
+function fuUrl(c){let u=FU_FORM+'?usp=pp_url&entry.1564997506='+encodeURIComponent(String(c).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/\D/g,''));const w=FU_WHO[S.me];if(w)u+='&entry.658186207='+encodeURIComponent(w);return u}
+function leadAsk(k,el){const c=$('client'),raw=c.value.trim(),n=normNum(raw);
+  const bad=m=>{$('warn').textContent=m;$('warn').hidden=false;c.focus();c.classList.remove('shake');void c.offsetWidth;c.classList.add('shake')};
+  if(!raw)return bad('اكتب رقم العميل أول');if(n.length<7)return bad('تأكد من رقم العميل');
+  if(findDup(raw))return bad('هالعميل مشترك أصلًا. إذا جدّد أو ترقّى، سجّله من بطاقات الباقات');
+  const had=!!leadOf(n,k);$('warn').hidden=true;
+  if(k==='dep'){confirmBox('تسجّل عربون؟','العميل '+raw+(had?'. مسجّل له عربون قبل، فما بتنحسب خبرة مرة ثانية':'. بتاخذ +'+LXP.dep+' خبرة'),'سجّل العربون',()=>addLead('dep',raw,!had,el));return}
+  S.fuPend={client:raw,t:Date.now(),had};renderFuBar();window.open(fuUrl(raw),'_blank','noopener')}
+function addLead(k,client,xp,el){const e={id:uid(),t:Date.now(),emp:S.me,client,kind:k};S.leads.push(e);
+  if(LIVE)send('lead',{id:e.id,kind:k,client,t:e.t});if(xp)addXP(LXP[k],el||document.querySelector('[data-lead="'+k+'"]'),false,'lead','',true);
+  $('client').value='';$('warn').hidden=true;buzz(14);render()}
+function renderFuBar(){const b=$('fuBar');if(!b)return;const p=S.fuPend;b.hidden=!p;if(p)$('fuBarT').innerHTML='سجّلت موعد العميل <bdi dir="ltr">'+esc(p.client)+'</bdi> بالنموذج؟'+(p.had?' (مسجّل له موعد قبل)':' <bdi dir="ltr">+'+LXP.fu+'</bdi> خبرة')}
+function fuDone(){const p=S.fuPend;if(!p)return;S.fuPend=null;renderFuBar();addLead('fu',p.client,!p.had)}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState!=='visible'||!S.fuPend||!$('cf').hidden)return;const p=S.fuPend;if(Date.now()-p.t>60*6e4){S.fuPend=null;renderFuBar();return}
+  setTimeout(()=>{if(S.fuPend!==p||!$('cf').hidden)return;confirmBox('سجّلت الموعد بالنموذج؟','العميل '+p.client+(p.had?'. مسجّل له موعد قبل، فما بتنحسب خبرة مرة ثانية':'. بتاخذ +'+LXP.fu+' خبرة'),'إيه، سجّلته',fuDone)},450)});
 // ===== رمز كل موظف (تجريبي هنا؛ بالتشغيل الفعلي يتحقق منه السكربت بملف الإعدادات) =====
 const AUTHK='factive-points-auth-',PIN_DEMO='0000';
 const authed=id=>{try{return localStorage.getItem(AUTHK+id)==='1'}catch(e){return false}};
@@ -1668,6 +1699,7 @@ function hydrate(r,full){
   if(r.xp){const tot=r.xp.tot||r.xp,td=r.xp.today||{};EM.forEach(e=>{S.xp[e.id]=tot[e.id]||0;S.xpT[e.id]=td[e.id]||0});
     LQ.filter(x=>x.a==='xp').forEach(x=>{const k=x.data.emp;S.xp[k]=(S.xp[k]||0)+x.data.n;S.xpT[k]=(S.xpT[k]||0)+x.data.n});
     S.bon={};Object.entries(r.xp.why||{}).forEach(([k,w])=>{if((w.allx||0)>0)S.bon[k]=true})}
+  if(r.leads){const pl=pendingIds('lead'),ids=new Set(r.leads.map(x=>x.id));S.leads=r.leads.concat(S.leads.filter(e=>pl.has(e.id)&&!ids.has(e.id)))}
   if(r.closes){const pend=pendingIds('close'),gone=pendingIds('undo'),srv=r.closes.filter(c=>!gone.has(c.id)).map(toEntry),ids=new Set(srv.map(e=>e.id));
     const tod=srv.filter(e=>dKey(e.t)===today),loc=S.entries.filter(e=>e.id&&pend.has(e.id)&&!ids.has(e.id));
     S.entries=tod.concat(loc).sort((a,b)=>a.t-b.t);
@@ -1726,7 +1758,7 @@ function pinBad(){const el=$('pinIn'),b=$('pinBx');$('pinPad').classList.remove(
 async function pwLive(v){$('pinPad').classList.add('busy');$('pinErr').textContent='الرمز غلط، جرب مرة ثانية';try{const r=await api('login',{role:'admin',pw:v});if(r&&r.err==='locked')$('pinErr').textContent='محاولات غلط كثير. جرب بعد ربع ساعة';if(r&&r.err==='no_admin_pw')$('pinErr').textContent='ما انحط رمز للإدارة للحين';if(r&&r.err&&!['pw','no_admin_pw','locked'].includes(r.err))$('pinErr').textContent='صار خلل بالاتصال بالملف، جرب بعد شوي ('+String(r.err).slice(0,40)+')';
     if(r&&r.ok){TOKEN=r.tk;try{localStorage.setItem(TKK,TOKEN);localStorage.setItem(KEY,'viewer')}catch(e){}$('pin').hidden=true;buzz(12);S.me='viewer';showLoad(true);try{await loadAll()}catch(e){}showLoad(false);render();window.scrollTo(0,0);return}}catch(e){$('pinErr').textContent='تعذر الاتصال، تأكد من الإنترنت'}
   pinBad()}
-function openDet(){S.d={platform:null,type:null,hes:null,extra:[],co:[]};$('dHesOther').value='';$('dNotes').value='';$('dWin').value='';renderDet();$('det').hidden=false;$('detForm').scrollTop=0}
+function openDet(){S.d={platform:null,type:null,hes:null,extra:[],co:[]};{const n=normNum($('client').value);if(leadOf(n,'dep'))S.d.type='بعد عربون';else if(leadOf(n,'fu'))S.d.type='بعد تاريخ متابعة'}$('dHesOther').value='';$('dNotes').value='';$('dWin').value='';renderDet();$('det').hidden=false;$('detForm').scrollTop=0}
 function closeDet(){$('det').hidden=true;S.pick=null;renderTiles()}
 
 function submit(){
@@ -1813,6 +1845,8 @@ document.addEventListener('click',ev=>{
   else if(t.id==='dupGo'){$('dup').hidden=true;S.dupOk=normNum($('client').value);const b=document.querySelector(`[data-pk="${S.dupPk}"]`);if(b)b.click()}
   else if(t.dataset.tab){if(t.dataset.tab==='tools'&&S.tab!=='tools'){S.tsub=null}S.tab=t.dataset.tab;render();window.scrollTo(0,0)}
   else if(t.dataset.board){S.board=t.dataset.board;render()}
+  else if(t.dataset.lead){leadAsk(t.dataset.lead,t);return}
+  else if(t.dataset.fuok){fuDone();return}
   else if(t.dataset.pk){const c=$('client');
     if(!c.value.trim()){$('warn').textContent='اكتب رقم العميل أول';$('warn').hidden=false;c.focus();c.classList.remove('shake');void c.offsetWidth;c.classList.add('shake');return}
     if(!$('det').hidden||S.opening)return;{const dp=findDup(c.value);if(dp&&S.dupOk!==normNum(c.value)){showDup(dp,t.dataset.pk);return}if(!dp)S.dupOf=null}S.pick=t.dataset.pk;renderTiles();buzz(12);S.opening=true;setTimeout(()=>{S.opening=false;openDet()},reduce?0:240)}
