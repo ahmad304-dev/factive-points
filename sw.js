@@ -1,5 +1,5 @@
 // يخلي الأداة تنثبت مثل التطبيق. يجيب آخر نسخة من النت دايمًا، ولو النت مقطوع يفتح آخر نسخة محفوظة.
-const C = 'factive-points-v2';
+const C = 'factive-points-v3';
 self.addEventListener('install', e => {
   self.skipWaiting();
   e.waitUntil(caches.open(C).then(c => c.addAll(['./', './manifest.webmanifest', './icon-192.png'])).catch(() => {}));
@@ -15,4 +15,22 @@ self.addEventListener('fetch', e => {
     (r.mode === 'navigate' ? fetch(r.url, { cache: 'no-cache', credentials: 'same-origin' }) : fetch(r)).then(res => { const cp = res.clone(); caches.open(C).then(c => c.put(r, cp)); return res; })
       .catch(() => caches.match(r).then(m => m || caches.match('./')))
   );
+});
+
+// التنبيهات
+self.addEventListener('push', e => {
+  let d = {};
+  try { d = e.data ? e.data.json() : {}; } catch (x) { d = { title: 'نقاط فاكتيف', body: e.data ? e.data.text() : '' }; }
+  e.waitUntil(self.registration.showNotification(d.title || 'نقاط فاكتيف', {
+    body: d.body || '', icon: 'icon-192.png', badge: 'badge-96.png', tag: d.tag || undefined, renotify: !!d.tag,
+    data: { url: d.url || './' }, lang: 'ar', dir: 'rtl'
+  }));
+});
+self.addEventListener('notificationclick', e => {
+  e.notification.close();
+  const url = (e.notification.data && e.notification.data.url) || './';
+  e.waitUntil(clients.matchAll({ type: 'window', includeUncontrolled: true }).then(ws => {
+    for (const w of ws) if ('focus' in w) return w.focus();
+    return clients.openWindow(url);
+  }));
 });

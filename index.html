@@ -243,10 +243,12 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
 .chal .chm{display:flex;justify-content:space-between;gap:8px;font-size:13px;color:rgba(246,241,231,.75)}
 .chal .chr{display:inline-flex;align-items:center;gap:6px;align-self:flex-start;padding:5px 12px;border-radius:999px;background:rgba(226,194,126,.14);color:#F7D98B;font-size:13px;font-weight:800}
 .chal.done h3{color:#F7D98B}</style>
+<style>.pushc{flex-direction:row!important;align-items:flex-start;gap:12px!important}.pushc .pbi{width:42px;height:42px;flex:none;border-radius:14px;background:var(--ink);color:var(--acc);display:flex;align-items:center;justify-content:center}.pushc .pbt{flex:1;display:flex;flex-direction:column;gap:4px;min-width:0}.pushc .pbt b{font-size:15.5px}.pushc .pbt small{font-size:13px;color:var(--sub);line-height:1.6}.pushc .pbb{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}.pushc .pbb button{height:40px;padding:0 16px;border-radius:999px;border:0;font:800 13.5px 'Almarai',system-ui,sans-serif;cursor:pointer}.pushc .pbb .go{background:var(--acc);color:#fff}.pushc .pbb .no{background:transparent;color:var(--sub);border:1px solid var(--line)}.pushc.on .pbi{color:#4ADE80}</style><div class="panel white pushc" id="pushCard" hidden></div>
 <div class="panel chal" id="chCard" hidden></div>
 <div class="panel dark">
-<div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span class="ph"><span class="phi"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.6"/><path d="M17 14c2.5 0 4.5 2 4.5 4.5"/></svg></span><span class="label">الفريق اليوم</span></span><span><strong id="teamPts" style="font-size:22px">0</strong> <span class="eyebrow">من <span data-g="2">39</span></span></span></div>
-<style>.tb{position:relative;margin-top:4px}.tbr{display:flex;height:12px;border-radius:999px;background:var(--line);overflow:hidden}.tbr i{height:100%;transform-origin:right;animation:grow .8s cubic-bezier(.2,.8,.2,1) both;animation-delay:var(--d)}.tbr i+i{border-right:2px solid var(--surf)}
+<div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span class="ph"><span class="phi"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.6"/><path d="M17 14c2.5 0 4.5 2 4.5 4.5"/></svg></span><span class="label">الفريق اليوم</span></span><span style="text-align:left"><strong id="teamPts" style="font-size:22px">0</strong> <span class="eyebrow">من <span data-g="2">39</span></span><small class="tsrc">المسجّل بالأداة</small></span></div>
+<div class="offr" id="offRow" hidden><div><b>الرقم الرسمي بملف النقاط</b><small>حسب مبلغ المبيعات، ويتحدث لما ينفعل حساب العميل</small></div><strong id="offPts" dir="ltr">0</strong></div>
+<style>.tb{position:relative;margin-top:4px}.tsrc{display:block;font-size:11px;color:rgba(246,241,231,.6);margin-top:1px}.offr{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:14px;background:rgba(242,106,27,.12);border:1px solid rgba(242,106,27,.35)}.offr div{flex:1;display:flex;flex-direction:column;gap:2px}.offr b{font-size:13.5px;color:#fff}.offr small{font-size:11.5px;color:rgba(246,241,231,.65);line-height:1.5}.offr strong{font-size:24px;color:#F7A06A;font-variant-numeric:tabular-nums}.tbr{display:flex;height:12px;border-radius:999px;background:var(--line);overflow:hidden}.tbr i{height:100%;transform-origin:right;animation:grow .8s cubic-bezier(.2,.8,.2,1) both;animation-delay:var(--d)}.tbr i+i{border-right:2px solid var(--surf)}
 .tk{position:absolute;top:-4px;width:1.5px;height:20px;background:var(--sub);opacity:.55}.tkl{position:relative;height:16px;margin-top:4px;font-size:11px;color:var(--sub)}.tkl span{position:absolute;transform:translateX(50%)}.tkl span:last-child{transform:none;left:0}
 .tleg{display:flex;flex-direction:column;gap:8px}.er{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:12px;background:rgba(246,241,231,.05);border:1px solid rgba(246,241,231,.1);animation:rin .45s cubic-bezier(.2,.8,.2,1) both;animation-delay:var(--d)}.er .avx{width:30px;height:30px;font-size:13px}.erm{flex:1;display:flex;flex-direction:column;gap:7px}.ert{display:flex;align-items:baseline;gap:8px}.ert b{font-size:14px;color:#fff;white-space:nowrap}.ert small{flex:1;font-size:11.5px;color:rgba(246,241,231,.62)}.ert strong{font-size:16px;color:#fff}.erb{position:relative;height:6px;border-radius:999px;background:rgba(246,241,231,.12)}.erb i{position:absolute;inset-block:0;right:0;border-radius:999px;transform-origin:right;animation:grow .8s cubic-bezier(.2,.8,.2,1) both;animation-delay:var(--d)}.erb s{position:absolute;top:-3px;width:1.5px;height:12px;background:rgba(246,241,231,.45)}.erk{position:relative;height:13px;margin-top:-3px;font-size:10.5px;font-weight:700;color:rgba(246,241,231,.5);font-variant-numeric:tabular-nums}.erk span{position:absolute;top:0;transform:translateX(50%)}.erk span:last-child{transform:none}.erk span.ok{color:#fff}.tl2{display:inline-flex;align-items:center;gap:6px;padding:3px 10px 3px 4px;border-radius:999px;border:1px solid var(--line);background:var(--bg);font-size:12.5px;font-weight:700}.tl2.me{border-color:var(--acc)}.tl2 .sq{width:8px;height:8px;border-radius:2px}
 .avx{width:22px;height:22px;flex:none;border-radius:50%;background:var(--ink);color:var(--bg);display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;overflow:hidden}.avx img{width:100%;height:100%;object-fit:cover}
@@ -658,6 +660,7 @@ a.tl3{text-decoration:none;-webkit-tap-highlight-color:transparent}.tl3:active{t
 </div>
 <style>.bd{display:flex;align-items:center;gap:10px;padding:12px 10px;border-radius:16px;border:1px solid var(--line);background:#fff}.bd .bi{width:34px;height:34px;flex:none;border-radius:50%;display:flex;align-items:center;justify-content:center}.bd.off{background:transparent;border-style:dashed}</style>
 
+<div class="panel white pushc" id="pushPf" hidden></div>
 </section>
 </main>
 
@@ -762,11 +765,12 @@ a.tl3{text-decoration:none;-webkit-tap-highlight-color:transparent}.tl3:active{t
 <div id="pinAv" class="pinav"></div>
 <div><h2 id="pinT" style="margin:0;font-size:20px;font-weight:800"></h2><p class="eyebrow" id="pinSub" style="margin:4px 0 0;font-size:14px">اكتب رمزك السري، 4 أرقام</p></div>
 <div class="pinbx" id="pinBx" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-<input id="pinIn" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" aria-label="الرمز السري" class="pinin">
+<input id="pinIn" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="one-time-code" autocorrect="off" autocapitalize="off" spellcheck="false" name="fx-pin-code" data-lpignore="true" data-1p-ignore="true" aria-label="الرمز السري" class="pinin" style="-webkit-text-security:disc">
 <p id="pinErr" hidden style="margin:0;color:var(--acc);font-weight:800;font-size:14px">الرمز غلط، جرب مرة ثانية</p>
+<div class="pkp" id="pinPad" dir="ltr"><button type="button" data-pd="1" aria-label="1">1</button><button type="button" data-pd="2" aria-label="2">2</button><button type="button" data-pd="3" aria-label="3">3</button><button type="button" data-pd="4" aria-label="4">4</button><button type="button" data-pd="5" aria-label="5">5</button><button type="button" data-pd="6" aria-label="6">6</button><button type="button" data-pd="7" aria-label="7">7</button><button type="button" data-pd="8" aria-label="8">8</button><button type="button" data-pd="9" aria-label="9">9</button><span aria-hidden="true"></span><button type="button" data-pd="0" aria-label="0">0</button><button type="button" data-pd="del" class="pkd" aria-label="امسح آخر رقم"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 5H9l-6 7 6 7h12a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1z"/><path d="M17 9l-6 6M11 9l6 6"/></svg></button></div>
 <button type="button" class="btn2" id="pinCancel" style="height:46px;border:0;align-self:stretch">إلغاء</button>
 <p class="eyebrow" style="margin:0;font-size:12px">نسيت رمزك؟ كلم أحمد العلي<span class="demoOnly" id="pinDemo"> · في النسخة التجريبية: الرمز 0000 للكل</span></p>
-<style>.pinav .avx{width:64px;height:64px;font-size:26px}.lockav{width:64px;height:64px;border-radius:50%;background:var(--ink);color:var(--acc);display:flex;align-items:center;justify-content:center}.pinbx{display:flex;gap:12px;direction:ltr}.pinbx i{width:48px;height:56px;border-radius:14px;border:1.5px solid var(--line);background:#fff;display:flex;align-items:center;justify-content:center;transition:border-color .2s,background .2s}.pinbx i.on{border-color:var(--acc);background:var(--soft)}.pinbx i.on::after{content:'';width:12px;height:12px;border-radius:50%;background:var(--ink)}.pinbx.bad{animation:shake .4s}.pinbx.bad i{border-color:var(--acc)}.pinin{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}#pinForm{position:relative}</style>
+<style>.pinav .avx{width:64px;height:64px;font-size:26px}.lockav{width:64px;height:64px;border-radius:50%;background:var(--ink);color:var(--acc);display:flex;align-items:center;justify-content:center}.pinbx{display:flex;gap:12px;direction:ltr}.pinbx i{width:48px;height:56px;border-radius:14px;border:1.5px solid var(--line);background:#fff;display:flex;align-items:center;justify-content:center;transition:border-color .2s,background .2s}.pinbx i.on{border-color:var(--acc);background:var(--soft)}.pinbx i.on::after{content:'';width:12px;height:12px;border-radius:50%;background:var(--ink)}.pinbx.bad{animation:shake .4s}.pinbx.bad i{border-color:var(--acc)}.pinin{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}.pkp{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:100%;max-width:300px;touch-action:manipulation;user-select:none;-webkit-user-select:none}.pkp button{height:58px;border-radius:16px;border:1.5px solid var(--line);background:#fff;color:var(--ink);font:800 24px 'Almarai',system-ui,sans-serif;display:flex;align-items:center;justify-content:center;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:background .12s,transform .08s}.pkp button:active{background:var(--soft);transform:scale(.96)}.pkp .pkd{background:transparent;border-color:transparent;color:var(--sub)}.pkp.busy button{opacity:.45;pointer-events:none}#pinForm{position:relative}</style>
 </form></div>
 <div id="dup" hidden style="position:fixed;inset:0;z-index:6;background:rgba(17,17,17,.45);display:flex;align-items:flex-end;justify-content:center">
 <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="dupT" style="gap:12px">
@@ -869,7 +873,7 @@ const ini=e=>e.name.trim().charAt(0);
 const face=e=>{const ph=photo(e.id);return ph?`<img src="${ph}" alt="">`:ini(e)};
 const CAM='<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>';
 const ptsOf=id=>S.entries.filter(e=>e.emp===id).reduce((a,e)=>a+pkg(e.pkg).pts,0);
-const total=()=>{const r=S.entries.reduce((a,e)=>a+pkg(e.pkg).pts,0);return LIVE&&S.teamFile!=null?Math.max(r,S.teamFile):r};
+const total=()=>S.entries.reduce((a,e)=>a+pkg(e.pkg).pts,0);
 const weekOf=e=>e.prev.reduce((a,b)=>a+b,0)+ptsOf(e.id);
 const pw=n=>n===1?'نقطة وحدة':n===2?'نقطتين':n<=10?n+' نقاط':n+' نقطة';
 const lbl=n=>n>=2&&n<=10?'نقاط':'نقطة';
@@ -1433,6 +1437,7 @@ function renderKPIs(per,C,P,cur,prv){const cmp=CMP[per],N=cur.length,T=cur[N-1].
   const per_=per==='day'?'اليوم':per==='week'?'هالأسبوع':'هالشهر';
   let k1=`<span class="dkl">نقاط الفريق ${per_}</span><div class="dkv"><b>${C.p}</b><small>${per==='day'?'من التارقت '+GT[1]:'معدل '+(C.p/N).toFixed(1)+' باليوم'}</small></div>`;
   if(per==='day'){const f=v=>(Math.min(1,v/GT[2])*100).toFixed(1);k1+=`<div class="dmtr" role="img" aria-label="${C.p} من ${GT[2]}"><i style="width:${f(C.p)}%"></i><s style="right:${f(GT[0])}%"></s><s style="right:${f(GT[1])}%"></s></div><div class="dmtl"><span style="right:${f(GT[0])}%">${GT[0]}</span><span style="right:${f(GT[1])}%">${GT[1]}</span><span style="right:96%">${GT[2]}</span></div>`}
+  if(LIVE&&S.teamFile!=null){const off=cur.reduce((a,d)=>a+(d.today?S.teamFile:((S.teamDays||{})[dKey(d.d)]||0)),0);k1+=`<div class="dkd">الرسمي بملف النقاط: <b style="color:#F7A06A">${off}</b> · المسجّل فوق من الأداة</div>`}
   k1+=`<div class="dkd">${dchip(C.p-P.p)}${cmp}</div>`+spark(sTeam,'#EEF0F3');
   $('k1').innerHTML=k1;
   $('k2').innerHTML=`<span class="dkl">الاشتراكات</span><div class="dkv"><b>${C.n}</b>${per!=='day'?`<small>معدل ${(C.n/N).toFixed(1)} باليوم</small>`:''}</div><div class="dkd">${dchip(C.n-P.n)}${cmp}</div>`+spark(sN,'#EEF0F3');
@@ -1528,7 +1533,7 @@ function applyGoals(){const P=GP();
   document.querySelectorAll('.tk[data-gp]').forEach(el=>el.style.right=(GT[+el.dataset.gp]/GT[2]*100).toFixed(1)+'%');
   document.querySelectorAll('[data-p]').forEach(el=>el.textContent=P[+el.dataset.p]);
   document.querySelectorAll('[data-pp]').forEach(el=>el.style.right=(P[+el.dataset.pp]/P[2]*100).toFixed(1)+'%');}
-function render(){applyGoals();RAREC.t=0;rareHide();
+function render(){applyGoals();RAREC.t=0;rareHide();try{renderPush()}catch(e){}
   const viewer=S.me==='viewer', me=EM.find(e=>e.id===S.me), inn=!!(me||viewer);
   document.body.classList.toggle('mgrm',viewer&&!!inn);
   $('pick').hidden=inn;$('app').hidden=!inn;$('who').hidden=!inn;
@@ -1562,6 +1567,7 @@ function render(){applyGoals();RAREC.t=0;rareHide();
     }
   }
   countTo($('teamPts'),team);
+  {const on=LIVE&&S.teamFile!=null;$('offRow').hidden=!on;if(on)$('offPts').textContent=S.teamFile}
   renderTeam(me,team);renderFeed();
   $('teamNudge').textContent=teamNudge(team);
   const lastIdx=S.entries.map(e=>e.emp).lastIndexOf(me.id);
@@ -1603,12 +1609,15 @@ const authed=id=>{try{return localStorage.getItem(AUTHK+id)==='1'}catch(e){retur
 function enterAs(id){S.me=id;S.tab='log';try{localStorage.setItem(KEY,S.me)}catch(e){}render();window.scrollTo(0,0);maybeShift()}
 function pinDots(){const v=$('pinIn').value;[...$('pinBx').children].forEach((d,i)=>d.classList.toggle('on',i<v.length))}
 const LOCKAV='<span class="lockav"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span>';
-function askAdmin(){S.pinFor='admin';$('pinErr').textContent='الرمز غلط، جرب مرة ثانية';$('pinAv').innerHTML=LOCKAV;$('pinT').textContent='صفحة الإدارة';$('pinSub').textContent='للإدارة بس. اكتب الرمز السري، 4 أرقام';$('pinDemo').textContent=' · في النسخة التجريبية: رمز الإدارة 1234';$('pinIn').value='';$('pinErr').hidden=true;pinDots();$('pin').hidden=false;setTimeout(()=>$('pinIn').focus(),60)}
-function askPin(id){const e=EM.find(x=>x.id===id);S.pinFor=id;$('pinErr').textContent='الرمز غلط، جرب مرة ثانية';$('pinAv').innerHTML=avx(e);$('pinT').textContent='أهلًا '+e.name;$('pinSub').textContent='اكتب رمزك السري، 4 أرقام';$('pinDemo').textContent=' · في النسخة التجريبية: الرمز 0000 للكل';$('pinIn').value='';$('pinErr').hidden=true;pinDots();$('pin').hidden=false;setTimeout(()=>$('pinIn').focus(),60)}
-$('pinIn').addEventListener('input',()=>{const el=$('pinIn');el.value=el.value.replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/\D/g,'').slice(0,4);pinDots();$('pinErr').hidden=true;
+function askAdmin(){S.pinFor='admin';$('pinErr').textContent='الرمز غلط، جرب مرة ثانية';$('pinAv').innerHTML=LOCKAV;$('pinT').textContent='صفحة الإدارة';$('pinSub').textContent='للإدارة بس. اكتب الرمز السري، 4 أرقام';$('pinDemo').textContent=' · في النسخة التجريبية: رمز الإدارة 1234';$('pinIn').value='';$('pinErr').hidden=true;pinDots();$('pin').hidden=false;$('pinPad').classList.remove('busy');if(FINE())setTimeout(()=>$('pinIn').focus(),60)}
+function askPin(id){const e=EM.find(x=>x.id===id);S.pinFor=id;$('pinErr').textContent='الرمز غلط، جرب مرة ثانية';$('pinAv').innerHTML=avx(e);$('pinT').textContent='أهلًا '+e.name;$('pinSub').textContent='اكتب رمزك السري، 4 أرقام';$('pinDemo').textContent=' · في النسخة التجريبية: الرمز 0000 للكل';$('pinIn').value='';$('pinErr').hidden=true;pinDots();$('pin').hidden=false;$('pinPad').classList.remove('busy');if(FINE())setTimeout(()=>$('pinIn').focus(),60)}
+$('pinIn').addEventListener('input',()=>{const el=$('pinIn');el.value=el.value.replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/\D/g,'').slice(0,4);pinDots();$('pinErr').hidden=true;
   if(el.value.length===4){if(S.pinFor==='admin'){if(LIVE)pwLive(el.value);else if(el.value==='1234')adminIn();else pinBad();return}if(LIVE){pinLive(el.value)}else if(el.value===PIN_DEMO){try{localStorage.setItem(AUTHK+S.pinFor,'1')}catch(e){}$('pin').hidden=true;buzz(12);enterAs(S.pinFor)}
     else{const b=$('pinBx');b.classList.remove('bad');void b.offsetWidth;b.classList.add('bad');$('pinErr').hidden=false;buzz([30,40,30]);setTimeout(()=>{el.value='';pinDots()},350)}}});
-$('pinBx').addEventListener('click',()=>$('pinIn').focus());
+const FINE=()=>window.matchMedia&&matchMedia('(hover: hover) and (pointer: fine)').matches;
+$('pinBx').addEventListener('click',()=>{if(FINE())$('pinIn').focus()});
+function pinPush(d){const el=$('pinIn');if($('pinPad').classList.contains('busy'))return;if(d==='del')el.value=el.value.slice(0,-1);else if(el.value.length<4)el.value+=d;else return;buzz(6);el.dispatchEvent(new Event('input'))}
+$('pinPad').addEventListener('click',e=>{const b=e.target.closest('[data-pd]');if(!b)return;e.preventDefault();e.stopPropagation();pinPush(b.dataset.pd)});
 $('pinForm').addEventListener('submit',ev=>ev.preventDefault());
 // ===== تنبيه رقم العميل المكرر (بالتشغيل الفعلي يدوّر بكل ملف الاشتراكات) =====
 const normNum=v=>String(v||'').replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/\D/g,'').slice(-8);
@@ -1646,6 +1655,7 @@ function hydrate(r,full){
   if(r.pk)r.pk.forEach(p=>{const k=pkg(p.id);if(k&&p.pts)k.pts=p.pts});
   if(r.goals&&r.goals.length>=2){const g=r.goals;GT=[g[0],g[1],g[g.length-1]]}
   if(r.team!==undefined)S.teamFile=r.team;
+  if(r.vapid)S.vapid=r.vapid;
   if(r.teamDays)S.teamDays=r.teamDays;
   const today=dKey(Date.now());
   if(r.xp){const tot=r.xp.tot||r.xp,td=r.xp.today||{};EM.forEach(e=>{S.xp[e.id]=tot[e.id]||0;S.xpT[e.id]=td[e.id]||0});
@@ -1696,17 +1706,17 @@ async function syncNow(){if(!LIVE||!TOKEN||document.hidden||S.syncing)return;S.s
   try{const r=await api('sync');if(r&&r.ok){hydrate(r,false);const busy=[...document.querySelectorAll('#det,#toast,#lvup,#teamc,#alld,#pin,#dup,#cf,#pf,#phs,#pw,#shift')].some(x=>x&&!x.hidden)||document.activeElement&&/INPUT|TEXTAREA/.test(document.activeElement.tagName);if(!busy)render()}else if(r&&r.err==='auth')authLost()}catch(e){}finally{S.syncing=false}}
 async function boot(){if(!LIVE){render();maybeShift();return}
   showLoad(true);
-  try{await loadAll();showLoad(false);render();maybeShift()}
+  try{await loadAll();showLoad(false);render();maybeShift();pushSync()}
   catch(e){showLoad(true,'تعذر الاتصال. تأكد من الإنترنت')}
   setInterval(syncNow,45000);document.addEventListener('visibilitychange',()=>{if(!document.hidden){syncNow();flushQ()}})}
-async function pinLive(v){const el=$('pinIn'),id=S.pinFor;$('pinErr').hidden=true;$('pinErr').textContent='الرمز غلط، جرب مرة ثانية';
+async function pinLive(v){const el=$('pinIn'),id=S.pinFor;$('pinErr').hidden=true;$('pinPad').classList.add('busy');$('pinErr').textContent='الرمز غلط، جرب مرة ثانية';
   try{const r=await api('login',{id,pin:v});
-    if(r&&r.ok){TOKEN=r.tk;try{localStorage.setItem(TKK,TOKEN);localStorage.setItem(AUTHK+id,'1')}catch(e){}$('pin').hidden=true;buzz(12);showLoad(true);try{await loadAll()}catch(e){}showLoad(false);enterAs(id);return}
-    if(r&&r.err==='no_pin')$('pinErr').textContent='ما انحط لك رمز للحين، كلم أحمد العلي';if(r&&r.err==='locked')$('pinErr').textContent='محاولات غلط كثير. جرب بعد ربع ساعة أو كلم أحمد العلي'}catch(e){$('pinErr').textContent='تعذر الاتصال، تأكد من الإنترنت'}
+    if(r&&r.ok){TOKEN=r.tk;try{localStorage.setItem(TKK,TOKEN);localStorage.setItem(AUTHK+id,'1')}catch(e){}$('pin').hidden=true;buzz(12);showLoad(true);try{await loadAll()}catch(e){}showLoad(false);enterAs(id);pushSync();return}
+    if(r&&r.err==='no_pin')$('pinErr').textContent='ما انحط لك رمز للحين، كلم أحمد العلي';if(r&&r.err&&!['pin','no_pin','locked'].includes(r.err))$('pinErr').textContent='صار خلل بالاتصال بالملف، جرب بعد شوي ('+String(r.err).slice(0,40)+')';if(!r)$('pinErr').textContent='ما وصل رد من الملف، جرب مرة ثانية';if(r&&r.err==='locked')$('pinErr').textContent='محاولات غلط كثير. جرب بعد ربع ساعة أو كلم أحمد العلي'}catch(e){$('pinErr').textContent='تعذر الاتصال، تأكد من الإنترنت'}
   const b=$('pinBx');b.classList.remove('bad');void b.offsetWidth;b.classList.add('bad');$('pinErr').hidden=false;buzz([30,40,30]);setTimeout(()=>{el.value='';pinDots()},350)}
 function adminIn(){$('pin').hidden=true;buzz(12);S.me='viewer';try{localStorage.setItem(KEY,'viewer')}catch(e){}render();window.scrollTo(0,0)}
-function pinBad(){const el=$('pinIn'),b=$('pinBx');b.classList.remove('bad');void b.offsetWidth;b.classList.add('bad');$('pinErr').hidden=false;buzz([30,40,30]);setTimeout(()=>{el.value='';pinDots()},350)}
-async function pwLive(v){$('pinErr').textContent='الرمز غلط، جرب مرة ثانية';try{const r=await api('login',{role:'admin',pw:v});if(r&&r.err==='locked')$('pinErr').textContent='محاولات غلط كثير. جرب بعد ربع ساعة';if(r&&r.err==='no_admin_pw')$('pinErr').textContent='ما انحط رمز للإدارة للحين';
+function pinBad(){const el=$('pinIn'),b=$('pinBx');$('pinPad').classList.remove('busy');b.classList.remove('bad');void b.offsetWidth;b.classList.add('bad');$('pinErr').hidden=false;buzz([30,40,30]);setTimeout(()=>{el.value='';pinDots()},350)}
+async function pwLive(v){$('pinPad').classList.add('busy');$('pinErr').textContent='الرمز غلط، جرب مرة ثانية';try{const r=await api('login',{role:'admin',pw:v});if(r&&r.err==='locked')$('pinErr').textContent='محاولات غلط كثير. جرب بعد ربع ساعة';if(r&&r.err==='no_admin_pw')$('pinErr').textContent='ما انحط رمز للإدارة للحين';if(r&&r.err&&!['pw','no_admin_pw','locked'].includes(r.err))$('pinErr').textContent='صار خلل بالاتصال بالملف، جرب بعد شوي ('+String(r.err).slice(0,40)+')';
     if(r&&r.ok){TOKEN=r.tk;try{localStorage.setItem(TKK,TOKEN);localStorage.setItem(KEY,'viewer')}catch(e){}$('pin').hidden=true;buzz(12);S.me='viewer';showLoad(true);try{await loadAll()}catch(e){}showLoad(false);render();window.scrollTo(0,0);return}}catch(e){$('pinErr').textContent='تعذر الاتصال، تأكد من الإنترنت'}
   pinBad()}
 function openDet(){S.d={platform:null,type:null,hes:null,extra:[]};$('dHesOther').value='';$('dNotes').value='';$('dWin').value='';renderDet();$('det').hidden=false;$('detForm').scrollTop=0}
@@ -1772,7 +1782,7 @@ document.addEventListener('click',ev=>{
   if(ev.target.closest('header h1')){S.tap=(S.tapT&&Date.now()-S.tapT<2500)?(S.tap||0)+1:1;S.tapT=Date.now();if(S.tap>=7){S.tap=0;mzSay(MZ.tap)}return}
   const pfe=ev.target.closest('[data-pf]');if(pfe&&!ev.target.closest('button')){openPf(pfe.dataset.pf);return}
   const t=ev.target.closest('button');if(!t)return;
-  if(t.dataset.sec){S.sec=t.dataset.sec;renderViewer();const n=document.querySelector('.dsec');if(n&&n.getBoundingClientRect().top<0)n.scrollIntoView({block:'start'});return}if(t.dataset.per){S.per=t.dataset.per;S.logAll=false;renderViewer();return}if(t.dataset.hesemp){S.hesEmp=t.dataset.hesemp;renderViewer();return}if(t.dataset.chk){S.chd.k=t.dataset.chk;S.chd.v=CHT[t.dataset.chk][2];renderDCh();return}if(t.dataset.chv){S.chd.v=Math.max(1,(parseInt($('dChV').value)||1)+(+t.dataset.chv));$('dChV').value=S.chd.v;renderDCh();return}if(t.dataset.chpub){S.chd.v=Math.max(1,parseInt($('dChV').value)||1);S.chd.r=$('dChR').value.trim();const c={...S.chd,from:Date.now()};confirmBox('تنشر التحدي للفريق؟','«'+chType(c)+': '+chTitle(c)+'»'+(c.r?' والجائزة: '+c.r:'')+'. التحدي بيطلع لكل الموظفين بصفحتهم الرئيسية لين الخميس.','انشره',()=>{CH=c;try{localStorage.setItem(CHK,JSON.stringify(CH))}catch(e){}send('challenge',{ch:c});renderViewer()});return}if(t.dataset.chstop){confirmBox('توقف التحدي؟','بيختفي من صفحة كل الموظفين.','أوقفه',()=>{CH=null;try{localStorage.removeItem(CHK)}catch(e){}send('challenge',{ch:null});renderViewer()});return}if(t.id==='cfOk'){$('cf').hidden=true;const f=S.cfFn;S.cfFn=null;if(f)f();return}if(t.id==='cfNo'){$('cf').hidden=true;S.cfFn=null;return}if(t.dataset.tv){S.tv[t.dataset.tv]=!S.tv[t.dataset.tv];renderViewer();return}if(t.id==='dLogMore'){S.logAll=!S.logAll;renderViewer();return}
+  if(t.dataset.sec){S.sec=t.dataset.sec;renderViewer();const n=document.querySelector('.dsec');if(n&&n.getBoundingClientRect().top<0)n.scrollIntoView({block:'start'});return}if(t.dataset.per){S.per=t.dataset.per;S.logAll=false;renderViewer();return}if(t.dataset.hesemp){S.hesEmp=t.dataset.hesemp;renderViewer();return}if(t.dataset.chk){S.chd.k=t.dataset.chk;S.chd.v=CHT[t.dataset.chk][2];renderDCh();return}if(t.dataset.chv){S.chd.v=Math.max(1,(parseInt($('dChV').value)||1)+(+t.dataset.chv));$('dChV').value=S.chd.v;renderDCh();return}if(t.dataset.chpub){S.chd.v=Math.max(1,parseInt($('dChV').value)||1);S.chd.r=$('dChR').value.trim();const c={...S.chd,from:Date.now()};confirmBox('تنشر التحدي للفريق؟','«'+chType(c)+': '+chTitle(c)+'»'+(c.r?' والجائزة: '+c.r:'')+'. التحدي بيطلع لكل الموظفين بصفحتهم الرئيسية لين الخميس.','انشره',()=>{CH=c;try{localStorage.setItem(CHK,JSON.stringify(CH))}catch(e){}send('challenge',{ch:c,txt:chType(c)+': '+chTitle(c)});renderViewer()});return}if(t.dataset.chstop){confirmBox('توقف التحدي؟','بيختفي من صفحة كل الموظفين.','أوقفه',()=>{CH=null;try{localStorage.removeItem(CHK)}catch(e){}send('challenge',{ch:null});renderViewer()});return}if(t.id==='cfOk'){$('cf').hidden=true;const f=S.cfFn;S.cfFn=null;if(f)f();return}if(t.id==='cfNo'){$('cf').hidden=true;S.cfFn=null;return}if(t.dataset.tv){S.tv[t.dataset.tv]=!S.tv[t.dataset.tv];renderViewer();return}if(t.id==='dLogMore'){S.logAll=!S.logAll;renderViewer();return}
   if(t.id==='goView'){askAdmin()}
   else if(t.id==='pwCancel')$('pw').hidden=true;
   else if(t.dataset.task)toggleTask(t.dataset.task,t);
@@ -1802,8 +1812,8 @@ document.addEventListener('click',ev=>{
   else if(t.dataset.undo!==undefined){const x=S.entries[+t.dataset.undo];if(x){if(x.id)send('undo',{id:x.id});if(x.emp===S.me)addXP(-(pkg(x.pkg).pts*10),null,true,'undo')}S.entries.splice(+t.dataset.undo,1);render()}
   else if(t.id==='detClose')closeDet();
   else if(t.id==='liveRetry'){showLoad(true);loadAll().then(()=>{showLoad(false);render();maybeShift()}).catch(()=>showLoad(true,'تعذر الاتصال. تأكد من الإنترنت'))}
-  else if(t.id==='toPick'){if(LIVE){TOKEN=null;try{localStorage.removeItem(TKK)}catch(e){}}S.me=null;try{localStorage.removeItem(KEY)}catch(e){}render();window.scrollTo(0,0)}
-  else if(t.id==='change'){try{if(S.me&&S.me!=='viewer')localStorage.removeItem(AUTHK+S.me)}catch(e){}if(LIVE){TOKEN=null;try{localStorage.removeItem(TKK)}catch(e){}}S.me=null;try{localStorage.removeItem(KEY)}catch(e){}render()}
+  else if(t.id==='toPick'){if(LIVE){pushDrop(TOKEN);TOKEN=null;try{localStorage.removeItem(TKK)}catch(e){}}S.me=null;try{localStorage.removeItem(KEY)}catch(e){}render();window.scrollTo(0,0)}
+  else if(t.id==='change'){try{if(S.me&&S.me!=='viewer')localStorage.removeItem(AUTHK+S.me)}catch(e){}if(LIVE){if(S.me!=='viewer')pushDrop(TOKEN);TOKEN=null;try{localStorage.removeItem(TKK)}catch(e){}}S.me=null;try{localStorage.removeItem(KEY)}catch(e){}render()}
   else if(t.id==='tGo')hideToast();
   else if(t.id==='meAv')openPh();
   else if(t.id==='phPick')$('phIn').click();
@@ -1831,6 +1841,39 @@ $('phIn').addEventListener('change',()=>{const f=$('phIn').files&&$('phIn').file
 $('detForm').addEventListener('submit',ev=>{ev.preventDefault();const m=missing();if(m.length){$('detMiss').textContent='لازم تعبي: '+m.join('، ');$('detMiss').style.color='var(--ink)';return}$('det').hidden=true;submit()});
 $('form').addEventListener('submit',ev=>{ev.preventDefault();$('client').blur();if($('client').value.trim()){$('warn').textContent='اختر الباقة تحت';$('warn').hidden=false}});
 renderMsgs();
+// ===== التنبيهات =====
+
+const IOS=/iPhone|iPad|iPod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const STANDALONE=()=>(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true;
+const PUSH_OK=()=>'serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window;
+const u8=b=>{b=b.replace(/-/g,'+').replace(/_/g,'/');while(b.length%4)b+='=';const r=atob(b),o=new Uint8Array(r.length);for(let i=0;i<r.length;i++)o[i]=r.charCodeAt(i);return o};
+const swReady=()=>Promise.race([navigator.serviceWorker.ready,new Promise((_,j)=>setTimeout(()=>j(new Error('sw')),2500))]);
+const BELL='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>';
+async function pushState(){if(!LIVE||!S.me||S.me==='viewer'||!S.vapid)return 'off';if(IOS&&!STANDALONE())return 'ios';if(!PUSH_OK())return 'off';
+  if(Notification.permission==='denied')return 'denied';
+  if(Notification.permission==='granted'){try{const r=await swReady(),sub=await r.pushManager.getSubscription();if(sub)return 'on'}catch(e){}}return 'ask'}
+const PUSHTX={ask:['فعّل التنبيهات','يوصلك تنبيه ببداية دوامك، ولما يوصل إيميل سامر، ومع كل اشتراك جديد بالفريق.','<button type="button" class="go" data-push="on">فعّل التنبيهات</button><button type="button" class="no" data-push="later">مو الحين</button>'],
+  ios:['التنبيهات تحتاج تثبيت الأداة','على الآيفون التنبيهات توصل بس إذا فتحت الأداة من أيقونتها. ثبّتها من زر المشاركة بسفاري ← «إضافة إلى الشاشة الرئيسية»، وافتحها من الأيقونة وفعّل التنبيهات من هناك.','<button type="button" class="no" data-push="later">تمام</button>'],
+  denied:['التنبيهات مقفلة','رفضت التنبيهات قبل لموقع الأداة. فعّلها من إعدادات التلفون أو المتصفح، وبعدها ارجع هني.',''],
+  on:['التنبيهات شغالة','توصلك تنبيهات بداية الدوام، وإيميل سامر، والاشتراكات الجديدة، وأهداف الفريق.','<button type="button" class="no" data-push="test">جرّب تنبيه</button>'],
+  busy:['لحظة…','نجهز التنبيهات على جهازك.','']};
+function pushFill(el,st,home){const t=PUSHTX[st];el.classList.toggle('on',st==='on');el.innerHTML=`<span class="pbi">${BELL}</span><div class="pbt"><b>${t[0]}</b><small>${t[1]}</small>${t[2]?`<div class="pbb">${home&&st==='ios'?t[2]:t[2]}</div>`:''}</div>`}
+async function renderPush(){const hc=$('pushCard'),pc=$('pushPf');if(!hc||!pc)return;const st=S.pushBusy?'busy':await pushState();S.pushSt=st;
+  let later=0;try{later=Number(localStorage.getItem('fx-push-later')||0)}catch(e){}
+  hc.hidden=!((st==='ask'||st==='ios'||st==='busy')&&Date.now()>later);if(!hc.hidden)pushFill(hc,st,true);
+  pc.hidden=st==='off';if(!pc.hidden)pushFill(pc,st==='ios'?'ios':st,false);if(st==='ios'&&!pc.hidden)pc.querySelector('.pbb')&&pc.querySelector('.pbb').remove()}
+async function pushOn(){if(!PUSH_OK())return;S.pushBusy=true;renderPush();
+  try{const perm=await Notification.requestPermission();if(perm!=='granted'){S.pushBusy=false;renderPush();return}
+    const r=await swReady();let sub=await r.pushManager.getSubscription();if(!sub)sub=await r.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:u8(S.vapid)});
+    const res=await api('sub',{sub:sub.toJSON()});S.pushBusy=false;renderPush();
+    liveMsg(res&&res.ok?'تمام، التنبيهات شغالة':'ما قدرنا نحفظ التنبيهات، جرب مرة ثانية')}
+  catch(e){S.pushBusy=false;renderPush();liveMsg('ما قدرنا نفعّل التنبيهات على هالجهاز')}}
+async function pushSync(){if(!LIVE||!PUSH_OK()||!TOKEN||!S.me||S.me==='viewer'||Notification.permission!=='granted')return;try{const r=await swReady(),sub=await r.pushManager.getSubscription();if(sub)await api('sub',{sub:sub.toJSON()})}catch(e){}}
+function pushDrop(tk){if(!LIVE||!tk||!PUSH_OK())return;navigator.serviceWorker.getRegistration().then(r=>r&&r.pushManager.getSubscription()).then(sub=>{if(sub)fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({a:'unsub',tk,endpoint:sub.endpoint})})}).catch(()=>{})}
+document.addEventListener('click',async ev=>{const b=ev.target.closest('[data-push]');if(!b)return;ev.stopPropagation();const k=b.dataset.push;
+  if(k==='on')pushOn();
+  else if(k==='later'){try{localStorage.setItem('fx-push-later',String(Date.now()+3*864e5))}catch(e){}renderPush()}
+  else if(k==='test'){b.disabled=true;try{const r=await api('testpush');liveMsg(r&&r.ok&&r.sent?'أرسلنا تنبيه تجربة، بيوصلك خلال ثواني':'ما وصل التنبيه. جرب تطفي التنبيهات وتفعّلها مرة ثانية')}catch(e){liveMsg('تعذر الاتصال')}b.disabled=false}},true);
 // ===== تثبيت الأداة على التلفون =====
 if(LIVE&&'serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 (()=>{if(!LIVE)return;const st=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone;if(st)return;
