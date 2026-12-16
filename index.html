@@ -353,7 +353,7 @@ body.mgrm .avx{background:#2A303B;color:var(--di)}
 .dsr{display:flex;align-items:center;gap:10px;padding:8px 2px;border-bottom:1px solid var(--dl);cursor:pointer;font-size:14px}
 .dsr:last-child{border-bottom:0}
 .dsr i{width:10px;height:10px;border-radius:3px;flex:none}
-.dsr b{flex:1;font-weight:700}
+.dsr b{flex:1;font-weight:700}.dsr .dsco{display:block;font-style:normal;font-weight:500;font-size:12px;color:var(--ds);margin-top:3px;line-height:1.5}.dshn{margin:10px 2px 0;font-size:12px;line-height:1.7;color:var(--ds)}
 .dsr strong{font-variant-numeric:tabular-nums}
 .dsr small{width:44px;text-align:left;color:var(--ds);font-variant-numeric:tabular-nums}
 .ehd{display:none}
@@ -1494,9 +1494,9 @@ function period(per){const T=todayDay(),h=nowH(),cur=[],prv=[];
   else{const dm=T.d.getDate();for(let j=dm-1;j>=1;j--)cur.push(DHj(j));cur.push(T);const pm=new Date(T.d);pm.setDate(0);DH.forEach(x=>{if(x.d.getMonth()===pm.getMonth()&&x.d.getFullYear()===pm.getFullYear()){if(x.d.getDate()<dm)prv.push(x);else if(x.d.getDate()===dm)prv.push(cut(x,h))}})}
   return {cur,prv}}
 function agg(days){const E={},TM={s3:0,s6:0,m3:0,m6:0,m12:0,vvip:0};let p=0,n=0;const daily=[];
-  EM.forEach(e=>E[e.id]={p:0,n:0,mix:{s3:0,s6:0,m3:0,m6:0,m12:0,vvip:0},hrs:0,tk:0,tkN:0,full:0,ok:0,daily:[]});
+  EM.forEach(e=>E[e.id]={p:0,sp:0,n:0,shN:0,with:{},mix:{s3:0,s6:0,m3:0,m6:0,m12:0,vvip:0},hrs:0,tk:0,tkN:0,full:0,ok:0,daily:[]});
   days.forEach(d=>{const dp={};let dt=0;EM.forEach(e=>dp[e.id]=0);
-    d.c.forEach(x=>{const P=pkg(x.pkg).pts;[x.emp].concat(x.co||[]).forEach(id=>{const o=E[id];if(!o)return;o.p+=P;o.n++;o.mix[pkK(x.pkg)]++;dp[id]+=P});TM[pkK(x.pkg)]++;p+=P;n++;dt+=P});
+    d.c.forEach(x=>{const P=pkg(x.pkg).pts,ppl=[x.emp].concat(x.co||[]).filter((id,i,a)=>E[id]&&a.indexOf(id)===i);ppl.forEach(id=>{const o=E[id];o.p+=P;o.sp+=P/ppl.length;o.n++;o.mix[pkK(x.pkg)]++;dp[id]+=P;if(ppl.length>1){o.shN++;ppl.forEach(j=>{if(j!==id)o.with[j]=(o.with[j]||0)+1})}});TM[pkK(x.pkg)]++;p+=P;n++;dt+=P});
     const H=d.today?nowH():d.part!=null?d.part:24;
     EM.forEach(e=>{const o=E[e.id],t=d.tk[e.id]||0;o.hrs+=Math.max(0,Math.min(H,e.h[1])-e.h[0]);o.daily.push(dp[e.id]);if(dp[e.id]>=GP()[0])o.ok++;o.tk+=t;o.tkN+=TK.length;if(t>=TK.length)o.full++});
     daily.push(dt)});
@@ -1577,9 +1577,14 @@ function renderKPIs(per,C,P,cur,prv){const cmp=CMP[per],N=cur.length,T=cur[N-1].
     $('k4').innerHTML=`<span class="dkl">المتوقع لنهاية اليوم</span><div class="dkv"><b>${pj}</b><small>تقريبًا</small></div><div class="dkd"><span class="dcp" style="background:${ST[k][0]}22;color:${ST[k][1]}">${ic(ST[k][3],12,2.2)}${msg}</span></div><div class="dkd">${end?'اليوم خلص':'إذا كمّل اليوم مثل آخر 4 أسابيع'}</div>`}
   else{const tg=C.daily.filter(v=>v>=GT[1]).length,id=C.daily.filter(v=>v>=GT[2]).length,fut=per==='week'?7-N:0;
     $('k4').innerHTML=`<span class="dkl">أيام وصلنا فيها التارقت</span><div class="dkv"><b>${tg}</b><small>من ${nDays(N)}${id?' · المثالي '+nDays(id):''}</small></div><div style="display:flex;gap:4px;flex-wrap:wrap;margin-top:2px">${C.daily.map((v,i)=>`<i data-tip="${tipAttr(dLong(cur[i].d),[['','الفريق',pw(v)]])}" style="width:13px;height:13px;border-radius:4px;background:${v>=GT[2]?'#E2C27E':v>=GT[1]?'#53C556':'#2E3440'}"></i>`).join('')}${'<i style="width:13px;height:13px;border-radius:4px;border:1px dashed #3A414D;box-sizing:border-box"></i>'.repeat(fut)}</div><div class="dleg" style="font-size:11px"><span><i class="dot" style="background:#53C556"></i>التارقت</span><span><i class="dot" style="background:#E2C27E"></i>المثالي</span><span><i class="dot" style="background:#2E3440"></i>أقل</span></div>`}}
-function renderShare(C){const tot=C.p,sc=EM.map(e=>({e,p:C.E[e.id].p})).sort((a,b)=>b.p-a.p),W=$('dShare').clientWidth||300;
-  $('dShare').innerHTML=tot?sc.filter(x=>x.p>0).map(x=>{const f=x.p/tot,lab=Math.round(f*100)+'%';return `<span data-tip="${tipAttr(x.e.name,[[x.e.c,'النقاط',x.p],['','النسبة',lab]])}" style="flex:${x.p} 1 0;background:${x.e.c};color:${x.e.id==='abdullah'?'#fff':'#0B0B0B'}">${f*W>40?lab:''}</span>`}).join(''):'<span style="flex:1;background:var(--dg);color:var(--ds);justify-content:center;font-weight:700">ما في نقاط للحين</span>';
-  $('dShareL').innerHTML=sc.map(x=>`<div class="dsr" data-pf="${x.e.id}"><i style="background:${x.e.c}"></i><b>${x.e.name}${rareB(x.e.id)}</b><strong>${pw(x.p)}</strong><small>${tot?Math.round(x.p/tot*100):0}%</small></div>`).join('')}
+// حصة كل موظف من نقاط الفريق: الاشتراك المشترك ينقسم بالتساوي بين اللي اشتغلوا عليه، عشان المجموع يطلع 100%
+const pws=n=>{n=Math.round(n*10)/10;return n%1?String(n)+' نقطة':pw(n)};
+function pct100(vals,tot){if(!tot)return vals.map(()=>0);const raw=vals.map(v=>v/tot*100),fl=raw.map(Math.floor);let left=100-fl.reduce((a,b)=>a+b,0);raw.map((r,i)=>[r-fl[i],i]).sort((a,b)=>b[0]-a[0]).forEach(([f,i])=>{if(left>0&&vals[i]>0){fl[i]++;left--}});return fl}
+function renderShare(C){const tot=C.p,sc=EM.map(e=>({e,p:C.E[e.id].sp,o:C.E[e.id]})).sort((a,b)=>b.p-a.p),W=$('dShare').clientWidth||300,pc=pct100(sc.map(x=>x.p),tot);
+  const withTxt=o=>{const ids=Object.keys(o.with);if(!o.shN||!ids.length)return '';const n=o.shN,names=ids.map(id=>{const e=EM.find(x=>x.id===id);return e?e.name:''}).filter(Boolean);return `<em class="dsco">${n===1?'اشتراك':n===2?'اشتراكين':n+' اشتراكات'} بالمشاركة مع ${names.join(' و')}</em>`};
+  $('dShare').innerHTML=tot?sc.map((x,i)=>({...x,pc:pc[i]})).filter(x=>x.p>0).map(x=>{const f=x.p/tot,lab=x.pc+'%';return `<span data-tip="${tipAttr(x.e.name,[[x.e.c,'حصته من النقاط',pws(x.p)],['','النسبة',lab]].concat(x.o.shN?[['','بالمشاركة',x.o.shN===1?'اشتراك واحد':x.o.shN+' اشتراكات']]:[]))}" style="flex:${x.p} 1 0;background:${x.e.c};color:${x.e.id==='abdullah'?'#fff':'#0B0B0B'}">${f*W>40?lab:''}</span>`}).join(''):'<span style="flex:1;background:var(--dg);color:var(--ds);justify-content:center;font-weight:700">ما في نقاط للحين</span>';
+  const anySh=sc.some(x=>x.o.shN);
+  $('dShareL').innerHTML=sc.map((x,i)=>`<div class="dsr" data-pf="${x.e.id}"><i style="background:${x.e.c}"></i><b>${x.e.name}${rareB(x.e.id)}${withTxt(x.o)}</b><strong>${pws(x.p)}</strong><small>${pc[i]}%</small></div>`).join('')+(anySh?'<p class="dshn">الاشتراك اللي ساهم فيه أكثر من موظف تنقسم نقاطه هني بينهم بالتساوي، عشان المجموع يطلع 100%. وبترتيب الموظفين كل واحد ياخذ نقاطه كاملة.</p>':'')}
 function renderEmp(per,C,P,cur){const sc=EM.map(e=>({e,o:C.E[e.id],q:P.E[e.id]})).sort((a,b)=>b.o.p-a.o.p),hr=nowH(),N=cur.length,GPv=GP();
   $('dEmpS').textContent='اضغط على أي موظف تشوف ملفه · التغيير '+CMP[per];$('dSpkH').textContent=per==='day'?'نقاطه ساعة بساعة':'نقاطه كل يوم';
   $('dEmp').innerHTML=sc.map((x,i)=>{const e=x.e,o=x.o,on=hr>=e.h[0]&&hr<e.h[1],ppc=o.n?(o.p/o.n).toFixed(1):'—',pph=o.hrs>=.25?(o.p/o.hrs).toFixed(1):'—';
