@@ -399,7 +399,7 @@ body.mgrm .avx{background:#2A303B;color:var(--di)}
 .dtc{font-size:12.5px;font-weight:800;padding:2px 10px;border-radius:999px;background:var(--dg);color:var(--ds);white-space:nowrap}
 .dtc.dok{background:rgba(83,197,86,.16);color:var(--dgood)}
 .dtb{height:6px;border-radius:999px;background:var(--dg);overflow:hidden}.dtb i{display:block;height:100%;border-radius:999px}
-.dtl{display:flex;flex-wrap:wrap;gap:5px}
+.dtl{display:flex;flex-wrap:wrap;gap:5px}.dto{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;padding:8px 10px;border-radius:10px;background:rgba(242,106,27,.10);border:1px solid rgba(242,106,27,.28);font-size:12.5px;color:var(--ds)}.dto b{color:#fff;font-weight:800;font-variant-numeric:tabular-nums}.dtoh{display:inline-flex;align-items:center;gap:5px;font-weight:800;color:#F7A06A}.dto.dt0{background:transparent;border-color:rgba(255,255,255,.1)}.dto.dt0 .dtoh{color:var(--ds)}
 .dtk{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:999px;border:1px dashed rgba(255,255,255,.16);color:var(--ds);white-space:nowrap}
 .dtk.dok{border-style:solid;border-color:transparent;background:rgba(83,197,86,.12);color:#9BE29D}
 .sam2{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;background:var(--dc2);font-size:13.5px;font-weight:700}
@@ -1486,7 +1486,7 @@ const nDays=n=>n===1?'يوم واحد':n===2?'يومين':n>=3&&n<=10?n+' أيا
 const tipAttr=(t,r)=>esc(JSON.stringify({t,r}));
 const cumAt=(cs,h,id)=>cs.filter(x=>x.h<=h&&(!id||has(x,id))).reduce((a,x)=>a+pkg(x.pkg).pts,0);
 function todayDay(){const d=new Date();d.setHours(0,0,0,0);const tk={};EM.forEach(e=>tk[e.id]=tasksDone(e.id));
-  return {d,today:true,c:S.entries.map(x=>{const t=new Date(x.t);return {emp:x.emp,co:x.co||[],pkg:x.pkg,h:t.getHours()+t.getMinutes()/60,client:x.client,t:x.t,dup:x.dup,hes:x.d&&x.d.hes,type:x.d&&x.d.type}}).sort((a,b)=>a.h-b.h),tk,sam:S.sam.by&&S.sam.doneAt?Math.round((S.sam.doneAt-S.sam.at)/6e4):null}}
+  return {d,today:true,c:S.entries.map(x=>{const t=new Date(x.t);return {emp:x.emp,co:x.co||[],pkg:x.pkg,h:t.getHours()+t.getMinutes()/60,client:x.client,t:x.t,dup:x.dup,hes:x.d&&x.d.hes,type:x.d&&x.d.type,ex:x.d&&x.d.extra}}).sort((a,b)=>a.h-b.h),tk,sam:S.sam.by&&S.sam.doneAt?Math.round((S.sam.doneAt-S.sam.at)/6e4):null}}
 const cut=(day,h)=>({d:day.d,c:day.c.filter(x=>x.h<=h),tk:day.tk,sam:day.sam,part:h});
 function period(per){const T=todayDay(),h=nowH(),cur=[],prv=[];
   if(per==='day'){cur.push(T);prv.push(cut(DHj(7),h))}
@@ -1619,15 +1619,19 @@ function renderHeat(per,cur){const HRS=[...Array(15)].map((_,i)=>9+i);let rows;
 function renderSamC(){const st=S.state||{},loc=S.samLocal||{},L=(S.samList&&S.samList.length?S.samList:(S.sam.at?[{id:'x',at:S.sam.at,_by:S.sam.by,_done:S.sam.doneAt}]:[]));
   $('dSamL').innerHTML=L.length?L.map(m=>{const x=st['sam|'+m.id]||loc[m.id]||(m._by?{by:m._by,done:m._done}:null),e=x&&EM.find(y=>y.id===x.by),mins=x?Math.max(0,Math.round((x.done-m.at)/6e4)):Math.round((Date.now()-m.at)/6e4);
     return `<div class="dsmr"><time>${hm(m.at)}</time><span>${x?`<span class="${mins<=15?'ok':'bad'}">تواصل ${e?e.name:''}</span> الساعة ${hm(x.done)}، بعد ${mins} ${mins===1?'دقيقة':mins===2?'دقيقتين':mins<=10?'دقايق':'دقيقة'} من وصوله`:`<span class="bad">ما أحد تواصل للحين</span> · وصل من ${mins} ${mins<=10?'دقايق':'دقيقة'}`}</span></div>`}).join(''):'<div class="dsmr"><span>ما وصل إيميل من سامر اليوم للحين. أول ما يوصل يطلع هني بوقته بالضبط، ويوصل الشباب تنبيه</span></div>'}
+// الأوت باوند لكل موظف بالفترة: كم تواصل، وكم اشترك منهم
+function obPer(id,cur){const ks=new Set(cur.map(d=>dKey(d.d))),n=(S.outRows||[]).filter(r=>r.e===id&&ks.has(r.d)).reduce((a,r)=>a+(+r.n||0),0),sb=cur.reduce((a,d)=>a+d.c.filter(x=>has(x,id)&&isOutX(x.ex)).length,0);return {n,sb}}
+function obLine(id,cur){const o=obPer(id,cur),cv=o.n?Math.round(o.sb/o.n*1000)/10:0;
+  return `<div class="dto${o.n||o.sb?'':' dt0'}"><span class="dtoh">${ic(I.chat,13,2)}الأوت باوند</span><span>تواصل مع <b>${fmt(o.n)}</b></span><span>اشترك منهم <b>${o.sb}</b></span>${o.n&&o.sb?`<span>التحويل <b><bdi dir="ltr">${cv}%</bdi></b></span>`:''}</div>`}
 function renderDTasks(per,C,cur){const hr=nowH(),m=S.sam;
   $('dTkS').textContent=per==='day'?'مين خلّص شنو ومتى، تسجيل تلقائي':'نسبة المهام اللي انخلصت، وكم يوم خلّص كل مهامه';
   if(per==='day'){$('dSam').innerHTML=ic(MAIL,18,1.8)+'<span>'+(m.at?(m.by?`إيميل سامر: وصل ${hm(m.at)} · تواصل ${EM.find(e=>e.id===m.by).name} الساعة ${hm(m.doneAt)}`:`إيميل سامر: وصل ${hm(m.at)} · <span style="color:${ST.critical[1]}">ما أحد تواصل للحين</span>`):'إيميل سامر: ما وصل للحين')+'</span>';
     $('dTk').innerHTML=EM.map(e=>{const dn=S.done[e.id]||{},n=tasksDone(e.id),st=hr>=e.h[1]?'خلّص دوامه':hr>=e.h[0]?'بالدوام الحين':'يبدأ دوامه '+hLbl(e.h[0]);
-      return `<div class="dtr" data-pf="${e.id}"><div class="dth">${avx(e,true)}<b>${e.name}${rareB(e.id)}<small>${st}</small></b><span class="dtc${n===TK.length?' dok':''}">${n} من ${TK.length}</span></div><div class="dtb"><i style="width:${n/TK.length*100}%;background:${e.c}"></i></div><div class="dtl">${TK.map(t=>dn[t.id]?`<span class="dtk dok">${ic(I.check,11,2.8)}${t.sh} · ${hm(dn[t.id])}</span>`:`<span class="dtk">${t.sh}</span>`).join('')}${dn.out?`<span class="dtk dok">${ic(I.check,11,2.8)}الأوت باوند · ${hm(dn.out)}</span>`:''}</div></div>`}).join('')}
+      return `<div class="dtr" data-pf="${e.id}"><div class="dth">${avx(e,true)}<b>${e.name}${rareB(e.id)}<small>${st}</small></b><span class="dtc${n===TK.length?' dok':''}">${n} من ${TK.length}</span></div><div class="dtb"><i style="width:${n/TK.length*100}%;background:${e.c}"></i></div><div class="dtl">${TK.map(t=>dn[t.id]?`<span class="dtk dok">${ic(I.check,11,2.8)}${t.sh} · ${hm(dn[t.id])}</span>`:`<span class="dtk">${t.sh}</span>`).join('')}${dn.out?`<span class="dtk dok">${ic(I.check,11,2.8)}الأوت باوند · ${hm(dn.out)}</span>`:''}</div>${obLine(e.id,cur)}</div>`}).join('')}
   else{const sm=cur.map(d=>d.sam).filter(v=>v!=null),av=sm.length?Math.round(sm.reduce((a,b)=>a+b,0)/sm.length):null;
     $('dSam').innerHTML=ic(MAIL,18,1.8)+'<span>'+(av!=null?`إيميل سامر: التواصل مع العملاء خلال ${av} دقيقة بالمتوسط`:'إيميل سامر: ما في بيانات للحين')+'</span>';
     $('dTk').innerHTML=EM.map(e=>{const o=C.E[e.id],pc=Math.round(o.tk/Math.max(1,o.tkN)*100);
-      return `<div class="dtr" data-pf="${e.id}"><div class="dth">${avx(e,true)}<b>${e.name}${rareB(e.id)}<small>خلّص كل مهامه ${o.full} من ${nDays(cur.length)}</small></b><span class="dtc${pc>=90?' dok':''}">${pc}%</span></div><div class="dtb"><i style="width:${pc}%;background:${e.c}"></i></div></div>`}).join('')}}
+      return `<div class="dtr" data-pf="${e.id}"><div class="dth">${avx(e,true)}<b>${e.name}${rareB(e.id)}<small>خلّص كل مهامه ${o.full} من ${nDays(cur.length)}</small></b><span class="dtc${pc>=90?' dok':''}">${pc}%</span></div><div class="dtb"><i style="width:${pc}%;background:${e.c}"></i></div>${obLine(e.id,cur)}</div>`}).join('')}}
 function renderLog(per,cur){const L=[];cur.forEach(d=>d.c.forEach(x=>L.push({...x,d:d.d})));L.sort((a,b)=>b.d-a.d||b.h-a.h);
   const per_=per==='day'?'اليوم':per==='week'?'هالأسبوع':'هالشهر',show=S.logAll?L:L.slice(0,8);
   $('dLogS').textContent=per_+' · '+cntC(L.length)+(L.length?' · اضغط على أي اشتراك تشوف ملف الموظف':'');
@@ -1887,7 +1891,7 @@ function hydrate(r,full){
     const tod=srv.filter(e=>dKey(e.t)===today),loc=S.entries.filter(e=>e.id&&pend.has(e.id)&&!ids.has(e.id));
     S.entries=tod.concat(loc).sort((a,b)=>a.t-b.t);
     if(full){S.allCloses=srv;DH.forEach(d=>{d.c=[];d.tk={};d.sam=null});const idx={};DH.forEach((d,i)=>idx[dKey(d.d)]=i);
-      srv.forEach(e=>{const k=dKey(e.t);if(k===today||idx[k]==null)return;const t=new Date(e.t);DH[idx[k]].c.push({emp:e.emp,co:e.co||[],pkg:e.pkg,h:t.getHours()+t.getMinutes()/60,client:e.client,hes:e.d.hes,type:e.d.type})});
+      srv.forEach(e=>{const k=dKey(e.t);if(k===today||idx[k]==null)return;const t=new Date(e.t);DH[idx[k]].c.push({emp:e.emp,co:e.co||[],pkg:e.pkg,h:t.getHours()+t.getMinutes()/60,client:e.client,hes:e.d.hes,type:e.d.type,ex:e.d.extra})});
       DH.forEach(d=>d.c.sort((a,b)=>a.h-b.h))}}
   if(r.tasks){const td=r.tasks[today]||{};EM.forEach(e=>{S.done[e.id]=Object.assign({},td[e.id]||{})});
     LQ.filter(x=>x.a==='task').forEach(x=>{const m=S.me;if(!m||!S.done[m])return;if(x.data.on)S.done[m][x.data.task]=x.data.ts;else delete S.done[m][x.data.task]});
