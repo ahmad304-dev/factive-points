@@ -642,7 +642,7 @@ a.tl3{text-decoration:none;-webkit-tap-highlight-color:transparent}.tl3:active{t
 .wnq p{margin:0;font-size:14.5px;line-height:1.75;white-space:pre-line;position:relative;padding-inline-start:14px;border-inline-start:3px solid var(--acc)}
 .wnq .wnm{display:flex;align-items:center;gap:8px;justify-content:space-between;font-size:12px;color:var(--sub)}
 .wnq .wnm span{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
-.wst{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr) 40px;align-items:center;gap:8px;font-size:13px}.wst div{height:8px;border-radius:999px;background:#ECE4D4;overflow:hidden}.wst i{display:block;height:100%;border-radius:999px}.wst small{text-align:left;color:var(--sub);font-variant-numeric:tabular-nums}
+.wst{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr) 40px;align-items:center;gap:8px;font-size:13px}.wst div{height:8px;border-radius:999px;background:#ECE4D4;overflow:hidden}.wst i{display:block;height:100%;border-radius:999px}.wst small{text-align:left;color:var(--sub);font-variant-numeric:tabular-nums}#wnHes button.wsto{display:grid!important;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr) 40px!important;align-items:center!important;gap:8px!important;width:100%!important;height:auto!important;min-height:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;padding:0!important;margin:0!important;font:inherit;font-size:13px!important;font-weight:inherit!important;color:inherit!important;text-align:right!important;cursor:pointer;justify-content:stretch!important}.wsto em{font-style:normal;font-size:11.5px;font-weight:700;color:var(--burnt,#C4521A);margin-inline-start:4px;text-decoration:underline;text-underline-offset:3px}.wnol{display:flex;flex-direction:column;gap:8px;margin:2px 0 4px;padding:10px;border-radius:12px;background:#F6F1E7;border:1px solid var(--line)}.wno p{margin:0;font-size:13.5px;line-height:1.7;color:var(--ink)}.wno small{display:block;margin-top:2px;font-size:11.5px;color:var(--sub)}.wno+.wno{border-top:1px dashed var(--line);padding-top:8px}
 .wpkb{background:#fff;border:1px solid var(--line)}.wpk{display:grid;grid-template-columns:1fr 1fr;gap:6px}.wpk button{justify-content:center;height:42px;border-radius:12px}.wpk button em{font-style:normal;min-width:18px;height:18px;border-radius:999px;background:var(--acc);color:#fff;font-size:11px;display:inline-flex;align-items:center;justify-content:center;padding:0 5px}
 .wsec{display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:800;color:var(--sub);margin-top:4px}.wlab{align-self:flex-start;font-size:11.5px;font-weight:800;padding:2px 9px;border-radius:999px;background:var(--soft);color:var(--acc)}
 .wtip{display:flex;gap:8px;padding:10px 12px;border-radius:14px;background:#FFF6E5;border:1px solid #F3DDB0;color:#7A5410;font-size:13px;line-height:1.6}.wtip svg{flex:none;margin-top:3px}.wtip div{display:flex;flex-direction:column;gap:4px}
@@ -1364,7 +1364,9 @@ S.wnF=null;
 function renderWins(){const L=$('wnL');if(!L)return;const W=[];for(let j=WB;j>=1;j--)W.push(DHj(j));W.push(todayDay());const cs=[];W.forEach(d=>d.c.forEach(x=>{if(x.hes)cs.push(x)}));
   const st=OPT.hes.map(o=>[o==='ما كان عنده تردد'?'بدون تردد':o,cs.filter(x=>x.hes===o).length]).sort((a,b)=>b[1]-a[1]),mx=Math.max(1,...st.map(r=>r[1]));
   const team=S.entries.filter(x=>x.d&&x.d.win).slice().reverse();
-  $('wnHes').innerHTML=`<b>الترددات اللي واجهناها هالأسبوع <span style="font-weight:400;color:var(--sub)">· من ${cntC(cs.length)}</span></b>`+st.filter(r=>r[1]).map(([o,v],i)=>`<div class="wst"><span>${o}</span><div><i style="width:${(v/mx*100).toFixed(1)}%;background:${i?'#C9C2B4':'var(--acc)'}"></i></div><small dir="ltr">${pctS(v,cs.length)}</small></div>`).join('');
+  const oth=[];W.forEach(d=>d.c.forEach(x=>{if(x.hes==='آخر')oth.push({...x,day:d.d})}));oth.sort((a,b)=>(b.t||b.day)-(a.t||a.day)||b.h-a.h);
+  const othL=S.wnOth?`<div class="wnol">${oth.length?oth.map(x=>{const e=EM.find(z=>z.id===x.emp);return `<div class="wno"><p>${x.ho?esc(x.ho):'<span style="color:var(--sub)">ما كتب تفاصيل</span>'}</p><small>${e?esc(short(e)):''} · ${dLong(x.day)} · ${pkg(x.pkg).name}</small></div>`}).join(''):'<div class="wno"><small>ما في ردود مكتوبة هالأسبوع</small></div>'}</div>`:'';
+  $('wnHes').innerHTML=`<b>الترددات اللي واجهناها هالأسبوع <span style="font-weight:400;color:var(--sub)">· من ${cntC(cs.length)}</span></b>`+st.filter(r=>r[1]).map(([o,v],i)=>o==='آخر'?`<button type="button" class="wst wsto" data-wnoth aria-expanded="${!!S.wnOth}"><span>آخر <em>${S.wnOth?'إخفاء':'شوف اللي كتبوه'}</em></span><div><i style="width:${(v/mx*100).toFixed(1)}%;background:${i?'#C9C2B4':'var(--acc)'}"></i></div><small dir="ltr">${pctS(v,cs.length)}</small></button>${othL}`:`<div class="wst"><span>${o}</span><div><i style="width:${(v/mx*100).toFixed(1)}%;background:${i?'#C9C2B4':'var(--acc)'}"></i></div><small dir="ltr">${pctS(v,cs.length)}</small></div>`).join('');
   const cnt=g=>team.filter(x=>g.hes&&x.d.hes===g.hes).length;
   $('wnPick').innerHTML='<b>اختار التردد اللي واجهته</b><div class="wpk">'+GUIDE.map(g=>{const c=cnt(g);return `<button type="button" data-wnf="${g.k}" aria-pressed="${S.wnF===g.k}">${g.n}${c?`<em>${c}</em>`:''}</button>`}).join('')+'</div>';
   const g=GUIDE.find(x=>x.k===S.wnF);
@@ -1379,6 +1381,7 @@ function renderWins(){const L=$('wnL');if(!L)return;const W=[];for(let j=WB;j>=1
     `<button type="button" class="wnfq" data-wnfq="${g.fq}">دوّر بالأسئلة الشائعة عن «${g.n}»</button>`;
   S.wnList=list}
 (()=>{const P=$('wnP');if(!P)return;P.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;
+  if(b.dataset.wnoth!=null){S.wnOth=!S.wnOth;renderWins();return}
   if(b.dataset.wnf!=null){S.wnF=S.wnF===b.dataset.wnf?null:b.dataset.wnf;renderWins();if(S.wnF)setTimeout(()=>$('wnPick').scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'}),60)}
   else if(b.dataset.wnfq){const inp=$('fqIn');inp.value=b.dataset.wnfq;S.fq.q=b.dataset.wnfq;S.fq.sec=null;S.fq.open={};S.fq.all=false;tOpen('faq')}
   else if(b.dataset.wncp!=null){const x=S.wnList[+b.dataset.wncp];if(!x)return;const done=()=>{b.classList.add('ok');b.lastChild.textContent='انتسخ';buzz(10);setTimeout(()=>{b.classList.remove('ok');b.lastChild.textContent='انسخ'},1600)};try{navigator.clipboard.writeText(x.w).then(done,()=>{fallbackCopy(x.w);done()})}catch(e){fallbackCopy(x.w);done()}}})})();
@@ -1486,7 +1489,7 @@ const nDays=n=>n===1?'يوم واحد':n===2?'يومين':n>=3&&n<=10?n+' أيا
 const tipAttr=(t,r)=>esc(JSON.stringify({t,r}));
 const cumAt=(cs,h,id)=>cs.filter(x=>x.h<=h&&(!id||has(x,id))).reduce((a,x)=>a+pkg(x.pkg).pts,0);
 function todayDay(){const d=new Date();d.setHours(0,0,0,0);const tk={};EM.forEach(e=>tk[e.id]=tasksDone(e.id));
-  return {d,today:true,c:S.entries.map(x=>{const t=new Date(x.t);return {emp:x.emp,co:x.co||[],pkg:x.pkg,h:t.getHours()+t.getMinutes()/60,client:x.client,t:x.t,dup:x.dup,hes:x.d&&x.d.hes,type:x.d&&x.d.type,ex:x.d&&x.d.extra}}).sort((a,b)=>a.h-b.h),tk,sam:S.sam.by&&S.sam.doneAt?Math.round((S.sam.doneAt-S.sam.at)/6e4):null}}
+  return {d,today:true,c:S.entries.map(x=>{const t=new Date(x.t);return {emp:x.emp,co:x.co||[],pkg:x.pkg,h:t.getHours()+t.getMinutes()/60,client:x.client,t:x.t,dup:x.dup,hes:x.d&&x.d.hes,type:x.d&&x.d.type,ex:x.d&&x.d.extra,ho:x.d&&x.d.hesOther}}).sort((a,b)=>a.h-b.h),tk,sam:S.sam.by&&S.sam.doneAt?Math.round((S.sam.doneAt-S.sam.at)/6e4):null}}
 const cut=(day,h)=>({d:day.d,c:day.c.filter(x=>x.h<=h),tk:day.tk,sam:day.sam,part:h});
 function period(per){const T=todayDay(),h=nowH(),cur=[],prv=[];
   if(per==='day'){cur.push(T);prv.push(cut(DHj(7),h))}
@@ -1891,7 +1894,7 @@ function hydrate(r,full){
     const tod=srv.filter(e=>dKey(e.t)===today),loc=S.entries.filter(e=>e.id&&pend.has(e.id)&&!ids.has(e.id));
     S.entries=tod.concat(loc).sort((a,b)=>a.t-b.t);
     if(full){S.allCloses=srv;DH.forEach(d=>{d.c=[];d.tk={};d.sam=null});const idx={};DH.forEach((d,i)=>idx[dKey(d.d)]=i);
-      srv.forEach(e=>{const k=dKey(e.t);if(k===today||idx[k]==null)return;const t=new Date(e.t);DH[idx[k]].c.push({emp:e.emp,co:e.co||[],pkg:e.pkg,h:t.getHours()+t.getMinutes()/60,client:e.client,hes:e.d.hes,type:e.d.type,ex:e.d.extra})});
+      srv.forEach(e=>{const k=dKey(e.t);if(k===today||idx[k]==null)return;const t=new Date(e.t);DH[idx[k]].c.push({emp:e.emp,co:e.co||[],pkg:e.pkg,h:t.getHours()+t.getMinutes()/60,client:e.client,hes:e.d.hes,type:e.d.type,ex:e.d.extra,ho:e.d.hesOther,t:e.t})});
       DH.forEach(d=>d.c.sort((a,b)=>a.h-b.h))}}
   if(r.tasks){const td=r.tasks[today]||{};EM.forEach(e=>{S.done[e.id]=Object.assign({},td[e.id]||{})});
     LQ.filter(x=>x.a==='task').forEach(x=>{const m=S.me;if(!m||!S.done[m])return;if(x.data.on)S.done[m][x.data.task]=x.data.ts;else delete S.done[m][x.data.task]});
@@ -2030,7 +2033,7 @@ document.addEventListener('click',ev=>{
   else if(t.id==='pinCancel'){$('pin').hidden=true;$('pinIn').blur()}
   else if(t.id==='dupBack'){$('dup').hidden=true;S.dupOf=null;$('client').focus()}
   else if(t.id==='dupGo'){$('dup').hidden=true;S.dupOk=normNum($('client').value);const b=document.querySelector(`[data-pk="${S.dupPk}"]`);if(b)b.click()}
-  else if(t.dataset.tab){if(t.dataset.tab==='tools'&&S.tab!=='tools'){S.tsub=null}S.tab=t.dataset.tab;render();window.scrollTo(0,0)}
+  else if(t.dataset.tab){if(S.tab!==t.dataset.tab){S.tabH=(S.tabH||[]).concat(S.tab).slice(-20)}if(t.dataset.tab==='tools'&&S.tab!=='tools'){S.tsub=null}S.tab=t.dataset.tab;render();window.scrollTo(0,0)}
   else if(t.dataset.board){S.board=t.dataset.board;render()}
   else if(t.dataset.nq){openNQ(t.dataset.nq==='1'?($('fqIn')&&$('fqIn').value.trim()):t.dataset.nq);return}
   else if(t.dataset.nqx){$('nq').hidden=true;return}
@@ -2062,6 +2065,33 @@ document.addEventListener('click',ev=>{
   else if(t.id==='phCancel')closePh();
   else if(t.id==='snd'){sndOn=!sndOn;try{localStorage.setItem(SK,sndOn?'1':'0')}catch(e){}sndBtn();if(sndOn)chime(false)}
 });
+// زر الرجوع بالأندرويد: يرجع خطوة داخل الأداة (يسكّر النافذة المفتوحة، أو يرجع للصفحة اللي قبل) بدل ما يطلع منها
+(()=>{const on=id=>{const e=$(id);return !!e&&!e.hidden&&getComputedStyle(e).display!=='none'},tap=sel=>{const b=document.querySelector(sel);if(b){b.click();return true}return false};
+  const steps=[
+    ()=>on('rarePop')&&(rareHide(),true),
+    ()=>on('dtip')&&(hideTip(),true),
+    ()=>on('cf')&&tap('#cfNo'),
+    ()=>on('dup')&&tap('#dupBack'),
+    ()=>on('pin')&&tap('#pinCancel'),
+    ()=>on('pw')&&tap('#pwCancel'),
+    ()=>on('lvup')&&tap('#lvGo'),
+    ()=>on('alld')&&tap('#adGo'),
+    ()=>on('teamc')&&tap('#tcGo'),
+    ()=>on('mz')&&($('mz').hidden=true,true),
+    ()=>on('nq')&&($('nq').hidden=true,true),
+    ()=>on('obS')&&($('obS').hidden=true,true),
+    ()=>on('det')&&(closeDet(),true),
+    ()=>on('phs')&&(closePh(),true),
+    ()=>on('shift')&&($('shift').hidden=true,true),
+    ()=>on('tv')&&tap('#tvX'),
+    ()=>on('pf')&&tap('#pfX'),
+    ()=>S.tab==='tools'&&S.tsub&&on('tBackB')&&tap('#tBackB'),
+    ()=>S.me==='viewer'&&S.sec&&S.sec!=='sum'&&tap('[data-sec="sum"]'),
+    ()=>{const h=S.tabH||[];while(h.length){const p=h.pop();if(p&&p!==S.tab&&document.querySelector('[data-tab="'+p+'"]')){if(p==='tools')S.tsub=null;S.tab=p;render();window.scrollTo(0,0);return true}}return false}];
+  const backStep=()=>{for(const f of steps){try{if(f())return true}catch(e){}}return false};
+  let armed=false;const arm=()=>{if(armed)return;try{history.pushState({fxb:1},'');armed=true}catch(e){}};
+  window.addEventListener('popstate',()=>{if(!armed)return;armed=false;if(backStep())arm();else if(S.me)mToast('اضغط رجوع مرة ثانية عشان تطلع من الأداة')});
+  document.addEventListener('pointerdown',arm,{capture:true,passive:true});document.addEventListener('keydown',arm,{capture:true})})();
 // الآيفون: لما يكون الكيبورد مفتوح، الشريط اللي تحت يطلع بنص الشاشة. نخفيه وقت الكتابة بأي خانة
 (()=>{const TXT='input:not([type=checkbox]):not([type=radio]):not([type=button]):not([type=submit]):not([type=range]):not([type=hidden]),textarea,select,[contenteditable=true]',B=document.body,isT=el=>!!(el&&el.matches&&el.matches(TXT));let to;
   document.addEventListener('focusin',e=>{if(isT(e.target)){clearTimeout(to);B.classList.add('typing')}});
