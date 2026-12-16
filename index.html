@@ -689,7 +689,7 @@ a.tl3{text-decoration:none;-webkit-tap-highlight-color:transparent}.tl3:active{t
 </main>
 
 <nav aria-label="الأقسام" class="dock">
-<style>.dock{position:fixed;inset-inline:0;bottom:0;z-index:4;background:rgba(246,241,231,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--line);padding:6px 16px calc(6px + env(safe-area-inset-bottom))}.dock div{max-width:560px;margin-inline:auto;display:flex}.dock button{flex:1;height:58px;border:0;background:transparent;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:12px;font-weight:700;color:var(--sub);position:relative}.dock button[aria-pressed=true]{color:var(--ink)}.dock button[aria-pressed=true] svg{color:var(--acc)}.dock button[aria-pressed=true]::after{content:'';position:absolute;bottom:3px;width:4px;height:4px;border-radius:50%;background:var(--acc)}body.typing .dock{display:none}</style>
+<style>.dock{position:fixed;inset-inline:0;bottom:0;z-index:4;background:rgba(246,241,231,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--line);padding:6px 16px calc(6px + env(safe-area-inset-bottom))}.dock div{max-width:560px;margin-inline:auto;display:flex}.dock button{flex:1;height:58px;border:0;background:transparent;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:12px;font-weight:700;color:var(--sub);position:relative}.dock button[aria-pressed=true]{color:var(--ink)}.dock button[aria-pressed=true] svg{color:var(--acc)}.dock button[aria-pressed=true]::after{content:'';position:absolute;bottom:3px;width:4px;height:4px;border-radius:50%;background:var(--acc)}body.typing .dock,body.kbd .dock{display:none}body.typing.dxp::after,body.kbd.dxp::after{display:none}</style>
 <div>
 <button type="button" data-tab="log" aria-pressed="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>سجّل</button>
 <button type="button" data-tab="tasks" aria-pressed="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M3.5 6l1.2 1.2L7 5M3.5 12l1.2 1.2L7 11M3.5 18l1.2 1.2L7 17"/></svg>مهامي<span class="dbg" id="tBadge"></span></button>
@@ -2053,8 +2053,11 @@ document.addEventListener('click',ev=>{
   else if(t.id==='phCancel')closePh();
   else if(t.id==='snd'){sndOn=!sndOn;try{localStorage.setItem(SK,sndOn?'1':'0')}catch(e){}sndBtn();if(sndOn)chime(false)}
 });
-$('client').addEventListener('focus',()=>document.body.classList.add('typing'));
-$('client').addEventListener('blur',()=>document.body.classList.remove('typing'));
+// الآيفون: لما يكون الكيبورد مفتوح، الشريط اللي تحت يطلع بنص الشاشة. نخفيه وقت الكتابة بأي خانة
+(()=>{const TXT='input:not([type=checkbox]):not([type=radio]):not([type=button]):not([type=submit]):not([type=range]):not([type=hidden]),textarea,select,[contenteditable=true]',B=document.body,isT=el=>!!(el&&el.matches&&el.matches(TXT));let to;
+  document.addEventListener('focusin',e=>{if(isT(e.target)){clearTimeout(to);B.classList.add('typing')}});
+  document.addEventListener('focusout',e=>{if(isT(e.target)){clearTimeout(to);to=setTimeout(()=>{if(!isT(document.activeElement))B.classList.remove('typing')},150)}});
+  const vv=window.visualViewport;if(vv){const chk=()=>B.classList.toggle('kbd',vv.height<window.innerHeight*.75);vv.addEventListener('resize',chk);chk()}})();
 $('client').addEventListener('input',()=>{$('warn').hidden=true});
 $('dHesOther').addEventListener('input',()=>{updMiss();const el=document.querySelector('[data-qq=hes]');const d=!!$('dHesOther').value.trim();el.classList.toggle('done',d);el.querySelector('.qn').innerHTML=d?ic(I.check,14,2.6):el.dataset.n});
 $('dNotes').addEventListener('input',()=>{const el=document.querySelector('[data-qq=notes]');const d=!!$('dNotes').value.trim();el.classList.toggle('done',d);el.querySelector('.qn').innerHTML=d?ic(I.check,14,2.6):el.dataset.n});
