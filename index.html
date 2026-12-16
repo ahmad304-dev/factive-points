@@ -105,6 +105,33 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
 .an{font-size:10.5px;color:var(--sub);font-weight:700}.adn{font-size:10.5px;font-weight:800;color:var(--acc)}
 .lvl1{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;font-weight:800;color:var(--burnt)}
 .dbg{position:absolute;top:5px;left:calc(50% + 4px);min-width:18px;height:18px;border-radius:999px;background:var(--acc);color:#fff;font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center;padding:0 5px;border:2px solid var(--bg)}.dbg:empty{display:none}
+
+/* كشف الإنجاز بعد الاشتراك */
+#achRv{position:fixed;inset:0;z-index:10;display:flex;align-items:center;justify-content:center;padding:24px;background:radial-gradient(circle at 50% 40%,rgba(var(--eg),.32),transparent 58%),#0B0B0B;color:#fff;text-align:center;overflow:hidden;animation:fade .25s ease-out}
+#achRv[hidden]{display:none}
+#achRv.out{animation:arOut .45s ease-in forwards}
+@keyframes arOut{to{opacity:0;transform:scale(1.04)}}
+#achRv .arRays{position:absolute;left:50%;top:42%;width:720px;height:720px;margin:-360px 0 0 -360px;background:repeating-conic-gradient(from 0deg,rgba(var(--eg),.16) 0 7deg,transparent 7deg 22deg);border-radius:50%;-webkit-mask:radial-gradient(circle,#000 18%,transparent 62%);mask:radial-gradient(circle,#000 18%,transparent 62%);animation:arSpin 18s linear infinite;pointer-events:none}
+@keyframes arSpin{to{transform:rotate(360deg)}}
+#achRv .arIn{position:relative;display:flex;flex-direction:column;align-items:center;gap:10px;max-width:340px}
+#achRv .arTag{font-size:13px;font-weight:800;letter-spacing:.2px;padding:6px 14px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);animation:arUp .5s .15s both}
+#achRv .arTag.rare{background:rgba(var(--eg),.22);border-color:rgba(var(--eg),.85);color:#fff;box-shadow:0 0 18px rgba(var(--eg),.55)}
+#achRv .arEm{margin:14px 0 20px;filter:drop-shadow(0 0 26px rgba(var(--eg),.85));animation:arPop .9s cubic-bezier(.2,1.4,.3,1) .1s both}
+#achRv .arEm .ew{width:150px;height:170px;margin:0}
+#achRv .arEm .ein svg{width:66px;height:66px}
+#achRv .arEm .etn{font-size:13px;padding:3px 11px;bottom:-8px}
+@keyframes arPop{0%{transform:scale(.2) rotate(-18deg);opacity:0}60%{transform:scale(1.12) rotate(4deg);opacity:1}100%{transform:none}}
+#achRv b.arN{font-size:30px;font-weight:800;line-height:1.3;animation:arUp .5s .45s both}
+#achRv .arD{margin:0;font-size:15px;line-height:1.6;color:rgba(255,255,255,.75);animation:arUp .5s .55s both}
+#achRv .arXp{margin-top:6px;font-size:17px;font-weight:800;padding:8px 18px;border-radius:999px;background:var(--acc,#F26A1B);color:#fff;box-shadow:0 6px 22px rgba(242,106,27,.45);animation:arUp .5s .7s both}
+#achRv .arCnt{font-size:12px;color:rgba(255,255,255,.55);animation:arUp .5s .8s both}
+#achRv .arGo{margin-top:14px;min-width:150px;height:46px;border:0;border-radius:999px;background:#fff;color:#111;font:inherit;font-size:15px;font-weight:800;animation:arUp .5s .9s both;position:relative;overflow:hidden}
+#achRv .arGo i{position:absolute;inset:auto 0 0 0;height:3px;background:rgba(var(--eg),1);transform-origin:right;animation:arBar var(--dur,3.6s) linear 1s both}
+@keyframes arBar{from{transform:scaleX(1)}to{transform:scaleX(0)}}
+@keyframes arUp{from{opacity:0;transform:translateY(12px)}}
+#achRv .arFx i{position:absolute;left:50%;top:42%;width:9px;height:9px;border-radius:2px;background:rgba(var(--eg),1);animation:arBurst 1.3s cubic-bezier(.2,.8,.3,1) .25s both}
+@keyframes arBurst{from{transform:translate(-50%,-50%) scale(.6);opacity:1}to{transform:translate(calc(-50% + var(--x)),calc(-50% + var(--y))) rotate(var(--r)) scale(1);opacity:0}}
+@media (prefers-reduced-motion:reduce){#achRv *,#achRv{animation:none!important}}
 </style>
 </head>
 <body>
@@ -1121,6 +1148,8 @@ const ACH=[
 const achGot=id=>ACH.filter(a=>a.v(id)>=a.g).map(a=>a.k);
 // ===== وسام نادر جنب الاسم: أندر إنجاز محد غيره بالفريق حققه =====
 const RARE_W={os100:12,o5k:11,t100:12,str30:11,os50:10,aziz:10,day5:10,t50:9,o2k:9,vip3:9,full30:9,os25:8,d5:8,str14:8,guard:8,o1k:7,g10:7,allp:7,f3:7,s25:6,t25:6,str7:6,os10:6,price:6,full10:5,perf:5,g5:5,day3:5,f5:5,vip1:4,o500:4,s10:4,fu5:4,dep5:4,wk5:4,f10:4,qa3:4,t10:3.5,d1:3,st5:3,fast:3,os1:3,co5:3,day2:2.5,o100:2,t5:2,tid:2,g1:2,s1:1.5,first:1};
+// خبرة الإنجاز حسب صعوبته: سهل 20 · متوسط 50 · صعب 100 · أسطوري 200
+const AXP_FIX={str30:100},axp=a=>AXP_FIX[a.k]!=null?AXP_FIX[a.k]:(w=>w<3?20:w<6?50:w<10?100:200)(RARE_W[a.k]||1);
 let RAREC={t:0,m:{}};
 // جنب الاسم: أعلى إنجاز عند الشخص، والإنجاز النادر (محد غيره حققه) بلمعة. إذا نفس الإنجاز يطلع واحد بس
 function rareOf(id){if(!RAREC.t||Date.now()-RAREC.t>800){const G={},m={},W=k=>RARE_W[k]||0;EM.forEach(e=>G[e.id]=achGot(e.id));
@@ -1135,6 +1164,28 @@ function rarePop(el){const id=el.dataset.rare,a=ACH.find(x=>x.k===el.dataset.rk)
   p.innerHTML=`<span class="rpw e-${a.e}${rn?' rn':''}"><span class="rpi"><i>${rareIc(a,18,2)}</i></span></span><div class="rpt"><small>${rn?'وسام نادر':'أعلى إنجاز'}</small><b>${a.n}</b><span>${a.d}</span><em>${rn?(e.id===S.me?'أنت الوحيد':short(e)+' الوحيد')+' بالفريق اللي حققه':(ro.n>1?'حققه '+ro.n+' من الفريق':'أعلى إنجاز عند '+(e.id===S.me?'ك':short(e)))}</em></div>`;
   p.hidden=false;const r=el.getBoundingClientRect(),w=Math.min(290,innerWidth-24);p.style.width=w+'px';
   p.style.left=Math.max(12,Math.min(innerWidth-w-12,r.left+r.width/2-w/2))+'px';const h=p.offsetHeight;let y=r.top-h-10;if(y<8)y=r.bottom+10;p.style.top=y+'px';S.rpEl=el}
+// خبرة الإنجازات: تنحسب للإنجازات الجديدة بس (من يوم التحديث)، ومرة وحدة لكل إنجاز
+function achReady(){const me=S.me;if(!me||me==='viewer')return false;if(S.achSetFor===me&&S.achSet)return true;const st=S.state;if(LIVE&&!st)return false;
+  const v=st&&st['achb|'+me];if(Array.isArray(v)){S.achSet=new Set(v);S.achSetFor=me;return true}
+  S.achSet=new Set(achGot(me));S.achSetFor=me;send('achb',{list:[...S.achSet]});return true}
+function achTake(L){if(!achReady())return [];const nw=(L||[]).filter(a=>a&&!S.achSet.has(a.k));if(!nw.length)return [];nw.forEach(a=>{S.achSet.add(a.k);addXP(axp(a),null,true,'ach','ach|'+a.k)});send('achb',{list:[...S.achSet]});return nw.map(a=>a.k)}
+const ovOpen=()=>['toast','det','nq','obS','cf','pin','pw','pf','lvup','alld','teamc','achRv','dup','shift'].some(id=>{const e=$(id);return e&&!e.hidden});
+function achCheck(show){if(!achReady())return;const L=achGot(S.me).filter(k=>!S.achSet.has(k)).map(k=>ACH.find(a=>a.k===k)).filter(Boolean);if(!L.length)return;const took=achTake(L);
+  if(!show)return;if(ovOpen())mToast('إنجاز جديد: '+L.map(a=>'«'+a.n+'»').join(' و')+' · +'+L.reduce((x,a)=>x+axp(a),0)*XM()+' خبرة');else{render();achReveal(L,null,took)}}
+// كشف الإنجاز الجديد بشكل واضح، وبعدها يختفي ويبين باقي تفاصيل الاشتراك
+function achReveal(list,done,took){took=took||list.map(a=>a.k);if(!list||!list.length){if(done)done();return}let R=$('achRv');
+  if(!R){R=document.createElement('div');R.id='achRv';R.setAttribute('role','dialog');R.setAttribute('aria-modal','true');R.hidden=true;document.body.appendChild(R)}
+  let i=0,tm=null;const DUR=reduce?2600:3600;
+  const finish=()=>{clearTimeout(tm);R.classList.add('out');setTimeout(()=>{R.hidden=true;R.classList.remove('out');R.innerHTML='';if(done)done()},reduce?0:420)};
+  const show=()=>{const a=list[i],rr=rareOf(S.me),rare=!!(rr.rare&&rr.rare.k===a.k)||EM.filter(e=>achGot(e.id).includes(a.k)).length===1,x=axp(a)*XM();
+    R.className='e-'+a.e;R.style.setProperty('--dur',(DUR/1000-1)+'s');
+    const fx=reduce?'':Array.from({length:22},(_,j)=>{const ang=j/22*Math.PI*2+Math.random()*.3,dist=120+Math.random()*90;return `<i style="--x:${(Math.cos(ang)*dist).toFixed(0)}px;--y:${(Math.sin(ang)*dist).toFixed(0)}px;--r:${(Math.random()*540).toFixed(0)}deg;${j%3?'':'background:#fff;'}"></i>`}).join('');
+    R.innerHTML=`<div class="arRays"></div><div class="arFx">${fx}</div><div class="arIn"><span class="arTag${rare?' rare':''}">${rare?'إنجاز نادر · محد غيرك بالفريق حققه':'إنجاز جديد'}</span><div class="arEm">${embHTML(a,true,0)}</div><b class="arN" id="arN">${a.n}</b><p class="arD">${a.d}</p>${took.includes(a.k)?`<span class="arXp">+${x} خبرة${XM()>1?' (دبل)':''}</span>`:''}${list.length>1?`<span class="arCnt">${i+1} من ${list.length}</span>`:''}<button type="button" class="arGo">${i<list.length-1?'الإنجاز الجاي':'كمّل'}<i></i></button></div>`;
+    R.setAttribute('aria-labelledby','arN');R.hidden=false;buzz([20,60,30,60,40]);if(sndOn)chime(true);
+    clearTimeout(tm);tm=setTimeout(next,DUR)};
+  const next=()=>{i++;if(i<list.length)show();else finish()};
+  R.onclick=ev=>{if(ev.target.closest('.arGo')||ev.target===R||ev.target.closest('.arIn')){clearTimeout(tm);next()}};
+  show()}
 function rareHide(){const p=$('rarePop');if(p)p.hidden=true;S.rpEl=null}
 document.addEventListener('click',ev=>{const el=ev.target.closest('[data-rare]');if(el){ev.stopPropagation();ev.preventDefault();rarePop(el);return}if(!ev.target.closest('#rarePop'))rareHide()},true);
 document.addEventListener('pointerover',ev=>{if(ev.pointerType!=='mouse')return;const el=ev.target.closest('[data-rare]');if(el)rarePop(el)});
@@ -1776,7 +1827,7 @@ function openOB(){$('obN').value='';$('obPrev').textContent='';const T=outDay(S.
 const obVal=()=>parseInt(String($('obN').value).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/\D/g,''),10)||0;
 function obPrev(){const n=obVal(),T=outDay(S.me,dKey(Date.now()));$('obPrev').textContent=n?'+'+outXpFor(T,n)*XM()+' خبرة'+(XM()>1?' (دبل)':''):''}
 $('obN').addEventListener('input',obPrev);
-function obSave(n){const me=S.me,td=dKey(Date.now()),T=outDay(me,td),xp=outXpFor(T,n)*XM(),wasAll=allDoneOf(me)&&!S.outRows.some(r=>r.e===me&&r.d===td);
+function obSave(n){setTimeout(()=>achCheck(true),1200);const me=S.me,td=dKey(Date.now()),T=outDay(me,td),xp=outXpFor(T,n)*XM(),wasAll=allDoneOf(me)&&!S.outRows.some(r=>r.e===me&&r.d===td);
   const r={id:uid(),d:td,e:me,n,t:Date.now(),xp};S.outRows.push(r);if(LIVE)send('outc',{id:r.id,n,t:r.t});
   if(xp)addXP(xp/XM(),$('obCard').querySelector('.reg'),false,'out','',true);$('obS').hidden=true;buzz(14);
   const before=achGot(me);render();const got=ACH.filter(a=>a.k[0]==='o'&&achGot(me).includes(a.k)&&!before.includes(a.k));
@@ -1831,7 +1882,7 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState!==
 // ===== رمز كل موظف (تجريبي هنا؛ بالتشغيل الفعلي يتحقق منه السكربت بملف الإعدادات) =====
 const AUTHK='factive-points-auth-',PIN_DEMO='0000';
 const authed=id=>{try{return localStorage.getItem(AUTHK+id)==='1'}catch(e){return false}};
-function enterAs(id){S.me=id;S.tab='log';try{localStorage.setItem(KEY,S.me)}catch(e){}render();window.scrollTo(0,0);maybeShift()}
+function enterAs(id){S.me=id;S.tab='log';try{localStorage.setItem(KEY,S.me)}catch(e){}render();window.scrollTo(0,0);maybeShift();if(!LIVE)achReady()}
 function pinDots(){const v=$('pinIn').value;[...$('pinBx').children].forEach((d,i)=>d.classList.toggle('on',i<v.length))}
 const LOCKAV='<span class="lockav"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span>';
 function askAdmin(){S.pinFor='admin';$('pinErr').textContent='الرمز غلط، جرب مرة ثانية';$('pinAv').innerHTML=LOCKAV;$('pinT').textContent='صفحة الإدارة';$('pinSub').textContent='للإدارة بس. اكتب الرمز السري، 4 أرقام';$('pinDemo').textContent=' · في النسخة التجريبية: رمز الإدارة 1234';$('pinIn').value='';$('pinErr').hidden=true;pinDots();$('pin').hidden=false;$('pinPad').classList.remove('busy');if(FINE())setTimeout(()=>$('pinIn').focus(),60)}
@@ -1906,7 +1957,9 @@ function hydrate(r,full){
     else if(done.length){const l=done[done.length-1],x=h(l.id);S.sam={at:l.at,n:l.n||1,by:x.by,doneAt:x.done,ids:[]}}
     else S.sam={at:null,n:0,by:null,doneAt:null,ids:[]};
     S.fastT={};done.forEach(m=>{const x=h(m.id);if(x&&x.by&&x.done&&m.at)(S.fastT[x.by]=S.fastT[x.by]||[]).push(x.done-m.at)})}
-  if(full){computeLife();derive()}}
+  if(full){computeLife();derive()}
+  if(r.state&&S.achSetFor===S.me&&S.achSet){const v=r.state['achb|'+S.me];if(Array.isArray(v))v.forEach(k=>S.achSet.add(k))}
+  if(full||r.state)setTimeout(()=>achCheck(true),400)}
 function computeLife(){const P=GP(),today=dKey(Date.now());const st=S.state||{};
   EM.forEach(e=>{const L=ZL();(S.allCloses||[]).forEach(c=>{if(!has(c,e.id)||dKey(c.t)===today)return;const k=c.pkg[0]==='s'?'s':c.pkg;L[k]=(L[k]||0)+1});
     DH.forEach(d=>{const p=dpts(d,e.id);if(p>=P[2])L.perfect++;if((d.tk[e.id]||0)>=TK.length)L.full++;const tp=teamOfDay(d);if(tp>=GT[2]&&p>0)L.tid++});
@@ -1980,12 +2033,12 @@ function submit(){
   if(lvl)add(RI.star,'مستوى جديد',msg,true);else add(RI.target,'الهدف الجاي',msg,false);
   if(nt!==oldT)add(RI.medal,'لقب جديد',nt,true);
   add(st1.rank<st0.rank?I.up:RI.medal,'الصدارة',st1.rank===1&&st0.rank!==1?'صرت الأول بالصدارة':passed.length&&st1.rank<st0.rank?`تعديت ${passed.join(' و')}، وصرت ${RN[st1.rank-1]}`:rankText(S.me),st1.rank===1&&st0.rank!==1);
-  newAch.forEach(a=>add(a.ic,'إنجاز جديد',a.n,true));
+  const achTook=achTake(newAch);newAch.forEach(a=>add(a.ic,'إنجاز جديد',a.n+(achTook.includes(a.k)?' · +'+axp(a)*XM()+' خبرة':''),true));
   add(I.flame,'كمّل على هالرتم',(nMine<=10?ORDN[nMine-1]+' اشتراك لك اليوم':'الاشتراك رقم '+nMine+' لك اليوم')+' · +'+(xpGain+(isOutX(dd.extra)?OUT_SUBX:0))*XM()+' خبرة'+(isOutX(dd.extra)?' (فيها +'+OUT_SUBX*XM()+' أوت باوند)':'')+(XM()>1?' (دبل)':''),false);
   add(RI.team,cr(tb,ta,GT[2])?'الفريق حقق التارقت المثالي':cr(tb,ta,GT[1])?'الفريق وصل التارقت':teamNudge(ta),'الفريق صار '+pw(ta)+' اليوم',tlv,`<div class="mb"><i id="tmb" style="width:${Math.min(100,tb/GT[2]*100)}%"></i></div>`);
   $('rw').innerHTML=rows.join('');
   S.pendTeam=cr(tb,ta,GT[2])?'ideal':cr(tb,ta,GT[1])?'target':null;if(cr(tb,ta,GT[1]))teamBonus(50);if(cr(tb,ta,GT[2]))teamBonus(100);
-  {const m6n=S.entries.filter(e=>e.emp===S.me&&e.pkg==='m6').length;let say=null;if(newAch.some(a=>a.k==='aziz'))say=S.entries.filter(e=>e.emp===S.me&&e.pkg==='vvip').length>=2?MZ.secret:MZ.record;else if(p.id==='vvip')say=pick(MZ.vvip);else if(p.id==='m12')say=pick(MZ.m12);else if(p.id==='m6'&&m6n>=2)say=pick(MZ.m6);if(say)setTimeout(()=>mzSay(say),1600)}
+  {const m6n=S.entries.filter(e=>e.emp===S.me&&e.pkg==='m6').length;let say=null;if(newAch.some(a=>a.k==='aziz'))say=S.entries.filter(e=>e.emp===S.me&&e.pkg==='vvip').length>=2?MZ.secret:MZ.record;else if(p.id==='vvip')say=pick(MZ.vvip);else if(p.id==='m12')say=pick(MZ.m12);else if(p.id==='m6'&&m6n>=2)say=pick(MZ.m6);if(say)setTimeout(()=>mzSay(say),1600+(newAch.length?newAch.length*3700+500:0))}
   T.style.setProperty('--gd',(d+.15).toFixed(2)+'s');
   S.fx={from:b,to:a,pts:p.pts};buzz([18,50,28]);
   render();
@@ -2000,6 +2053,7 @@ function submit(){
   }
   $('tGo').focus({preventScroll:true});
   chime(false);
+  if(newAch.length)setTimeout(()=>achReveal(newAch,null,achTook),reduce?0:350);
   dust(big||p.vip?[p.rc,'#F26A1B','#F6F1E7']:[p.rc,'#F6F1E7'],big||p.vip?60:32);
   if(lvl&&!reduce)setTimeout(()=>{if(T.hidden)return;R.classList.add('lvup');chime(true);buzz([10,40,10,40,30]);dust([p.rc,'#F26A1B','#FFF6D6'],big?80:50,true)},1250);
 }
@@ -2015,8 +2069,8 @@ document.addEventListener('click',ev=>{
   if(t.dataset.sec){S.sec=t.dataset.sec;renderViewer();const n=document.querySelector('.dsec');if(n&&n.getBoundingClientRect().top<0)n.scrollIntoView({block:'start'});return}if(t.dataset.per){S.per=t.dataset.per;S.logAll=false;renderViewer();return}if(t.dataset.hesemp){S.hesEmp=t.dataset.hesemp;renderViewer();return}if(t.dataset.chk){S.chd.k=t.dataset.chk;S.chd.v=CHT[t.dataset.chk][2];renderDCh();return}if(t.dataset.chv){S.chd.v=Math.max(1,(parseInt($('dChV').value)||1)+(+t.dataset.chv));$('dChV').value=S.chd.v;renderDCh();return}if(t.dataset.chpub){S.chd.v=Math.max(1,parseInt($('dChV').value)||1);S.chd.r=$('dChR').value.trim();const c={...S.chd,from:Date.now()};confirmBox('تنشر التحدي للفريق؟','«'+chType(c)+': '+chTitle(c)+'»'+(c.r?' والجائزة: '+c.r:'')+'. التحدي بيطلع لكل الموظفين بصفحتهم الرئيسية لين الخميس.','انشره',()=>{CH=c;try{localStorage.setItem(CHK,JSON.stringify(CH))}catch(e){}send('challenge',{ch:c,txt:chType(c)+': '+chTitle(c)});renderViewer()});return}if(t.dataset.chstop){confirmBox('توقف التحدي؟','بيختفي من صفحة كل الموظفين.','أوقفه',()=>{CH=null;try{localStorage.removeItem(CHK)}catch(e){}send('challenge',{ch:null});renderViewer()});return}if(t.id==='cfOk'){$('cf').hidden=true;const f=S.cfFn;S.cfFn=null;if(f)f();return}if(t.id==='cfNo'){$('cf').hidden=true;S.cfFn=null;return}if(t.dataset.tv){S.tv[t.dataset.tv]=!S.tv[t.dataset.tv];renderViewer();return}if(t.id==='dLogMore'){S.logAll=!S.logAll;renderViewer();return}
   if(t.id==='goView'){askAdmin()}
   else if(t.id==='pwCancel')$('pw').hidden=true;
-  else if(t.dataset.task)toggleTask(t.dataset.task,t);
-  else if(t.id==='samGo'){const m=S.sam,a0=achGot(S.me);m.by=S.me;m.doneAt=Date.now();const SL=S.samList||[],ats=(m.ids||[]).map(i=>{const x=SL.find(z=>z.id===i);return (x&&x.at)||m.at});(m.ids||[]).forEach((i,j)=>{S.samLocal=S.samLocal||{};S.samLocal[i]={by:S.me,at:ats[j],done:m.doneAt}});send('sam',{ids:m.ids||[],at:m.at});m.ids=[];(ats.length?ats:[m.at]).forEach(a=>{if(a)(S.fastT[S.me]=S.fastT[S.me]||[]).push(m.doneAt-a)});addXP(SAMX,t);{const nw=achGot(S.me).filter(k=>!a0.includes(k)).map(k=>ACH.find(a=>a.k===k));if(nw.length)setTimeout(()=>mToast('إنجاز جديد: '+nw.map(a=>'«'+a.n+'»').join(' و')),900)}buzz(15);taskHead(false,reduce?0:860);renderProfile(EM.find(e=>e.id===S.me))}
+  else if(t.dataset.task){toggleTask(t.dataset.task,t);setTimeout(()=>achCheck(true),2600)}
+  else if(t.id==='samGo'){const m=S.sam,a0=achGot(S.me);m.by=S.me;m.doneAt=Date.now();const SL=S.samList||[],ats=(m.ids||[]).map(i=>{const x=SL.find(z=>z.id===i);return (x&&x.at)||m.at});(m.ids||[]).forEach((i,j)=>{S.samLocal=S.samLocal||{};S.samLocal[i]={by:S.me,at:ats[j],done:m.doneAt}});send('sam',{ids:m.ids||[],at:m.at});m.ids=[];(ats.length?ats:[m.at]).forEach(a=>{if(a)(S.fastT[S.me]=S.fastT[S.me]||[]).push(m.doneAt-a)});addXP(SAMX,t);setTimeout(()=>achCheck(true),900);buzz(15);taskHead(false,reduce?0:860);renderProfile(EM.find(e=>e.id===S.me))}
   else if(t.id==='samDemo'){const m=S.sam;if(!m.at){m.at=Date.now();m.n=14;m.by=null;chime(false);buzz([20,60,20])}else{m.at=null;m.by=null;m.doneAt=null}taskHead(false)}
   else if(t.id==='lvGo')$('lvup').hidden=true;
   else if(t.id==='tcGo'){$('teamc').hidden=true;$('tcFx').innerHTML='';nextOverlay(300)}
