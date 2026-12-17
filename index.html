@@ -982,9 +982,11 @@ function renderPath(me,my){
   const fr=ni<0?1:Math.min(1,my/nx);$('lvArc').setAttribute('stroke-dashoffset',(251.3*(1-fr)).toFixed(1));
   const st1=standing(me.id);$('rkB').className='rkB'+(st1.rank===1&&my>0?' one':'');$('rkB').innerHTML=(st1.rank===1&&my>0?ic(MONO.vvip,11,2.2):'')+'#'+st1.rank;
 }
+// حصة كل موظف من نقاط الفريق اليوم: الاشتراك المشترك ينقسم بين اللي ساهموا فيه، عشان شريط الفريق يوقف عند رقم الفريق الصحيح
+const spOf=id=>S.entries.reduce((a,e)=>{const ppl=[e.emp].concat(e.co||[]).filter((x,i,arr)=>arr.indexOf(x)===i);return ppl.includes(id)?a+pkg(e.pkg).pts/ppl.length:a},0);
 function renderTeam(me,team,bar='tbr',leg='tleg'){const mid=me?me.id:null, den=Math.max(GT[2],team);
-  const sc=EM.map(e=>({e,p:ptsOf(e.id)})).sort((a,b)=>b.p-a.p);
-  $(bar).innerHTML=sc.filter(x=>x.p>0).map((x,i)=>`<i style="width:${(x.p/den*100).toFixed(2)}%;background:${x.e.c};--d:${(i*.12).toFixed(2)}s"></i>`).join('');
+  const sc=EM.map(e=>({e,p:ptsOf(e.id),sp:spOf(e.id)})).sort((a,b)=>b.p-a.p);
+  $(bar).innerHTML=sc.filter(x=>x.sp>0).sort((a,b)=>b.sp-a.sp).map((x,i)=>`<i style="width:${(x.sp/den*100).toFixed(2)}%;background:${x.e.c};--d:${(i*.12).toFixed(2)}s"></i>`).join('');
   $(leg).innerHTML=sc.map((x,i)=>{const p=x.p,isMe=x.e.id===mid,st=p>=GP()[2]?'حقق المثالي':p>=GP()[1]?'وصل التارقت':p>=GP()[0]?'حقق الحد الأدنى':'باقي '+pw(GP()[0]-p)+' على الحد الأدنى';
     return `<div class="er" data-pf="${x.e.id}" style="cursor:pointer;--d:${(.1+i*.08).toFixed(2)}s${isMe?`;border-color:${x.e.c}`:''}">${avx(x.e,true)}<div class="erm"><div class="ert"><b>${isMe?'أنت':short(x.e)}${rareB(x.e.id)}</b><small>${st}</small><strong dir="ltr">${p}</strong></div><div class="erb"><i style="width:${Math.min(100,p/GP()[2]*100)}%;background:${x.e.c}"></i><s style="right:${GP()[0]/GP()[2]*100}%"></s><s style="right:${GP()[1]/GP()[2]*100}%"></s></div><div class="erk">${[0,1,2].map(k=>`<span class="${p>=GP()[k]?'ok':''}" style="${k<2?`right:${(GP()[k]/GP()[2]*100).toFixed(1)}%`:'left:0'}">${GP()[k]}</span>`).join('')}</div></div></div>`}).join('');
 }
