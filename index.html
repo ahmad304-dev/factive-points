@@ -1684,7 +1684,7 @@ function renderSamC(){const st=S.state||{},loc=S.samLocal||{},L=(S.samList&&S.sa
   $('dSamL').innerHTML=L.length?L.map(m=>{const x=st['sam|'+m.id]||loc[m.id]||(m._by?{by:m._by,done:m._done}:null),e=x&&EM.find(y=>y.id===x.by),mins=x?Math.max(0,Math.round((x.done-m.at)/6e4)):Math.round((Date.now()-m.at)/6e4);
     return `<div class="dsmr"><time>${hm(m.at)}</time><span>${x?`<span class="${mins<=15?'ok':'bad'}">تواصل ${e?e.name:''}</span> الساعة ${hm(x.done)}، بعد ${mins} ${mins===1?'دقيقة':mins===2?'دقيقتين':mins<=10?'دقايق':'دقيقة'} من وصوله`:`<span class="bad">ما أحد تواصل للحين</span> · وصل من ${mins} ${mins<=10?'دقايق':'دقيقة'}`}</span></div>`}).join(''):'<div class="dsmr"><span>ما وصل إيميل من سامر اليوم للحين. أول ما يوصل يطلع هني بوقته بالضبط، ويوصل الشباب تنبيه</span></div>'}
 // الأوت باوند لكل موظف بالفترة: كم تواصل، وكم اشترك منهم
-function obPer(id,cur){const ks=new Set(cur.map(d=>dKey(d.d))),n=(S.outRows||[]).filter(r=>r.e===id&&ks.has(r.d)).reduce((a,r)=>a+(+r.n||0),0),sb=cur.reduce((a,d)=>a+d.c.filter(x=>has(x,id)&&isOutX(x.ex)).length,0);return {n,sb}}
+function obPer(id,cur){const ks=new Set(cur.map(d=>dKey(d.d))),n=(S.outRows||[]).filter(r=>r.e===id&&ks.has(r.d)).reduce((a,r)=>a+(+r.n||0),0),sb=cur.reduce((a,d)=>a+d.c.filter(x=>x.emp===id&&isOutX(x.ex)).length,0);return {n,sb}}
 function obLine(id,cur){const o=obPer(id,cur),cv=o.n?Math.round(o.sb/o.n*1000)/10:0;
   return `<div class="dto${o.n||o.sb?'':' dt0'}"><span class="dtoh">${ic(I.chat,13,2)}الأوت باوند</span><span>تواصل مع <b>${fmt(o.n)}</b></span><span>اشترك منهم <b>${o.sb}</b></span>${o.n&&o.sb?`<span>التحويل <b><bdi dir="ltr">${cv}%</bdi></b></span>`:''}</div>`}
 function renderDTasks(per,C,cur){const hr=nowH(),m=S.sam;
@@ -1724,7 +1724,7 @@ function renderViewer(){RAREC.t=0;rareHide();{const sec=S.sec||'sum';document.qu
     else el.innerHTML=tbl(['اليوم'].concat(EM.map(e=>short(e)),['الفريق']),cur.map(d=>[d.today?'اليوم':dShort(d.d)].concat(EM.map(e=>dpts(d,e.id)),[dpts(d)])))}
   else if(per==='day')chartDay(el,lg);else chartCols(el,lg,per,cur);
   renderShare(C);renderEmp(per,C,P,cur);renderMix(C);renderHeat(per,cur);renderHes(per,cur);try{renderVRdy(per,cur)}catch(e){};renderDCh();renderDTasks(per,C,cur);renderSamC();renderNQ();renderOut(cur);renderLog(per,cur);renderLeads(cur);renderFriday();renderRec()}
-function renderOut(cur){const from=dKey(cur[0].d),td=dKey(Date.now()),R0=S.outRows.filter(r=>r.d>=from),subs=id=>(S.allCloses||[]).filter(c=>dKey(c.t)>=from&&dKey(c.t)!==td&&(!id||has(c,id))&&isOutX(c.d&&c.d.extra)).length+S.entries.filter(x=>(!id||has(x,id))&&isOutX(x.d&&x.d.extra)).length,
+function renderOut(cur){const from=dKey(cur[0].d),td=dKey(Date.now()),R0=S.outRows.filter(r=>r.d>=from),subs=id=>(S.allCloses||[]).filter(c=>dKey(c.t)>=from&&dKey(c.t)!==td&&(!id||c.emp===id)&&isOutX(c.d&&c.d.extra)).length+S.entries.filter(x=>(!id||x.emp===id)&&isOutX(x.d&&x.d.extra)).length,
   row=id=>{const n=R0.filter(r=>!id||r.e===id).reduce((a,r)=>a+r.n,0),s=subs(id);return [fmt(n),s,n?(s/n*100).toFixed(1)+'%':'—']};
   $('dOut').innerHTML=tbl(['','تواصل','اشتراكات','نسبة التحويل'],EM.map(e=>[e.name].concat(row(e.id))).concat([['الفريق'].concat(row(null))]));
   $('dOutI').textContent='الموظف يكتب عدد اللي تواصل معهم بنفسه من صفحة المهام، وكل شخص بنص نقطة خبرة. والاشتراك من الأوت باوند ياخذ +'+OUT_SUBX+' خبرة زيادة. نسبة التحويل: كم اشتراك من كل 100 تواصل'}
@@ -1822,7 +1822,8 @@ const OUT_OPT='أوت باوند (لستة البونص)',isOutX=a=>(a||[]).some
 const outDay=(id,d)=>S.outRows.filter(r=>r.e===id&&r.d===d).reduce((a,r)=>a+r.n,0);
 const outLife=id=>S.outRows.filter(r=>r.e===id).reduce((a,r)=>a+r.n,0);
 const outXpFor=(T,n)=>Math.floor((T+n)/2)-Math.floor(T/2);
-function outSubs(id){const td=dKey(Date.now());return (S.allCloses||[]).filter(c=>dKey(c.t)!==td&&has(c,id)&&isOutX(c.d&&c.d.extra)).length+S.entries.filter(x=>has(x,id)&&isOutX(x.d&&x.d.extra)).length}
+// اشتراكات الأوت باوند تنحسب للي سجّل الاشتراك بنفسه بس، مو للمساهمين
+function outSubs(id){const td=dKey(Date.now());return (S.allCloses||[]).filter(c=>dKey(c.t)!==td&&c.emp===id&&isOutX(c.d&&c.d.extra)).length+S.entries.filter(x=>x.emp===id&&isOutX(x.d&&x.d.extra)).length}
 function renderOB(){if(!$('obCard')||!S.me||S.me==='viewer')return;const me=S.me,td=dKey(Date.now()),T=outDay(me,td),L=outLife(me),dn=S.done[me]||{},left=TK.filter(t=>!dn[t.id]).length,open=!left;
   const c=$('obCard');c.classList.toggle('lk',!open);c.classList.toggle('op',open);$('obSt').textContent=open?'مفتوحة':'مقفلة';
   $('obS2').textContent=open?'انفتحت، ابدأ الحين مع لستة البونص · كل شخص تتواصل معاه = نص نقطة خبرة':'لستة البونص · تنفتح بعد مهامك اليومية';
@@ -1953,6 +1954,9 @@ function renderVRdy(per,cur){const box=$('dRdy');if(!box)return;const ks=new Set
 // ===== «شنو الجديد»: يطلع مرة وحدة بكل جهاز أول ما يفتح الأداة بعد كل تحديث =====
 // كل تحديث جديد: أضفه فوق القائمة (الأحدث أول). f: all للكل · emp للموظفين · adm لصفحة الإدارة
 const WN=[
+  {v:'2026-12-23b',d:'23 ديسمبر',items:[
+    {ic:'target',t:'اشتراكات الأوت باوند',s:'تنحسب بس للي سجّل الاشتراك بنفسه، مو للمساهمين. إنجازات الأوت باوند ونسبة التحويل صارت على هالأساس.',f:'all'}
+  ]},
   {v:'2026-12-23',d:'23 ديسمبر',items:[
     {ic:'check',t:'شلنا مهمة «لم يرد حتى الآن»',s:'صارت مهام اليوم 5 بدل 6.',f:'all'},
     {ic:'flame',t:'كرت «جاهز للدفع» صار أبسط',s:'اضغط «أنا أكلمه الحين»: ينسخ رقم العميل، والباقين يشوفون إنك ماسكه. وإذا ما تقدر تكمل معاه، اضغط «ما أقدر أكمل معاه الحين» ويرجع للباقين.',f:'emp'},
