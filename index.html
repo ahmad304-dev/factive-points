@@ -830,6 +830,13 @@ a.tl3{text-decoration:none;-webkit-tap-highlight-color:transparent}.tl3:active{t
 <button type="button" class="btn2" id="dupGo" style="height:50px">سجّله على أي حال (تجديد أو ترقية)</button>
 <p class="eyebrow" style="margin:0;font-size:12.5px;text-align:center">لو سجّلته، يوصل تنبيه للإدارة عشان يتأكدون</p>
 </div></div>
+<div id="wn" hidden style="position:fixed;inset:0;z-index:7;background:rgba(17,17,17,.5);display:flex;align-items:flex-end;justify-content:center">
+<style>#wn .sheet{gap:14px;color:var(--ink)}.nwh{display:flex;align-items:center;gap:12px}.nwh>span{width:46px;height:46px;flex:none;border-radius:14px;background:#111;color:#F26A1B;display:grid;place-items:center}.nwh b{display:block;font-size:19px;font-weight:800}.nwh small{font-size:13px;color:var(--sub)}.nwv{font-size:12px;font-weight:800;color:var(--sub);margin:4px 2px -4px}.nwl{display:flex;flex-direction:column;gap:10px}.nwr{display:flex;gap:12px;align-items:flex-start;padding:14px;border-radius:16px;background:#fff;border:1px solid var(--line)}.nwr>span{width:36px;height:36px;flex:none;border-radius:11px;background:var(--soft);color:var(--acc);display:grid;place-items:center}.nwr b{display:block;font-size:15px;line-height:1.45}.nwr small{display:block;font-size:13px;line-height:1.65;color:var(--sub);margin-top:3px}</style>
+<div class="sheet" role="dialog" aria-modal="true" aria-labelledby="wnT">
+<div class="nwh"><span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/></svg></span><div><b id="wnT">تحديث جديد على الأداة</b><small id="wnD"></small></div></div>
+<div class="nwl" id="nwL"></div>
+<button type="button" class="reg on" id="wnOk">تمام، فهمت</button>
+</div></div>
 <div id="cf" hidden style="position:fixed;inset:0;z-index:7;background:rgba(17,17,17,.5);display:flex;align-items:flex-end;justify-content:center">
 <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="cfT" style="gap:12px;color:var(--ink)">
 <div style="display:flex;align-items:center;gap:12px"><span style="width:44px;height:44px;flex:none;border-radius:14px;background:#111;color:#E2C27E;display:flex;align-items:center;justify-content:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg></span><h2 id="cfT" style="margin:0;font-size:19px;font-weight:800"></h2></div>
@@ -1172,7 +1179,7 @@ function achReady(){const me=S.me;if(!me||me==='viewer')return false;if(S.achSet
   const v=st&&st['achb|'+me];if(Array.isArray(v)){S.achSet=new Set(v);S.achSetFor=me;return true}
   S.achSet=new Set(achGot(me));S.achSetFor=me;send('achb',{list:[...S.achSet]});return true}
 function achTake(L){if(!achReady())return [];const nw=(L||[]).filter(a=>a&&!S.achSet.has(a.k));if(!nw.length)return [];nw.forEach(a=>{S.achSet.add(a.k);addXP(axp(a),null,true,'ach','ach|'+a.k)});send('achb',{list:[...S.achSet]});return nw.map(a=>a.k)}
-const ovOpen=()=>['toast','det','nq','obS','cf','pin','pw','pf','lvup','alld','teamc','achRv','dup','shift'].some(id=>{const e=$(id);return e&&!e.hidden});
+const ovOpen=()=>['toast','det','nq','obS','cf','wn','pin','pw','pf','lvup','alld','teamc','achRv','dup','shift'].some(id=>{const e=$(id);return e&&!e.hidden});
 function achCheck(show){if(!achReady())return;const L=achGot(S.me).filter(k=>!S.achSet.has(k)).map(k=>ACH.find(a=>a.k===k)).filter(Boolean);if(!L.length)return;const took=achTake(L);
   if(!show)return;if(ovOpen())mToast('إنجاز جديد: '+L.map(a=>'«'+a.n+'»').join(' و')+' · +'+L.reduce((x,a)=>x+axp(a),0)*XM()+' خبرة');else{render();achReveal(L,null,took)}}
 // كشف الإنجاز الجديد بشكل واضح، وبعدها يختفي ويبين باقي تفاصيل الاشتراك
@@ -1738,7 +1745,7 @@ function applyGoals(){const P=GP();
   document.querySelectorAll('.tk[data-gp]').forEach(el=>el.style.right=(GT[+el.dataset.gp]/GT[2]*100).toFixed(1)+'%');
   document.querySelectorAll('[data-p]').forEach(el=>el.textContent=P[+el.dataset.p]);
   document.querySelectorAll('[data-pp]').forEach(el=>el.style.right=(P[+el.dataset.pp]/P[2]*100).toFixed(1)+'%');}
-function render(){applyGoals();RAREC.t=0;rareHide();dxpSync();try{renderOB()}catch(e){}try{renderPush()}catch(e){}try{renderFuBar()}catch(e){}
+function render(){applyGoals();RAREC.t=0;rareHide();dxpSync();if(S.me&&!S.wnT)S.wnT=setTimeout(wnCheck,1800);try{renderOB()}catch(e){}try{renderPush()}catch(e){}try{renderFuBar()}catch(e){}
   const viewer=S.me==='viewer', me=EM.find(e=>e.id===S.me), inn=!!(me||viewer);
   document.body.classList.toggle('mgrm',viewer&&!!inn);
   $('pick').hidden=inn;$('app').hidden=!inn;$('who').hidden=!inn;
@@ -1943,6 +1950,27 @@ function renderVRdy(per,cur){const box=$('dRdy');if(!box)return;const ks=new Set
     return `<div${e?` data-pf="${e.id}"`:''}><time>${hm(r.at)}${per!=='day'?`<small style="display:block">${dShort(new Date(r.at))}</small>`:''}</time><span class="dwho">${e?avx(e,true):''}<span><b>${esc(r.n||'')}</b><small style="direction:rtl;text-align:right">${e?esc(short(e)):'محد مسكه'}${r.o==='no'&&r.why?' · '+esc(r.why==='آخر'&&r.wt?r.wt:r.why):''}</small></span></span><span class="dpk"><i style="background:${RDO[r.o][1]}"></i>${RDO[r.o][0]}</span><strong>${mn!=null?`<bdi dir="ltr">${mn}</bdi>&nbsp;د`:'—'}</strong></div>`}).join('');
   box.innerHTML=`<div class="dhb"><h4>مين انمسك ومين اشترك</h4>${O.map(([k,v])=>bar(RDO[k][0],v,RDO[k][1],mx)).join('')}</div>`+(WL.length?`<div class="dhb" style="margin-top:12px"><h4>ليش ما كملوا</h4>${WL.map(([w,v],i)=>bar(w,v,'#EEF0F3',WL[0][1])).join('')}</div>`:'')+
     `<div class="dhb" style="margin-top:12px"><h4>كل عميل: مين مسكه، وبكم دقيقة انمسك</h4><div class="dlgr">${rows}</div>${n>8?`<button type="button" class="dmore" data-rdyall="1">${S.rdyAll?'عرض أقل':'عرض الكل ('+n+')'}</button>`:''}</div>`}
+// ===== «شنو الجديد»: يطلع مرة وحدة بكل جهاز أول ما يفتح الأداة بعد كل تحديث =====
+// كل تحديث جديد: أضفه فوق القائمة (الأحدث أول). f: all للكل · emp للموظفين · adm لصفحة الإدارة
+const WN=[
+  {v:'2026-12-23',d:'23 ديسمبر',items:[
+    {ic:'check',t:'شلنا مهمة «لم يرد حتى الآن»',s:'صارت مهام اليوم 5 بدل 6.',f:'all'},
+    {ic:'flame',t:'كرت «جاهز للدفع» صار أبسط',s:'اضغط «أنا أكلمه الحين»: ينسخ رقم العميل، والباقين يشوفون إنك ماسكه. وإذا ما تقدر تكمل معاه، اضغط «ما أقدر أكمل معاه الحين» ويرجع للباقين.',f:'emp'},
+    {ic:'flame',t:'«جاهز للدفع» بصفحة الإدارة',s:'قسم بـ«المبيعات والترددات»: مين مسك كل عميل، وبكم دقيقة، ومين اشترك.',f:'adm'},
+    {ic:'chat',t:'أيام حظر الواتساب',s:'مهام ليبلات الواتساب يوم 21 و22 ديسمبر ما انحسبت عليكم.',f:'all'},
+    {ic:'target',t:'«تاريخ متابعة» بصفحة «سجّل»',s:'بعد ما تكتب الرقم تختار: جالابوكس (تأكيد بس وتاخذ الخبرة) أو واتساب بزنس (ينفتح النموذج مثل قبل).',f:'emp'}
+  ]}
+];
+const APP_VER=WN[0].v;
+function wnCheck(){if(!S.me||!WN.length)return;let seen;try{seen=localStorage.getItem('fx_wn')}catch(e){return}
+  if(seen===APP_VER)return;const who=S.me==='viewer'?'adm':'emp';
+  const L=WN.filter(u=>!seen||u.v>seen).slice(0,3).map(u=>Object.assign({},u,{items:u.items.filter(i=>i.f==='all'||i.f===who)})).filter(u=>u.items.length);
+  if(!L.length){try{localStorage.setItem('fx_wn',APP_VER)}catch(e){}return}
+  if(ovOpen()){clearTimeout(S.wnT);S.wnT=setTimeout(wnCheck,2500);return}
+  $('wnD').textContent=L.length>1?'آخر '+L.length+' تحديثات':'تحديث '+L[0].d;
+  $('nwL').innerHTML=L.map(u=>(L.length>1?`<div class="nwv">${u.d}</div>`:'')+u.items.map(i=>`<div class="nwr"><span>${ic(I[i.ic]||I.check,18,2)}</span><div><b>${esc(i.t)}</b><small>${esc(i.s)}</small></div></div>`).join('')).join('');
+  $('wn').hidden=false;$('wnOk').focus({preventScroll:true})}
+function wnDone(){$('wn').hidden=true;try{localStorage.setItem('fx_wn',APP_VER)}catch(e){}}
 // ===== رمز كل موظف (تجريبي هنا؛ بالتشغيل الفعلي يتحقق منه السكربت بملف الإعدادات) =====
 const AUTHK='factive-points-auth-',PIN_DEMO='0000';
 const authed=id=>{try{return localStorage.getItem(AUTHK+id)==='1'}catch(e){return false}};
@@ -2132,7 +2160,7 @@ document.addEventListener('click',ev=>{
   if(ev.target.closest('header h1')){S.tap=(S.tapT&&Date.now()-S.tapT<2500)?(S.tap||0)+1:1;S.tapT=Date.now();if(S.tap>=7){S.tap=0;mzSay(MZ.tap)}return}
   const pfe=ev.target.closest('[data-pf]');if(pfe&&!ev.target.closest('button')){openPf(pfe.dataset.pf);return}
   const t=ev.target.closest('button');if(!t)return;
-  if(t.dataset.sec){S.sec=t.dataset.sec;renderViewer();const n=document.querySelector('.dsec');if(n&&n.getBoundingClientRect().top<0)n.scrollIntoView({block:'start'});return}if(t.dataset.per){S.per=t.dataset.per;S.logAll=false;renderViewer();return}if(t.dataset.hesemp){S.hesEmp=t.dataset.hesemp;renderViewer();return}if(t.dataset.chk){S.chd.k=t.dataset.chk;S.chd.v=CHT[t.dataset.chk][2];renderDCh();return}if(t.dataset.chv){S.chd.v=Math.max(1,(parseInt($('dChV').value)||1)+(+t.dataset.chv));$('dChV').value=S.chd.v;renderDCh();return}if(t.dataset.chpub){S.chd.v=Math.max(1,parseInt($('dChV').value)||1);S.chd.r=$('dChR').value.trim();const c={...S.chd,from:Date.now()};confirmBox('تنشر التحدي للفريق؟','«'+chType(c)+': '+chTitle(c)+'»'+(c.r?' والجائزة: '+c.r:'')+'. التحدي بيطلع لكل الموظفين بصفحتهم الرئيسية لين الخميس.','انشره',()=>{CH=c;try{localStorage.setItem(CHK,JSON.stringify(CH))}catch(e){}send('challenge',{ch:c,txt:chType(c)+': '+chTitle(c)});renderViewer()});return}if(t.dataset.chstop){confirmBox('توقف التحدي؟','بيختفي من صفحة كل الموظفين.','أوقفه',()=>{CH=null;try{localStorage.removeItem(CHK)}catch(e){}send('challenge',{ch:null});renderViewer()});return}if(t.id==='cfOk'){$('cf').hidden=true;const f=S.cfFn;S.cfFn=null;S.cfAltFn=null;if(f)f();return}if(t.id==='cfAlt'){$('cf').hidden=true;const f=S.cfAltFn;S.cfFn=null;S.cfAltFn=null;if(f)f();return}if(t.id==='cfNo'){$('cf').hidden=true;S.cfFn=null;S.cfAltFn=null;return}if(t.dataset.tv){S.tv[t.dataset.tv]=!S.tv[t.dataset.tv];renderViewer();return}if(t.id==='dLogMore'){S.logAll=!S.logAll;renderViewer();return}if(t.dataset.rdyall){S.rdyAll=!S.rdyAll;renderViewer();return}
+  if(t.dataset.sec){S.sec=t.dataset.sec;renderViewer();const n=document.querySelector('.dsec');if(n&&n.getBoundingClientRect().top<0)n.scrollIntoView({block:'start'});return}if(t.dataset.per){S.per=t.dataset.per;S.logAll=false;renderViewer();return}if(t.dataset.hesemp){S.hesEmp=t.dataset.hesemp;renderViewer();return}if(t.dataset.chk){S.chd.k=t.dataset.chk;S.chd.v=CHT[t.dataset.chk][2];renderDCh();return}if(t.dataset.chv){S.chd.v=Math.max(1,(parseInt($('dChV').value)||1)+(+t.dataset.chv));$('dChV').value=S.chd.v;renderDCh();return}if(t.dataset.chpub){S.chd.v=Math.max(1,parseInt($('dChV').value)||1);S.chd.r=$('dChR').value.trim();const c={...S.chd,from:Date.now()};confirmBox('تنشر التحدي للفريق؟','«'+chType(c)+': '+chTitle(c)+'»'+(c.r?' والجائزة: '+c.r:'')+'. التحدي بيطلع لكل الموظفين بصفحتهم الرئيسية لين الخميس.','انشره',()=>{CH=c;try{localStorage.setItem(CHK,JSON.stringify(CH))}catch(e){}send('challenge',{ch:c,txt:chType(c)+': '+chTitle(c)});renderViewer()});return}if(t.dataset.chstop){confirmBox('توقف التحدي؟','بيختفي من صفحة كل الموظفين.','أوقفه',()=>{CH=null;try{localStorage.removeItem(CHK)}catch(e){}send('challenge',{ch:null});renderViewer()});return}if(t.id==='wnOk'){wnDone();return}if(t.id==='cfOk'){$('cf').hidden=true;const f=S.cfFn;S.cfFn=null;S.cfAltFn=null;if(f)f();return}if(t.id==='cfAlt'){$('cf').hidden=true;const f=S.cfAltFn;S.cfFn=null;S.cfAltFn=null;if(f)f();return}if(t.id==='cfNo'){$('cf').hidden=true;S.cfFn=null;S.cfAltFn=null;return}if(t.dataset.tv){S.tv[t.dataset.tv]=!S.tv[t.dataset.tv];renderViewer();return}if(t.id==='dLogMore'){S.logAll=!S.logAll;renderViewer();return}if(t.dataset.rdyall){S.rdyAll=!S.rdyAll;renderViewer();return}
   if(t.id==='goView'){askAdmin()}
   else if(t.id==='pwCancel')$('pw').hidden=true;
   else if(t.dataset.task){toggleTask(t.dataset.task,t);setTimeout(()=>achCheck(true),2600)}
@@ -2194,6 +2222,7 @@ document.addEventListener('click',ev=>{
     ()=>on('rarePop')&&(rareHide(),true),
     ()=>on('dtip')&&(hideTip(),true),
     ()=>on('cf')&&tap('#cfNo'),
+    ()=>on('wn')&&tap('#wnOk'),
     ()=>on('dup')&&tap('#dupBack'),
     ()=>on('pin')&&tap('#pinCancel'),
     ()=>on('pw')&&tap('#pwCancel'),
