@@ -1008,7 +1008,7 @@ function deltaLine(cur,last,you){const d=cur-last;
   if(d<0)return `<span class="wi">${ic('<path d="M12 5v14M6 13l6 6 6-6"/>',15,2.2)}</span><span>${you?'أقل من أسبوعك':'أقل من الأسبوع'} اللي طاف بـ${pw(-d)}<small>${you?'تحتاج':'نحتاج'} ${pw(-d+1)} لين الخميس عشان ${you?'تتعداه':'نتعداه'}</small></span>`;
   return `<span class="wi">${ic(I.up,15,2.2)}</span><span>نفس الأسبوع اللي طاف بالضبط<small>نقطة وحدة و${you?'تتعداه':'نتعداه'}</small></span>`}
 
-const TK=[{id:'gala',t:'راجع كل رسائل جالا بوكس',s:'تابع كل الرسائل المفتوحة',sh:'جالا بوكس',x:20,ic:I.box},{id:'l1',t:'ليبل «لم يرد حتى الآن»',s:'تابع كل المحادثات اللي فيه',sh:'لم يرد',x:15,ic:HI[1]},{id:'l2',t:'ليبل «بانتظار الرد»',s:'تابع كل المحادثات اللي فيه',sh:'بانتظار الرد',x:15,ic:HI[1]},{id:'l3',t:'ليبل «تم إرسال الفيديو الأول»',s:'تابع كل المحادثات اللي فيه',sh:'الفيديو الأول',x:15,ic:HI[1]},{id:'l4',t:'ليبل «تم إرسال الفيديو الثاني»',s:'تابع كل المحادثات اللي فيه',sh:'الفيديو الثاني',x:15,ic:HI[1]},{id:'l5',t:'ليبل «مشاكل الدفع»',s:'تابع كل المحادثات اللي فيه',sh:'مشاكل الدفع',x:20,ic:TI[6]}];
+const TK=[{id:'gala',t:'راجع كل رسائل جالا بوكس',s:'تابع كل الرسائل المفتوحة',sh:'جالا بوكس',x:20,ic:I.box},{id:'l2',t:'ليبل «بانتظار الرد»',s:'تابع كل المحادثات اللي فيه',sh:'بانتظار الرد',x:15,ic:HI[1]},{id:'l3',t:'ليبل «تم إرسال الفيديو الأول»',s:'تابع كل المحادثات اللي فيه',sh:'الفيديو الأول',x:15,ic:HI[1]},{id:'l4',t:'ليبل «تم إرسال الفيديو الثاني»',s:'تابع كل المحادثات اللي فيه',sh:'الفيديو الثاني',x:15,ic:HI[1]},{id:'l5',t:'ليبل «مشاكل الدفع»',s:'تابع كل المحادثات اللي فيه',sh:'مشاكل الدفع',x:20,ic:TI[6]}];
 const BONUS={id:'out',t:'تواصل مع لستة الأوت باوند أو البونص الخاصة فيك',s:'مهمة إضافية بعد ما تخلص كل شي',x:25,ic:I.up}, ALLX=40, SAMX=40;
 const MAIL='<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',SPARK='<path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6"/>',CHKL='<path d="M9 6h11M9 12h11M9 18h11"/><path d="M3.5 6l1.2 1.2L7 5M3.5 12l1.2 1.2L7 11M3.5 18l1.2 1.2L7 17"/>',LOCKI='<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>';
 // ===== سجل الاشتراكات لآخر 70 يوم (بيانات تجريبية للنموذج؛ بالتشغيل الفعلي تنقرا من تبويب «الإجابات» بملف الاشتراكات) =====
@@ -1884,33 +1884,28 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState!==
   setTimeout(()=>{if(S.fuPend!==p||!$('cf').hidden)return;confirmBox('سجّلت الموعد بالنموذج؟','العميل '+p.client+(p.had?'. مسجّل له موعد قبل، فما بتنحسب خبرة مرة ثانية':'. بتاخذ +'+LXP.fu*XM()+' خبرة'),'إيه، سجّلته',fuDone)},450)});
 // ===== 🔥 جاهز للدفع (إيميلات سامر): كل عميل يمسكه موظف واحد، ونتيجته وحدة من أربع =====
 const RDY_FROM=LIVE?Date.UTC(2026,11,18,14,30):0; // ما نعرض عملاء الإيميلات اللي وصلت قبل تشغيل الميزة
-const RDYX=20,RDYP=30,RDY_WHY=['السعر','النتائج','ما عنده وقت','يبي يفكر','مو جاهز الحين','ما رد علينا','آخر'];
+const RDYX=20,RDYP=30;
 const RDY_PAY={taly:'تالي',tamara:'تمارا',tabby:'تابي',knet:'كي نت'};
 const RFL='<path d="M12.5 2c.6 3 3 4.6 4.4 7.1 1.3 2.3 1.4 5.3-.2 7.6A6.2 6.2 0 0 1 6 15.4c-.2-2.4.8-4.4 2.3-5.9.1 1.8.9 3 2 3.4-.5-3.9.6-7.6 2.2-10.9z" fill="currentColor" stroke="none"/>',RLK='<rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',RCP='<rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/>';
 const t12=x=>{const m=String(x||'').match(/(\d{1,2}):(\d{2})\s*$/);return m?((+m[1])%12||12)+':'+m[2]:''};
 const rdyHeld=r=>!!(r&&r.by&&r.st!=='free'&&r.st!=='new');
 function rdyRec(k){const a=(S.state||{})['rdy|'+k],b=(S.rdyLocal||{})[k];return b&&(!a||(b.u||0)>=(a.u||0))?b:a||null}
 function rdyPut(k,v){S.rdyLocal=S.rdyLocal||{};S.rdyLocal[k]=Object.assign({},rdyRec(k)||{},v,{u:Date.now()})}
-function rdyItems(){const now=Date.now();return (S.rdyList||[]).map(x=>({x,r:rdyRec(x.k)})).filter(({x,r})=>Math.max(x.at,(r&&r.at2)||0)>=RDY_FROM&&(now-(Math.max(x.at,(r&&r.at2)||0))<16*36e5||(r&&r.by===S.me&&r.st==='mine')))}
+function rdyItems(){const now=Date.now();return (S.rdyList||[]).map(x=>({x,r:rdyRec(x.k)})).filter(({x,r})=>Math.max(x.at,(r&&r.at2)||0)>=RDY_FROM&&now-(Math.max(x.at,(r&&r.at2)||0))<16*36e5)}
 const rdyPh=ph=>{const d=String(ph||'').replace(/\D/g,'');return d.length===11&&d.indexOf('965')===0?'+965 '+d.slice(3,7)+' '+d.slice(7):'+'+d};
 const rdyCopyV=ph=>{const d=String(ph||'').replace(/\D/g,'');return d.length===11&&d.indexOf('965')===0?d.slice(3):d};
 function rdyCopy(ph){const v=rdyCopyV(ph);try{navigator.clipboard.writeText(v).catch(()=>fallbackCopy(v))}catch(e){fallbackCopy(v)}}
 const rdyNm=id=>id===S.me?'أنت':((EM.find(e=>e.id===id)||{}).name||'واحد من الفريق');
 function rdyCard({x,r}){const me=S.me,k=esc(x.k),lm=t12(x.lm),pay=RDY_PAY[String(x.pay||'').toLowerCase()]||x.pay||'',pk=esc(String(x.pkg||'').replace(/\s+-\s+/g,' · '));
   if(!rdyHeld(r)){const xp=!((r&&r.cx)||[]).includes(me);
-    return `<div class="rdy new"><div class="rdyr"><span class="rdyi">${ic(RFL,20)}</span><div class="rdyt"><span class="rdytag"><i></i>جاهز للدفع${lm?' · كان يكلمنا الساعة '+lm:''}</span><b>${esc(x.n)}</b><small>${r&&r.st==='free'?'رجع مفتوح، '+esc(rdyNm(r.fb))+' ما يقدر يكمل معاه':'حاول يدفع'+(t12(x.tr)?' الساعة '+t12(x.tr):'')+' وما كملت العملية'}</small></div></div>
+    return `<div class="rdy new"><div class="rdyr"><span class="rdyi">${ic(RFL,20)}</span><div class="rdyt"><span class="rdytag"><i></i>جاهز للدفع${lm?' · كان يكلمنا الساعة '+lm:''}</span><b>${esc(x.n)}</b><small>${r&&r.st==='free'?(r.fb===S.me?'خليته لغيرك، وللحين محد مسكه':'رجع مفتوح، '+esc(rdyNm(r.fb))+' ما يقدر يكمل معاه الحين'):'حاول يدفع'+(t12(x.tr)?' الساعة '+t12(x.tr):'')+' وما كملت العملية'}</small></div></div>
 <div class="rdyd">${pk}${pay?'<br>الدفع: '+esc(pay)+' · ':'<br>'}كمّل معاه بجالابوكس، مو واتساب بزنس</div>
 <button type="button" class="rdygo" data-rdyc="${k}">أنا أكلمه الحين${xp?`<span dir="ltr">+${RDYX*XM()}</span>`:''}</button><div class="rdyh">الضغطة تنسخ رقمه، افتح جالابوكس والصقه بالبحث</div></div>`}
   if(r.st==='mine'&&r.by!==me)return `<div class="rdy oth"><div class="rdyr"><span class="rdyi">${ic(RLK,19,1.9)}</span><div class="rdyt"><b>${esc(rdyNm(r.by))} يكلم ${esc(x.n)}</b><small>من الساعة ${hm(r.ct||r.u)} · لا تكلمه عشان ما يتكرر عليه الكلام</small></div></div></div>`;
   if(r.st!=='mine')return '';
-  const n8=normNum(x.ph),hd=!!leadOf(n8,'dep'),hf=!!leadOf(n8,'fu');
-  if(S.rdyWhy===x.k){const w=S.rdyR||'';return `<div class="rdy"><div class="rdyr"><span class="rdyi gr">${ic(RLK,19,1.9)}</span><div class="rdyt"><b>ليش ${esc(x.n)} ما يبي يكمل؟</b><small>اختار السبب، يساعدنا نعرف ليش يتراجعون</small></div></div>
-<div class="rdych">${RDY_WHY.map(o=>`<button type="button" data-rdyw="${o}" aria-pressed="${w===o}">${o}</button>`).join('')}</div>${w==='آخر'?`<input class="rdyin" id="rdyWt" maxlength="200" placeholder="اكتب السبب" value="${esc(S.rdyWt||'')}">`:''}
-<button type="button" class="rdysv" data-rdys="${k}"${w?'':' disabled'}>احفظ السبب</button><button type="button" class="rdyx" data-rdyb="1">رجوع</button></div>`}
-  return `<div class="rdy"><div class="rdyr"><span class="rdyi">${ic(I.check,20,2.4)}</span><div class="rdyt">${r.prev?'<span class="rdytag">رجع حاول يدفع</span>':''}<b>أنت تكلم ${esc(x.n)}</b><small>من الساعة ${hm(r.ct||r.u)} · إذا اشترك، سجّل اشتراكه بـ«سجّل» بنفس الرقم ويتعلم بروحه</small></div></div>
+  return `<div class="rdy"><div class="rdyr"><span class="rdyi">${ic(I.check,20,2.4)}</span><div class="rdyt">${r.prev?'<span class="rdytag">رجع حاول يدفع</span>':''}<b>أنت تكلم ${esc(x.n)}</b><small>من الساعة ${hm(r.ct||r.u)} · باقي الموظفين يشوفون إنك ماسكه</small></div></div>
 <div class="rdyn"><bdi dir="ltr">${rdyPh(x.ph)}</bdi><button type="button" class="rdyc" data-rdycp="${k}">${ic(RCP,16,2)}انسخ الرقم</button></div>
-<div class="rdyo"><button type="button" class="rdyb" data-rdyd="${k}">دفع عربون${hd?'':`<span dir="ltr">+${LXP.dep*XM()}</span>`}</button><button type="button" class="rdyb" data-rdyf="${k}">تاريخ متابعة${hf?'':`<span dir="ltr">+${LXP.fu*XM()}</span>`}</button></div>
-<button type="button" class="rdyb gr" data-rdyn="${k}">ما يبي يكمل</button><button type="button" class="rdyx" data-rdyx="${k}">ما أقدر أكمل معاه، خله لغيري</button></div>`}
+<button type="button" class="rdyx" data-rdyx="${k}">ما أقدر أكمل معاه الحين</button></div>`}
 function rdyDoneRow({x,r}){const who=esc(rdyNm(r.st==='paid'?(r.pb||r.by):r.by)),t=hm(r.rt||r.u);
   const [cl,icn,ttl,sub]=r.st==='paid'?['ok',I.check,esc(x.n)+' اشترك',who+' سجّل اشتراكه الساعة '+t]:r.st==='dep'?['',RFL,esc(x.n)+' دفع عربون',who+' · '+t+' · يظل معاه لين يكمل الاشتراك']:r.st==='fu'?['',RFL,esc(x.n)+': تاريخ متابعة',who+' · '+t+' · يظل معاه لين يدفع']:['gr',RLK,esc(x.n)+' ما يبي يكمل',who+' · '+t+(r.why?' · السبب: '+esc(r.why==='آخر'&&r.wt?r.wt:r.why):'')];
   return `<div class="rdyr"><span class="rdyi ${cl}">${ic(icn,18,2)}</span><div class="rdyt"><b>${ttl}</b><small>${sub}</small></div></div>`}
@@ -1927,12 +1922,12 @@ async function rdyClaim(k,el){const it=rdyItems().find(o=>o.x.k===k);if(!it)retu
     else if(res&&res.err==='taken'){if(res.rec){S.rdyLocal=S.rdyLocal||{};S.rdyLocal[k]=Object.assign({},res.rec,{u:Date.now()})}mToast('سبقك '+rdyNm(res.by)+'، هو يكلمه الحين');renderRdy()}
     else if(res&&res.err==='auth')authLost();else{el.disabled=false;mToast('ما قدرنا نحفظ، جرّب مرة ثانية')}}
   catch(e){el.disabled=false;mToast('ما قدرنا نوصل، تأكد من النت وجرّب مرة ثانية')}}
-function rdySet(k,st,extra){rdyPut(k,Object.assign({st,rt:Date.now()},extra||{},st==='free'?{by:null,fb:S.me}:{}));send('rdy',Object.assign({op:st,k},extra||{}));S.rdyWhy=null;S.rdyR=null;S.rdyWt='';renderRdy();taskBadge()}
+function rdySet(k,st,extra){rdyPut(k,Object.assign({st,rt:Date.now()},extra||{},st==='free'?{by:null,fb:S.me}:{}));send('rdy',Object.assign({op:st,k},extra||{}));renderRdy();taskBadge()}
 // لما ينسجل اشتراك برقم عميل «جاهز للدفع»: يتعلم «اشترك» ومكافأة مرة وحدة
 function rdyPaid(client){const n=normNum(client);if(n.length<7)return null;const it=(S.rdyList||[]).map(x=>({x,r:rdyRec(x.k)})).find(o=>(o.x.k===n||normNum(o.x.ph)===n)&&Math.max(o.x.at,(o.r&&o.r.at2)||0)>=RDY_FROM);
   if(!it||(it.r&&it.r.st==='paid'))return null;rdyPut(it.x.k,{st:'paid',pb:S.me,rt:Date.now(),by:(it.r&&it.r.by)||S.me});send('rdy',{op:'paid',k:it.x.k,n:it.x.n,ph:it.x.ph,at:it.x.at});addXP(RDYP,null,true,'rdy','rdy|p|'+it.x.k);return it.x}
 // ===== صفحة الإدارة: «جاهز للدفع» =====
-const RDO={paid:['اشترك','#4FB477'],dep:['دفع عربون','#F2A33A'],fu:['تاريخ متابعة','#5B9BD5'],no:['ما يبي يكمل','#9AA3AF'],mine:['انمسك وما انحسم','#E8C25A'],new:['محد مسكه','#E5534B']};
+const RDO={paid:['اشترك','#4FB477'],dep:['دفع عربون','#F2A33A'],fu:['تاريخ متابعة','#5B9BD5'],no:['ما يبي يكمل','#9AA3AF'],mine:['انمسك','#E8C25A'],new:['محد مسكه','#E5534B']};
 function vRdyRecs(){const st=S.state||{},m={};Object.keys(st).forEach(k=>{const v=st[k];if(k.indexOf('rdy|')===0&&v&&v.at)m[k.slice(4)]=Object.assign({k:k.slice(4)},v)});(S.rdyList||[]).forEach(x=>{if(!m[x.k])m[x.k]=Object.assign({},x,{st:'new'})});Object.entries(S.rdyLocal||{}).forEach(([k,v])=>{const b=m[k]||{};if(!m[k]||(v.u||0)>=(b.u||0))m[k]=Object.assign({},b,v,{k})});return Object.values(m).filter(r=>r.at&&Math.max(r.at,r.at2||0)>=RDY_FROM)}
 function vRdyOut(r){const cl=(S.allCloses||[]).concat(S.entries||[]).find(e=>e.client&&normNum(e.client)===r.k&&e.t>=r.at-6e4);
   if(r.st==='paid'||cl)return {o:'paid',who:r.pb||(cl&&cl.emp)||r.by};return {o:['dep','fu','no','mine'].includes(r.st)?r.st:'new',who:r.by}}
@@ -1946,8 +1941,8 @@ function renderVRdy(per,cur){const box=$('dRdy');if(!box)return;const ks=new Set
   const bar=(lbl,v,c,m)=>`<div class="dhr"><b>${esc(lbl)}</b><div class="dhb2"><i style="width:${(v/m*100).toFixed(1)}%;background:${c}"></i></div><small><bdi dir="ltr">${pctS(v,n)}</bdi> · ${v}</small></div>`;
   const rows=L.slice(0,S.rdyAll?60:8).map(r=>{const e=EM.find(y=>y.id===r.who),mn=r.ct&&r.at?Math.round(Math.max(0,r.ct-r.at)/6e4):null;
     return `<div${e?` data-pf="${e.id}"`:''}><time>${hm(r.at)}${per!=='day'?`<small style="display:block">${dShort(new Date(r.at))}</small>`:''}</time><span class="dwho">${e?avx(e,true):''}<span><b>${esc(r.n||'')}</b><small style="direction:rtl;text-align:right">${e?esc(short(e)):'محد مسكه'}${r.o==='no'&&r.why?' · '+esc(r.why==='آخر'&&r.wt?r.wt:r.why):''}</small></span></span><span class="dpk"><i style="background:${RDO[r.o][1]}"></i>${RDO[r.o][0]}</span><strong>${mn!=null?`<bdi dir="ltr">${mn}</bdi>&nbsp;د`:'—'}</strong></div>`}).join('');
-  box.innerHTML=`<div class="dhb"><h4>شنو صار معاهم</h4>${O.map(([k,v])=>bar(RDO[k][0],v,RDO[k][1],mx)).join('')}</div>`+(WL.length?`<div class="dhb" style="margin-top:12px"><h4>ليش ما كملوا</h4>${WL.map(([w,v],i)=>bar(w,v,'#EEF0F3',WL[0][1])).join('')}</div>`:'')+
-    `<div class="dhb" style="margin-top:12px"><h4>كل عميل: مين مسكه، والنتيجة، وبكم دقيقة انمسك</h4><div class="dlgr">${rows}</div>${n>8?`<button type="button" class="dmore" data-rdyall="1">${S.rdyAll?'عرض أقل':'عرض الكل ('+n+')'}</button>`:''}</div>`}
+  box.innerHTML=`<div class="dhb"><h4>مين انمسك ومين اشترك</h4>${O.map(([k,v])=>bar(RDO[k][0],v,RDO[k][1],mx)).join('')}</div>`+(WL.length?`<div class="dhb" style="margin-top:12px"><h4>ليش ما كملوا</h4>${WL.map(([w,v],i)=>bar(w,v,'#EEF0F3',WL[0][1])).join('')}</div>`:'')+
+    `<div class="dhb" style="margin-top:12px"><h4>كل عميل: مين مسكه، وبكم دقيقة انمسك</h4><div class="dlgr">${rows}</div>${n>8?`<button type="button" class="dmore" data-rdyall="1">${S.rdyAll?'عرض أقل':'عرض الكل ('+n+')'}</button>`:''}</div>`}
 // ===== رمز كل موظف (تجريبي هنا؛ بالتشغيل الفعلي يتحقق منه السكربت بملف الإعدادات) =====
 const AUTHK='factive-points-auth-',PIN_DEMO='0000';
 const authed=id=>{try{return localStorage.getItem(AUTHK+id)==='1'}catch(e){return false}};
@@ -1986,7 +1981,7 @@ async function flushQ(){if(qBusy||!LQ.length||!TOKEN)return;qBusy=true;
   try{while(LQ.length){const it=LQ[0];let r;try{r=await api(it.a,it.data)}catch(e){setTimeout(flushQ,6000);break}
       if(r&&r.ok===false&&r.err==='auth'){authLost();break}
       LQ.shift();saveQ()}}finally{qBusy=false}}
-addEventListener('online',flushQ);document.addEventListener('input',e=>{if(e.target&&e.target.id==='rdyWt')S.rdyWt=e.target.value});
+addEventListener('online',flushQ);
 function authLost(){TOKEN=null;try{localStorage.removeItem(TKK);EM.forEach(e=>localStorage.removeItem('factive-points-auth-'+e.id));localStorage.removeItem(KEY)}catch(e){}S.me=null;render();liveMsg('انتهت صلاحية الدخول، ادخل برمزك مرة ثانية')}
 const dKey=d=>{const x=new Date(d);return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0')};
 const ZL=()=>({m3:0,m6:0,m12:0,vvip:0,s:0,streak:0,bs:0,perfect:0,full:0,fast:0,f10:0,f5:0,f3:0,tid:0});
@@ -2143,13 +2138,7 @@ document.addEventListener('click',ev=>{
   else if(t.dataset.task){toggleTask(t.dataset.task,t);setTimeout(()=>achCheck(true),2600)}
   else if(t.dataset.rdyc){rdyClaim(t.dataset.rdyc,t)}
   else if(t.dataset.rdycp){const it=(S.rdyList||[]).find(x=>x.k===t.dataset.rdycp);if(it){rdyCopy(it.ph);mToast('انتسخ الرقم');buzz(10)}}
-  else if(t.dataset.rdyd){const k=t.dataset.rdyd,it=(S.rdyList||[]).find(x=>x.k===k);if(!it)return;const had=!!leadOf(normNum(it.ph),'dep');confirmBox('دفع عربون؟','العميل '+it.n+(had?'. مسجّل له عربون قبل، فما بتنحسب خبرة مرة ثانية':'. بتاخذ +'+LXP.dep*XM()+' خبرة')+'. ويظل معاك لين يكمل الاشتراك','إيه، دفع عربون',()=>{addLead('dep',rdyCopyV(it.ph),!had,t);rdySet(k,'dep')})}
-  else if(t.dataset.rdyf){const k=t.dataset.rdyf,it=(S.rdyList||[]).find(x=>x.k===k);if(!it)return;const had=!!leadOf(normNum(it.ph),'fu');confirmBox('سجّلت المتابعة بجالابوكس؟','العميل '+it.n+'. سجّل التاريخ والوقت بجالابوكس، وبعدها أكّد هني'+(had?'. مسجّل له متابعة قبل، فما بتنحسب خبرة مرة ثانية':'. بتاخذ +'+LXP.fu*XM()+' خبرة'),'إيه، سجّلتها',()=>{addLead('fu',rdyCopyV(it.ph),!had,t);rdySet(k,'fu')})}
-  else if(t.dataset.rdyn){S.rdyWhy=t.dataset.rdyn;S.rdyR=null;S.rdyWt='';renderRdy()}
-  else if(t.dataset.rdyw){S.rdyR=t.dataset.rdyw;if(S.rdyR!=='آخر')S.rdyWt='';renderRdy();const i=$('rdyWt');if(i)i.focus()}
-  else if(t.dataset.rdys){const w=S.rdyR;if(!w)return;const wt=w==='آخر'?(($('rdyWt')||{}).value||'').trim():'';if(w==='آخر'&&!wt){mToast('اكتب السبب');return}rdySet(t.dataset.rdys,'no',{why:w,wt});buzz(12);mToast('انحفظ السبب')}
-  else if(t.dataset.rdyb){S.rdyWhy=null;S.rdyR=null;S.rdyWt='';renderRdy()}
-  else if(t.dataset.rdyx){const k=t.dataset.rdyx,it=(S.rdyList||[]).find(x=>x.k===k);confirmBox('تخليه لغيرك؟','العميل '+(it?it.n:'')+' بيرجع مفتوح لباقي الموظفين، ويوصلهم تنبيه','إيه، خله لغيري',()=>rdySet(k,'free'))}
+  else if(t.dataset.rdyx){const k=t.dataset.rdyx,it=(S.rdyList||[]).find(x=>x.k===k);confirmBox('ما تقدر تكمل معاه الحين؟','العميل '+(it?it.n:'')+' بيرجع مفتوح لباقي الموظفين، ويوصلهم تنبيه عشان واحد ثاني يمسكه','إيه، خله لغيري',()=>rdySet(k,'free'))}
   else if(t.id==='samGo'){const m=S.sam,a0=achGot(S.me);m.by=S.me;m.doneAt=Date.now();const SL=S.samList||[],ats=(m.ids||[]).map(i=>{const x=SL.find(z=>z.id===i);return (x&&x.at)||m.at});(m.ids||[]).forEach((i,j)=>{S.samLocal=S.samLocal||{};S.samLocal[i]={by:S.me,at:ats[j],done:m.doneAt}});send('sam',{ids:m.ids||[],at:m.at});m.ids=[];(ats.length?ats:[m.at]).forEach(a=>{if(a)(S.fastT[S.me]=S.fastT[S.me]||[]).push(m.doneAt-a)});addXP(SAMX,t);setTimeout(()=>achCheck(true),900);buzz(15);taskHead(false,reduce?0:860);renderProfile(EM.find(e=>e.id===S.me))}
   else if(t.id==='samDemo'){const m=S.sam;if(!m.at){m.at=Date.now();m.n=14;m.by=null;chime(false);buzz([20,60,20])}else{m.at=null;m.by=null;m.doneAt=null}taskHead(false)}
   else if(t.id==='lvGo')$('lvup').hidden=true;
@@ -2205,7 +2194,6 @@ document.addEventListener('click',ev=>{
     ()=>on('rarePop')&&(rareHide(),true),
     ()=>on('dtip')&&(hideTip(),true),
     ()=>on('cf')&&tap('#cfNo'),
-    ()=>S.me!=='viewer'&&S.rdyWhy&&S.tab==='tasks'&&(S.rdyWhy=null,S.rdyR=null,S.rdyWt='',renderRdy(),true),
     ()=>on('dup')&&tap('#dupBack'),
     ()=>on('pin')&&tap('#pinCancel'),
     ()=>on('pw')&&tap('#pwCancel'),
