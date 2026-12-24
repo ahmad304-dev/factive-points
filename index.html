@@ -1091,6 +1091,7 @@ const cntOf=(id,k)=>(LIFE[id][k]||0)+S.entries.filter(e=>has(e,id)&&(k==='s'?e.p
 const totalOf=id=>['m3','m6','m12','vvip','s'].reduce((a,k)=>a+cntOf(id,k),0);
 const allDoneOf=id=>TK.every(t=>(S.done[id]||{})[t.id]);
 // أيقونات الإنجازات الجديدة
+const AIC2={sun:'<path d="M4 18h16M7 15a5 5 0 0 1 10 0"/><path d="M12 5v3M5.6 8.6l1.6 1.6M18.4 8.6l-1.6 1.6"/>',chain:'<path d="M9 12h6"/><rect x="2.5" y="8" width="9" height="8" rx="4"/><rect x="12.5" y="8" width="9" height="8" rx="4"/>',arrow:'<path d="M5 12h14M13 6l6 6-6 6"/>',play:'<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.5v5l4.5-2.5z"/>',card:'<rect x="2.5" y="5.5" width="19" height="13" rx="2.5"/><path d="M2.5 10h19"/><path d="M14 15l1.8 1.8L19 13.5"/>',cup:'<path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5a3 3 0 0 0 3 3M16 6h3a3 3 0 0 1-3 3M12 13v4M8 20h8"/>'};
 const AIC={up:'<path d="M4 19h16"/><path d="M5 15l4-4 3 3 6-7"/><path d="M14 7h4v4"/>',grid:'<rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/>',cal:'<rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="M9 15l2 2 4-4"/>',tag:'<path d="M3 12V4h8l9.5 9.5-8 8z"/><circle cx="7.5" cy="8.5" r="1.5"/>',coin:'<circle cx="12" cy="12" r="8.5"/><path d="M14.5 9.2c-.6-.8-1.5-1.2-2.6-1.2-1.6 0-2.6.8-2.6 2s1.1 1.7 2.7 2c1.7.3 2.8.9 2.8 2.2 0 1.2-1.1 2-2.8 2-1.2 0-2.2-.5-2.8-1.3M12 6.5V8M12 16v1.5"/>',shield:'<path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/>',mail:'<rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="M3.5 6.5 12 13l8.5-6.5"/>',q:'<circle cx="12" cy="12" r="8.5"/><path d="M9.6 9.3a2.5 2.5 0 0 1 4.8.9c0 1.7-2.4 2.1-2.4 3.6"/><circle cx="12" cy="16.9" r=".6" fill="currentColor"/>'};
 // إحصائيات الإنجازات من كل الاشتراكات (السابقة + اليوم)
 let XSC={sig:'',m:{}};
@@ -1098,8 +1099,15 @@ function histCl(){const td=dKey(Date.now());if(LIVE)return (S.allCloses||[]).fil
   return DH.flatMap(d=>d.c.map(c=>({emp:c.emp,co:c.co||[],pkg:c.pkg,t:d.d.getTime()+c.h*36e5,hes:c.hes,type:c.type})))}
 function xst(id){const sig=S.entries.length+'|'+(S.allCloses?S.allCloses.length:0)+'|'+S.entries.reduce((a,e)=>a+(e.co?e.co.length:0)+(e.d&&e.d.hes?e.d.hes.length:0),0)+'|'+EM.length;
   if(XSC.sig!==sig){XSC={sig,m:{}};const all=histCl().concat(S.entries.map(e=>({emp:e.emp,co:e.co||[],pkg:e.pkg,t:e.t,hes:e.d&&e.d.hes,type:e.d&&e.d.type})));
-    EM.forEach(em=>{const o={bd:0,hp:0,fu:0,dep:0,co:0,wk:0},days={};all.forEach(c=>{if(!has(c,em.id))return;const k=dKey(c.t);days[k]=(days[k]||0)+1;if(c.hes==='السعر')o.hp++;if(/^بعد (رسالة|تاريخ) متابعة/.test(c.type||''))o.fu++;if(c.type==='بعد عربون')o.dep++;if(c.co&&c.co.length)o.co++;if(XMat(c.t)===2)o.wk++});o.bd=Math.max(0,...Object.values(days));XSC.m[em.id]=o})}
-  return XSC.m[id]||{bd:0,hp:0,fu:0,dep:0,co:0,wk:0}}
+    // أيام كسر الرقم القياسي لنقاط الفريق (بعد 7 أيام سجل على الأقل)
+    const tp={};all.forEach(c=>{const k=dKey(c.t);tp[k]=(tp[k]||0)+((pkg(c.pkg)||{}).pts||0)});const recD=new Set();let mx=-1,nd=0;Object.keys(tp).sort().forEach(k=>{if(nd>=7&&tp[k]>mx)recD.add(k);mx=Math.max(mx,tp[k]);nd++});
+    const dnum=k=>Math.round(new Date(k+'T12:00:00').getTime()/864e5);
+    EM.forEach(em=>{const o={bd:0,hp:0,fu:0,dep:0,co:0,wk:0,bp:0,hr:0,am:0,sd:0,dr:0,vd:0,pf:0,rec:0},days={},dpts={},ams={},ts=[],rd=new Set();all.forEach(c=>{if(!has(c,em.id))return;const k=dKey(c.t);days[k]=(days[k]||0)+1;dpts[k]=(dpts[k]||0)+((pkg(c.pkg)||{}).pts||0);if(new Date(c.t).getHours()<12)ams[k]=(ams[k]||0)+1;ts.push(c.t);if(recD.has(k))rd.add(k);if(c.hes==='السعر')o.hp++;if(/^بعد (رسالة|تاريخ) متابعة/.test(c.type||''))o.fu++;if(c.type==='بعد عربون')o.dep++;if(c.type==='اشتراك مباشر')o.dr++;if(c.type==='بعد رسالة متابعة مع فيديو')o.vd++;if(c.type==='بعد متابعة مشكلة في الدفع')o.pf++;if(c.co&&c.co.length)o.co++;if(XMat(c.t)===2)o.wk++});
+      o.bd=Math.max(0,...Object.values(days));o.bp=Math.max(0,...Object.values(dpts));o.am=Math.max(0,...Object.values(ams));o.rec=rd.size;
+      ts.sort((a,b)=>a-b);for(let i=0,j=0;i<ts.length;i++){while(ts[i]-ts[j]>36e5)j++;o.hr=Math.max(o.hr,i-j+1)}
+      const dn=Object.keys(days).map(dnum).sort((a,b)=>a-b);let run=0,prev=null;dn.forEach(n=>{run=prev!=null&&n===prev+1?run+1:1;prev=n;o.sd=Math.max(o.sd,run)});
+      XSC.m[em.id]=o})}
+  return XSC.m[id]||{bd:0,hp:0,fu:0,dep:0,co:0,wk:0,bp:0,hr:0,am:0,sd:0,dr:0,vd:0,pf:0,rec:0}}
 // كم مرة تواصل مع إيميل سامر خلال m دقيقة (السابق + اليوم)
 const samN=(id,m)=>(m===15?(LIFE[id].fast||0):(LIFE[id]['f'+m]||0))+(((S.fastT||{})[id])||[]).filter(d=>d<=m*6e4).length;
 const strV=id=>Math.max(LIFE[id].bs||0,LIFE[id].streak+(ptsOf(id)>=GP()[0]?1:0));
@@ -1110,13 +1118,13 @@ const ACH=[
  {k:'t10',n:'عشرة كاملة',d:'10 اشتراكات',e:'silv',ic:AIC.up,g:10,t:'×10',v:id=>totalOf(id)},
  {k:'t25',n:'ربع مية',d:'25 اشتراك',e:'gold',ic:AIC.up,g:25,t:'×25',v:id=>totalOf(id)},
  {k:'t50',n:'نص مية',d:'50 اشتراك',e:'diam',ic:AIC.up,g:50,t:'×50',v:id=>totalOf(id)},
- {k:'t100',n:'أسطورة فاكتيف',d:'100 اشتراك',e:'vvip',ic:AIC.up,g:100,t:'×100',v:id=>totalOf(id)},
+ {k:'t100',n:'أسطورة فاكتيف',d:'100 اشتراك',e:'vvip',ic:AIC.up,g:100,t:'×100',v:id=>totalOf(id)},{k:'t200',n:'ملك المبيعات',d:'200 اشتراك',e:'vvip',ic:AIC.up,g:200,t:'×200',v:id=>totalOf(id)},
  {k:'s1',sec:'الباقات',n:'أول فضية',d:'أول اشتراك 3 شهور',e:'silv',ic:MONO.m3,g:1,v:id=>cntOf(id,'m3')},
  {k:'s10',n:'فضة صافية',d:'10 اشتراكات 3 شهور',e:'silv',ic:MONO.m3,g:10,t:'×10',v:id=>cntOf(id,'m3')},
- {k:'s25',n:'وسام الفضة',d:'25 اشتراك 3 شهور',e:'silv',ic:MONO.m3,g:25,t:'×25',v:id=>cntOf(id,'m3')},
+ {k:'s25',n:'وسام الفضة',d:'25 اشتراك 3 شهور',e:'silv',ic:MONO.m3,g:25,t:'×25',v:id=>cntOf(id,'m3')},{k:'s50',n:'منجم الفضة',d:'50 اشتراك 3 شهور',e:'silv',ic:MONO.m3,g:50,t:'×50',v:id=>cntOf(id,'m3')},
  {k:'g1',n:'أول ذهبية',d:'أول اشتراك 6 شهور',e:'gold',ic:MONO.m6,g:1,v:id=>cntOf(id,'m6')},
  {k:'g5',n:'سبيكة ذهب',d:'5 اشتراكات 6 شهور',e:'gold',ic:MONO.m6,g:5,t:'×5',v:id=>cntOf(id,'m6')},
- {k:'g10',n:'خزنة الذهب',d:'10 اشتراكات 6 شهور',e:'gold',ic:MONO.m6,g:10,t:'×10',v:id=>cntOf(id,'m6')},
+ {k:'g10',n:'خزنة الذهب',d:'10 اشتراكات 6 شهور',e:'gold',ic:MONO.m6,g:10,t:'×10',v:id=>cntOf(id,'m6')},{k:'g25',n:'تاج الذهب',d:'25 اشتراك 6 شهور',e:'gold',ic:MONO.m6,g:25,t:'×25',v:id=>cntOf(id,'m6')},
  {k:'d1',n:'أول ماسة',d:'أول اشتراك 12 شهر',e:'diam',ic:MONO.m12,g:1,v:id=>cntOf(id,'m12')},
  {k:'d5',n:'جامع الماس',d:'5 اشتراكات 12 شهر',e:'diam',ic:MONO.m12,g:5,t:'×5',v:id=>cntOf(id,'m12')},
  {k:'vip1',n:'أول VVIP',d:'أول اشتراك VVIP',e:'vvip',ic:MONO.vvip,g:1,v:id=>cntOf(id,'vvip')},
@@ -1126,15 +1134,15 @@ const ACH=[
  {k:'day2',sec:'بنفس اليوم',n:'دبل',d:'اشتراكين بنفس اليوم',e:'bron',ic:AIC.cal,g:2,t:'×2',v:id=>xst(id).bd},
  {k:'day3',n:'هاتريك',d:'3 اشتراكات بنفس اليوم',e:'fire',ic:AIC.cal,g:3,t:'×3',v:id=>xst(id).bd},
  {k:'day5',n:'يوم أسطوري',d:'5 اشتراكات بنفس اليوم',secret:true,e:'vvip',ic:AIC.cal,g:5,v:id=>xst(id).bd},
- {k:'aziz',n:'عزيزي',d:'اشتراكين VVIP في يوم، أو كسرت الرقم القياسي',secret:true,mz:true,e:'mz',g:1,v:id=>(S.entries.filter(e=>has(e,id)&&e.pkg==='vvip').length>=2||(total()>60&&ptsOf(id)>0))?1:0},
+ {k:'aziz',n:'عزيزي',d:'اشتراكين VVIP في يوم، أو كسرت الرقم القياسي',secret:true,mz:true,e:'mz',g:1,v:id=>(S.entries.filter(e=>has(e,id)&&e.pkg==='vvip').length>=2||(total()>60&&ptsOf(id)>0))?1:0},{k:'day7',n:'أسبوع في يوم',d:'7 اشتراكات بنفس اليوم',e:'diam',ic:AIC.cal,g:7,t:'×7',v:id=>xst(id).bd},{k:'day10',n:'يوم خيالي',d:'10 اشتراكات بنفس اليوم',e:'vvip',ic:AIC.cal,g:10,t:'×10',v:id=>xst(id).bd},{k:'pts15',n:'يوم ذهبي',d:'15 نقطة بيوم واحد',e:'gold',ic:AIC.coin,g:15,t:'15',v:id=>xst(id).bp},{k:'hr3',sec:'السرعة',n:'ضربة سريعة',d:'3 اشتراكات خلال ساعة وحدة',e:'blue',ic:I.bolt,g:3,t:'×3',v:id=>xst(id).hr},{k:'hr5',n:'عاصفة',d:'5 اشتراكات خلال ساعة وحدة',e:'purp',ic:I.bolt,g:5,t:'×5',v:id=>xst(id).hr},{k:'am3',n:'الصباح رباح',d:'3 اشتراكات قبل الساعة 12 الظهر',e:'star',ic:AIC2.sun,g:3,t:'×3',v:id=>xst(id).am},
  {k:'price',sec:'طريقة الإقناع',n:'قاهر السعر',d:'10 اشتراكات كان تردد العميل فيها السعر',e:'fire',ic:AIC.tag,g:10,t:'×10',v:id=>xst(id).hp},
  {k:'fu5',n:'النفس الطويل',d:'5 اشتراكات بعد رسالة متابعة أو تاريخ متابعة',e:'blue',ic:I.chat,g:5,t:'×5',v:id=>xst(id).fu},
- {k:'dep5',n:'من عربون لاشتراك',d:'5 اشتراكات بعد عربون',e:'gold',ic:AIC.coin,g:5,t:'×5',v:id=>xst(id).dep},
+ {k:'dep5',n:'من عربون لاشتراك',d:'5 اشتراكات بعد عربون',e:'gold',ic:AIC.coin,g:5,t:'×5',v:id=>xst(id).dep},{k:'dir10',n:'بدون تردد',d:'10 اشتراكات مباشرة',e:'blue',ic:AIC2.arrow,g:10,t:'×10',v:id=>xst(id).dr},{k:'vid5',n:'الفيديو يقنع',d:'5 اشتراكات بعد رسالة متابعة مع فيديو',e:'purp',ic:AIC2.play,g:5,t:'×5',v:id=>xst(id).vd},{k:'pay3',n:'حلّال مشاكل الدفع',d:'3 اشتراكات بعد متابعة مشكلة في الدفع',e:'fire',ic:AIC2.card,g:3,t:'×3',v:id=>xst(id).pf},
  {k:'co5',n:'يد وحدة',d:'5 اشتراكات بالمساهمة مع زميل',e:'purp',ic:RI.team,g:5,t:'×5',v:id=>xst(id).co},
  {k:'perf',sec:'الانضباط',n:'يوم مثالي',d:'وصلت هدفك المثالي في يوم واحد',e:'star',ic:RI.star,g:1,v:id=>LIFE[id].perfect+(ptsOf(id)>=GP()[2]?1:0)},
  {k:'str7',n:'سلسلة 7 أيام',d:'حققت الحد الأدنى 7 أيام ورا بعض',e:'fire',ic:I.flame,g:7,v:strV},
  {k:'str14',n:'سلسلة 14 يوم',d:'حققت الحد الأدنى 14 يوم ورا بعض',e:'gold',ic:I.flame,g:14,t:'14',v:strV},
- {k:'str30',n:'سلسلة 30 يوم',d:'حققت الحد الأدنى 30 يوم ورا بعض',e:'vvip',ic:I.flame,g:30,t:'30',v:strV},
+ {k:'str30',n:'سلسلة 30 يوم',d:'حققت الحد الأدنى 30 يوم ورا بعض',e:'vvip',ic:I.flame,g:30,t:'30',v:strV},{k:'sd5',n:'ما يوقف',d:'اشتراك كل يوم، 5 أيام ورا بعض',e:'fire',ic:AIC2.chain,g:5,t:'5',v:id=>xst(id).sd},{k:'sd10',n:'ماكينة اشتراكات',d:'اشتراك كل يوم، 10 أيام ورا بعض',e:'gold',ic:AIC2.chain,g:10,t:'10',v:id=>xst(id).sd},
  {k:'full10',n:'المنضبط',d:'خلصت كل مهامك اليومية 10 أيام',e:'purp',ic:CHKL,g:10,t:'×10',v:id=>LIFE[id].full+(allDoneOf(id)?1:0)},
  {k:'full30',n:'قمة الانضباط',d:'خلصت كل مهامك اليومية 30 يوم',e:'diam',ic:CHKL,g:30,t:'×30',v:id=>LIFE[id].full+(allDoneOf(id)?1:0)},
  {k:'wk5',n:'محارب الويكند',d:'5 اشتراكات بأيام الدبل خبرة (الجمعة والسبت)',e:'fire',ic:AIC.shield,g:5,t:'×5',v:id=>xst(id).wk},
@@ -1143,7 +1151,7 @@ const ACH=[
  {k:'f5',n:'سرعة الضوء',d:'تواصلت مع إيميل سامر خلال 5 دقايق',e:'diam',ic:I.bolt,g:1,t:'5د',v:id=>samN(id,5)},
  {k:'f3',n:'أسرع من سامر',d:'تواصلت مع إيميل سامر خلال 3 دقايق',e:'vvip',ic:I.bolt,g:1,t:'3د',v:id=>samN(id,3)},
  {k:'guard',n:'حارس الإيميل',d:'تواصلت 10 مرات خلال 15 دقيقة من وصول إيميل سامر',e:'star',ic:AIC.mail,g:10,t:'×10',v:id=>samN(id,15)},
- {k:'tid',sec:'الفريق',n:'الفريق المثالي',d:'كنت مع الفريق يوم وصل التارقت المثالي',e:'gold',ic:RI.team,g:1,v:id=>(LIFE[id].tid||0)+(total()>=GT[2]&&ptsOf(id)>0?1:0)},
+ {k:'tid',sec:'الفريق',n:'الفريق المثالي',d:'كنت مع الفريق يوم وصل التارقت المثالي',e:'gold',ic:RI.team,g:1,v:id=>(LIFE[id].tid||0)+(total()>=GT[2]&&ptsOf(id)>0?1:0)},{k:'trec',n:'يوم تاريخي',d:'كنت مع الفريق يوم كسر أعلى رقم نقاط بيوم',e:'vvip',ic:AIC2.cup,g:1,v:id=>xst(id).rec},
  {k:'qa3',n:'مرجع الفريق',d:'3 أسئلة جديدة طرحتها وانعتمد جوابها',e:'blue',ic:AIC.q,g:3,t:'×3',v:id=>(S.newQs||[]).filter(q=>q.emp===id&&q.st==='ans'&&q.a).length},
  {k:'o100',sec:'الأوت باوند',n:'أول مية',d:'تواصلت مع 100 شخص من الأوت باوند',e:'blue',ic:'<path d="M21 3 3 10.5l7.5 3L13.5 21z"/><path d="M21 3 10.5 13.5"/>',g:100,t:'100',v:id=>outLife(id)},
  {k:'o500',n:'مرسال الأوت باوند',d:'تواصلت مع 500 شخص من الأوت باوند',e:'blue',ic:'<path d="M21 3 3 10.5l7.5 3L13.5 21z"/><path d="M21 3 10.5 13.5"/>',g:500,t:'500',v:id=>outLife(id)},
@@ -1157,7 +1165,7 @@ const ACH=[
  {k:'os100',n:'ملك الأوت باوند',d:'100 اشتراك من الأوت باوند',e:'vvip',ic:'<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1" fill="currentColor"/>',g:100,t:'×100',v:id=>outSubs(id)}];
 const achGot=id=>ACH.filter(a=>a.v(id)>=a.g).map(a=>a.k);
 // ===== وسام نادر جنب الاسم: أندر إنجاز محد غيره بالفريق حققه =====
-const RARE_W={os100:12,o5k:11,t100:12,str30:11,os50:10,aziz:10,day5:10,t50:9,o2k:9,vip3:9,full30:9,os25:8,d5:8,str14:8,guard:8,o1k:7,g10:7,allp:7,f3:7,s25:6,t25:6,str7:6,os10:6,price:6,full10:5,perf:5,g5:5,day3:5,f5:5,vip1:4,o500:4,s10:4,fu5:4,dep5:4,wk5:4,f10:4,qa3:4,t10:3.5,d1:3,st5:3,fast:3,os1:3,co5:3,day2:2.5,o100:2,t5:2,tid:2,g1:2,s1:1.5,first:1};
+const RARE_W={t200:12,day10:11,g25:9,day7:8,pts15:8,hr5:8,sd10:8,s50:8,trec:8,sd5:5,pay3:5,hr3:4,am3:4,dir10:4,vid5:4,os100:12,o5k:11,t100:12,str30:11,os50:10,aziz:10,day5:10,t50:9,o2k:9,vip3:9,full30:9,os25:8,d5:8,str14:8,guard:8,o1k:7,g10:7,allp:7,f3:7,s25:6,t25:6,str7:6,os10:6,price:6,full10:5,perf:5,g5:5,day3:5,f5:5,vip1:4,o500:4,s10:4,fu5:4,dep5:4,wk5:4,f10:4,qa3:4,t10:3.5,d1:3,st5:3,fast:3,os1:3,co5:3,day2:2.5,o100:2,t5:2,tid:2,g1:2,s1:1.5,first:1};
 // خبرة الإنجاز حسب صعوبته: سهل 20 · متوسط 50 · صعب 100 · أسطوري 200
 const AXP_FIX={str30:100},axp=a=>AXP_FIX[a.k]!=null?AXP_FIX[a.k]:(w=>w<3?20:w<6?50:w<10?100:200)(RARE_W[a.k]||1);
 let RAREC={t:0,m:{}};
@@ -1954,6 +1962,9 @@ function renderVRdy(per,cur){const box=$('dRdy');if(!box)return;const ks=new Set
 // ===== «شنو الجديد»: يطلع مرة وحدة بكل جهاز أول ما يفتح الأداة بعد كل تحديث =====
 // كل تحديث جديد: أضفه فوق القائمة (الأحدث أول). f: all للكل · emp للموظفين · adm لصفحة الإدارة
 const WN=[
+  {v:'2026-12-24',d:'24 ديسمبر',items:[
+    {ic:'flame',t:'15 إنجاز جديد',s:'أقسام جديدة مثل «السرعة» و«الاستمرار»: 7 و10 اشتراكات بيوم، 3 و5 اشتراكات خلال ساعة، اشتراك كل يوم 5 و10 أيام، «يوم تاريخي» لما الفريق يكسر رقمه، وغيرها. شوفها بملفك الشخصي.',f:'all'}
+  ]},
   {v:'2026-12-23',d:'23 ديسمبر',items:[
     {ic:'check',t:'شلنا مهمة «لم يرد حتى الآن»',s:'صارت مهام اليوم 5 بدل 6.',f:'all'},
     {ic:'flame',t:'كرت «جاهز للدفع» صار أبسط',s:'اضغط «أنا أكلمه الحين»: ينسخ رقم العميل، والباقين يشوفون إنك ماسكه. وإذا ما تقدر تكمل معاه، اضغط «ما أقدر أكمل معاه الحين» ويرجع للباقين.',f:'emp'},
