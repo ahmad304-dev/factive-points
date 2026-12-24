@@ -255,9 +255,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
 .c-s3,.c-s6{--cg:linear-gradient(135deg,#F2E2CF 0%,#D3AB86 45%,#EDD7BF 62%,#A97650 100%);--ct:#3A2414;--cl:rgba(58,36,20,.18);--cl2:#6E4A2E;--gl:#D3AB86;--tw:#FFF3E6}</style>
 <span class="stepl"><span class="step">2</span>اختر الباقة</span>
 <div class="cards" id="tiles"></div>
-<span class="stepl stud" style="font-size:14px;color:var(--sub);gap:8px;padding-top:4px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z"/></svg>باقات VIP</span>
-<div class="cards" id="tiles3"></div>
-<style>#tiles>.cw:last-child:nth-child(odd){grid-column:1/-1}#tiles>.cw:last-child:nth-child(odd) .card{aspect-ratio:3.35}.vsd{display:block;font-size:12.5px;font-weight:700;color:#E2C27E;margin-top:2px;letter-spacing:0}</style>
+<style>.vsd{display:block;font-size:12.5px;font-weight:700;color:#E2C27E;margin-top:2px;letter-spacing:0}</style>
 <span class="stepl stud" style="font-size:14px;color:var(--sub);gap:8px;padding-top:4px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></svg>باقات الطلاب</span>
 <div class="cards" id="tiles2"></div>
 <style>.ldw{display:flex;flex-direction:column;gap:10px;padding-top:6px;border-top:1px solid rgba(255,255,255,.14);margin-top:2px}.ldg{display:grid;grid-template-columns:1fr 1fr;gap:10px}.ldb{min-height:66px;border-radius:16px;border:1px solid rgba(255,255,255,.24);background:rgba(255,255,255,.08);color:#fff;display:flex;align-items:center;gap:10px;padding:10px 12px;text-align:right;transition:background .2s,transform .15s;-webkit-tap-highlight-color:transparent}.ldb:active{transform:scale(.97)}@media (hover:hover){.ldb:hover{background:rgba(255,255,255,.14)}}.ldb b{display:block;font-size:15px;font-weight:800;line-height:1.3}.ldb small{display:block;font-size:12px;color:rgba(255,255,255,.72);line-height:1.4;margin-top:2px}.ldi{width:36px;height:36px;flex:none;border-radius:12px;background:rgba(242,106,27,.22);color:#FFB27A;display:grid;place-items:center}.fub{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:14px;background:#F6F1E7;color:var(--ink);font-size:14px;font-weight:700}.fub span{flex:1;line-height:1.5}.fub button{flex:none;height:38px;padding:0 14px;border:0;border-radius:999px;background:var(--ink);color:var(--bg);font-weight:800;font-size:13.5px}.fi .lch{flex:none;padding:3px 9px;border-radius:999px;background:var(--soft);color:var(--burnt);font-size:12px;font-weight:800}</style>
@@ -976,7 +974,7 @@ function bindCard(c){
   ['pointerleave','pointercancel','pointerup'].forEach(t=>c.addEventListener(t,off));
 }
 function renderTiles(){
-  if(!$('tiles').firstElementChild){$('tiles').innerHTML=['m3','m6','m12'].map(cardHTML).join('');$('tiles3').innerHTML=['vvip','vip12'].map(cardHTML).join('');$('tiles2').innerHTML=['s3','s6'].map(cardHTML).join('');document.querySelectorAll('.card').forEach(bindCard)}
+  if(!$('tiles').firstElementChild){$('tiles').innerHTML=['m3','m6','m12','vvip','vip12'].map(cardHTML).join('');$('tiles2').innerHTML=['s3','s6'].map(cardHTML).join('');document.querySelectorAll('.card').forEach(bindCard)}
   document.querySelectorAll('.card').forEach(c=>{const on=c.dataset.pk===S.pick;c.classList.toggle('sel',on);c.parentNode.classList.toggle('sel',on);c.setAttribute('aria-pressed',on)});
 }
 const buzz=p=>{try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}};
@@ -1967,7 +1965,7 @@ function renderVRdy(per,cur){const box=$('dRdy');if(!box)return;const ks=new Set
 // كل تحديث جديد: أضفه فوق القائمة (الأحدث أول). f: all للكل · emp للموظفين · adm لصفحة الإدارة
 const WN=[
   {v:'2026-12-24b',d:'24 ديسمبر',items:[
-    {ic:'vvip',t:'باقات VIP الجديدة',s:'شلنا VIP 3 شهور، وصار عندنا «VIP 6 شهور» بـ9 نقاط و«VIP 12 شهر» بـ15 نقطة. تلقاهم بصفحة «سجّل» تحت «باقات VIP»، وإنجازات VIP تنحسب لأي وحدة منهم.',f:'all'},
+    {ic:'vvip',t:'باقات VIP الجديدة',s:'شلنا VIP 3 شهور، وصار عندنا «VIP 6 شهور» بـ9 نقاط و«VIP 12 شهر» بـ15 نقطة. تلقاهم بصفحة «سجّل» تحت باقة 12 شهر، وإنجازات VIP تنحسب لأي وحدة منهم.',f:'all'},
     {ic:'team',t:'اشتراك مباشر بدون موظف',s:'العميل الإماراتي اللي اشترك اليوم بدون موظف انضاف لنقاط الفريق (+15)، وما ينحسب لأي موظف.',f:'all'}
   ]},
   {v:'2026-12-24',d:'24 ديسمبر',items:[
