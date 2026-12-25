@@ -555,7 +555,8 @@ body.mgrm .avx{background:#2A303B;color:var(--di)}
 </section>
 
 <section id="v-board" class="view" hidden>
-<style>.tg{display:flex;border:1px solid var(--line);border-radius:999px;padding:4px;gap:4px}.tg button{flex:1;height:42px;border:0;border-radius:999px;background:transparent;font-weight:700;color:var(--sub)}.tg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}.lr{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:16px;border:1px solid var(--line);background:var(--bg)}.lr.me{border-color:var(--acc)}.rk{width:36px;height:36px;flex:none;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px}.lb{height:4px;border-radius:999px;background:var(--line);margin-top:8px;position:relative}.lb i{position:absolute;inset-block:0;right:0;border-radius:999px;transition:width .6s}</style>
+<div id="lwk"></div>
+<style>.tg{display:flex;border:1px solid var(--line);border-radius:999px;padding:4px;gap:4px}.tg button{flex:1;height:42px;border:0;border-radius:999px;background:transparent;font-weight:700;color:var(--sub)}.tg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}.lr{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:16px;border:1px solid var(--line);background:var(--bg)}.lr.me{border-color:var(--acc)}.rk{width:36px;height:36px;flex:none;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px}.lb{height:4px;border-radius:999px;background:var(--line);margin-top:8px;position:relative}.lb i{position:absolute;inset-block:0;right:0;border-radius:999px;transition:width .6s}.lwk{background:linear-gradient(160deg,#FFF8E8 0%,#F6EAD0 100%);border:1px solid #E9D3A4}.lwk .phi{background:#111;color:#E2B23F}.lwr{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.75);border:1px solid #EAD9B5;text-align:right}.lwr .md,.lwr .rk{flex:none}.lwr div{flex:1;min-width:0}.lwr b{display:block;font-size:15px;font-weight:800}.lwr small{display:block;font-size:12.5px;color:var(--sub)}.lwr strong{font-size:16px;white-space:nowrap}.lwt{display:flex;align-items:center;gap:8px;justify-content:center;font-size:13.5px;color:var(--sub);font-weight:700}</style>
 <div class="panel cream">
 <div class="ph"><span class="phi"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg></span><div><h2 class="h">لوحة الصدارة</h2><p class="eyebrow" id="cap" style="margin:4px 0 0;font-size:14px"></p></div></div>
 <div class="tg"><button type="button" data-board="day" aria-pressed="true">اليوم</button><button type="button" data-board="week" aria-pressed="false">الأسبوع</button></div>
@@ -786,6 +787,20 @@ a.tl3{text-decoration:none;-webkit-tap-highlight-color:transparent}.tl3:active{t
 <span class="adx" id="tcX" style="position:relative"></span>
 <div class="tcmz" id="tcMz" hidden><img class="mzimg" alt="المرزوق"><div class="mzb" id="tcMzT"></div></div>
 <button type="button" id="tcGo" style="position:relative;margin-top:10px;width:100%;max-width:360px;height:56px;border:0;border-radius:999px;background:var(--bg);color:var(--ink);font-size:17px;font-weight:800">متابعة</button>
+</div>
+<div id="wkc" hidden role="dialog" aria-modal="true" aria-labelledby="wkcT">
+<style>#wkc{position:fixed;inset:0;z-index:8;overflow-y:auto;background:radial-gradient(120% 70% at 50% 22%,#3B2C12 0%,#111111 64%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:28px 20px;text-align:center;color:var(--bg);animation:fade .25s}
+#wkc .wkk{position:relative;font-size:14px;font-weight:700;color:#F7DA7E;letter-spacing:.2px}#wkcT{position:relative;font-size:30px;font-weight:800;animation:pop .6s .2s both}#wkcD{position:relative;font-size:14px;color:#E8E0CF;margin-top:-6px}
+#wkc .pod{position:relative;width:100%;max-width:360px;margin-top:6px}#wkc .ps b{color:#fff;font-size:14px}#wkc .ppt{background:rgba(255,255,255,.14)}#wkc .pav{box-shadow:0 0 0 3px #1c1812,0 0 0 5.5px var(--mc)}
+#wkcL{position:relative;width:100%;max-width:360px;display:flex;flex-direction:column;gap:8px;margin-top:4px}#wkc .lwr{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.12);color:#fff}#wkc .lwr small{color:#E8E0CF}
+#wkcM{position:relative;max-width:340px;font-size:15px;line-height:1.6;color:#F6F1E7}#wkcM b{color:#F7DA7E}</style>
+<span id="wkcFx" style="position:fixed;inset:0;pointer-events:none"></span>
+<span class="wkk">الأسبوع خلص، وهذولا أبطاله</span>
+<strong id="wkcT">أبطال الأسبوع اللي طاف</strong><span id="wkcD"></span>
+<div id="wkcP" style="position:relative;width:100%;display:flex;justify-content:center"></div>
+<div id="wkcL"></div>
+<p id="wkcM" style="margin:4px 0 0"></p>
+<button type="button" id="wkcGo" style="position:relative;margin-top:6px;width:100%;max-width:360px;min-height:56px;border:0;border-radius:999px;background:var(--bg);color:var(--ink);font-size:17px;font-weight:800">يلا نبدأ الأسبوع الجديد</button>
 </div>
 <div id="shift" hidden style="position:fixed;inset:0;z-index:6;background:rgba(17,17,17,.5);display:flex;align-items:flex-end;justify-content:center">
 <style>.shr{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:16px;background:#fff;border:1px solid var(--line);animation:rin .45s cubic-bezier(.2,.8,.2,1) both;animation-delay:var(--d)}.shr .tki{width:40px;height:40px}.shr div{flex:1;display:flex;flex-direction:column;gap:2px;line-height:1.4}.shr small{font-size:12px;color:var(--sub)}.shr b{font-size:15.5px}</style>
@@ -1194,7 +1209,7 @@ function achReady(){const me=S.me;if(!me||me==='viewer')return false;if(S.achSet
   const v=st&&st['achb|'+me];if(Array.isArray(v)){S.achSet=new Set(v);S.achSetFor=me;return true}
   S.achSet=new Set(achGot(me));S.achSetFor=me;send('achb',{list:[...S.achSet]});return true}
 function achTake(L){if(!achReady())return [];const nw=(L||[]).filter(a=>a&&!S.achSet.has(a.k));if(!nw.length)return [];nw.forEach(a=>{S.achSet.add(a.k);addXP(axp(a),null,true,'ach','ach|'+a.k)});send('achb',{list:[...S.achSet]});return nw.map(a=>a.k)}
-const ovOpen=()=>['toast','det','nq','obS','cf','wn','pin','pw','pf','lvup','alld','teamc','achRv','dup','shift'].some(id=>{const e=$(id);return e&&!e.hidden});
+const ovOpen=()=>['toast','det','nq','obS','cf','wn','pin','pw','pf','lvup','alld','teamc','achRv','dup','shift','wkc'].some(id=>{const e=$(id);return e&&!e.hidden});
 function achCheck(show){if(!achReady())return;const L=achGot(S.me).filter(k=>!S.achSet.has(k)).map(k=>ACH.find(a=>a.k===k)).filter(Boolean);if(!L.length)return;const took=achTake(L);
   if(!show)return;if(ovOpen())mToast('إنجاز جديد: '+L.map(a=>'«'+a.n+'»').join(' و')+' · +'+L.reduce((x,a)=>x+axp(a),0)*XM()+' خبرة');else{render();achReveal(L,null,took)}}
 // كشف الإنجاز الجديد بشكل واضح، وبعدها يختفي ويبين باقي تفاصيل الاشتراك
@@ -1527,6 +1542,27 @@ function showTeam(k){const T=$('teamc'),ideal=k==='ideal',fx=$('tcFx');fx.innerH
   chime(true);setTimeout(()=>chime(true),500);if(ideal)setTimeout(()=>chime(true),1000);buzz(ideal?[40,60,40,60,40,60,120]:[30,60,30,60,80]);
   const anc=T.querySelector('.tcn');[0,500,1100].concat(ideal?[1700,2300]:[]).forEach(t=>setTimeout(()=>burst(fx,anc,C,ideal?80:55),t+200));
   rain(fx,ideal?170:80,C,ideal?4:2.5);}
+// ===== أبطال الأسبوع اللي طاف (الأسبوع من الجمعة لين الخميس) =====
+// نفس حساب ترتيب «الأسبوع» بلوحة الصدارة: كل اشتراك ينحسب كامل لكل اللي ساهموا فيه
+const RKN=['المركز الأول','المركز الثاني','المركز الثالث'];
+function lastWeek(){const days=[];for(let j=WB+7;j>WB;j--){const d=DHj(j);if(d)days.push(d)}
+  const sc=EM.map(e=>{let p=0,n=0;days.forEach(d=>d.c.forEach(x=>{if(has(x,e.id)){p+=pkg(x.pkg).pts;n++}}));return {e,p,n}}).sort((a,b)=>b.p-a.p||b.n-a.n);
+  const team=days.reduce((a,d)=>a+dpts(d),0),fri=new Date();fri.setHours(12,0,0,0);fri.setDate(fri.getDate()-WB-7);const thu=new Date(fri);thu.setDate(fri.getDate()+6);
+  return {sc,top:sc.filter(x=>x.p>0).slice(0,3),team,fri,thu,key:dKey(fri)}}
+function wkRange(w){const mn=d=>{try{return d.toLocaleDateString('ar-KW-u-nu-latn',{month:'long'})}catch(e){return (d.getMonth()+1)+''}};
+  return 'من الجمعة '+w.fri.getDate()+(w.fri.getMonth()!==w.thu.getMonth()?' '+mn(w.fri):'')+' لين الخميس '+w.thu.getDate()+' '+mn(w.thu)}
+function lwkRows(w,meId){return w.top.map((x,i)=>`<div class="lwr" data-pf="${x.e.id}" style="cursor:pointer">${medal(i,x.p)}<div><b>${RKN[i]}: ${esc(x.e.name)}${x.e.id===meId?' (أنت)':''}</b><small>${x.n===1?'اشتراك واحد':x.n===2?'اشتراكين':x.n<=10?x.n+' اشتراكات':x.n+' اشتراك'} بالأسبوع</small></div><strong>${pw(x.p)}</strong></div>`).join('')}
+function renderLwk(me){const el=$('lwk');if(!el)return;const w=lastWeek();if(!w.top.length){el.innerHTML='';return}
+  el.innerHTML=`<div class="panel lwk"><div class="ph"><span class="phi">${ic('<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/>',18,1.8)}</span><div><h2 class="h">أبطال الأسبوع اللي طاف</h2><p class="eyebrow" style="margin:4px 0 0;font-size:14px">${wkRange(w)}</p></div></div><div style="display:flex;flex-direction:column;gap:8px">${lwkRows(w,me.id)}</div><div class="lwt">${ic(RI.team,15,2)}الفريق كله جمع ${pw(w.team)} بالأسبوع</div></div>`}
+const WKCK=id=>'fx_wkc|'+id;
+function wkcCheck(){if(!S.me||S.me==='viewer'||S.tab!=='board'||ovOpen())return;const w=lastWeek();if(!w.top.length)return;
+  try{if(localStorage.getItem(WKCK(S.me))===w.key)return}catch(e){return}
+  const me=EM.find(e=>e.id===S.me),mi=w.top.findIndex(x=>x.e.id===S.me);
+  $('wkcD').textContent=wkRange(w);const noPf=h=>h.replace(/ data-pf="[^"]*"/g,'').replace(/cursor:pointer;?/g,'');$('wkcP').innerHTML=noPf(podium(w.top,S.me));$('wkcL').innerHTML=noPf(lwkRows(w,S.me));
+  $('wkcM').innerHTML=mi>=0?`كفو عليك يا ${esc(short(me))}! أنت <b>ب${RKN[mi]}</b> بالأسبوع اللي طاف`:`الفريق كله جمع <b>${pw(w.team)}</b> بالأسبوع اللي طاف. الأسبوع الجديد بدأ، والصدارة مفتوحة للكل`;
+  const W=$('wkc'),fx=$('wkcFx');fx.innerHTML='';W.hidden=false;W.scrollTop=0;$('wkcGo').focus({preventScroll:true});
+  const C=['#F7DA7E','#E2B23F','#FFF6D6','#F26A1B','#FCEBB0'];chime(true);setTimeout(()=>chime(true),500);buzz([30,60,30,60,80]);rain(fx,140,C,3.5)}
+function wkcDone(){$('wkc').hidden=true;$('wkcFx').innerHTML='';const w=lastWeek();try{localStorage.setItem(WKCK(S.me),w.key)}catch(e){}}
 function nextOverlay(d){setTimeout(()=>{if(S.pendTeam){const k=S.pendTeam;S.pendTeam=null;showTeam(k)}else if(S.pendLv!=null){const L=S.pendLv;S.pendLv=null;showLv(L)}},d||400)}
 function maybeShift(){const me=EM.find(e=>e.id===S.me);if(!me)return;const key='factive-shift-'+me.id+'-'+new Date().toDateString();try{if(localStorage.getItem(key))return;localStorage.setItem(key,'1')}catch(e){if(S.shiftShown)return}S.shiftShown=true;
   const dn=S.done[me.id]||{},left=TK.filter(t=>!dn[t.id]).length,team=total(),my=ptsOf(me.id);
@@ -1816,7 +1852,7 @@ function render(){applyGoals();RAREC.t=0;rareHide();dxpSync();if(S.me&&!S.wnT)S.
   const sc=EM.map(e=>({e,p:S.board==='day'?ptsOf(e.id):weekOf(e)})).sort((a,b)=>b.p-a.p), mb=Math.max(1,...sc.map(x=>x.p)), MC=['#C9A96E','#B8BCC2','#B08A6E'];
   $('cap').textContent=(S.board==='day'?'ترتيب اليوم، يتحدث مع كل تسجيل':'ترتيب الأسبوع، من الجمعة إلى الخميس')+'. اضغط على أي واحد تشوف إنجازاته';
   document.querySelectorAll('[data-board]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.board===S.board));
-  $('pod').innerHTML=podium(sc,me.id);
+  $('pod').innerHTML=podium(sc,me.id);renderLwk(me);
   $('rows').innerHTML=sc.map((x,i)=>rankRow(x,i,me.id,Math.round(x.p/mb*100))).join('');
 }
 
@@ -1970,6 +2006,10 @@ function renderVRdy(per,cur){const box=$('dRdy');if(!box)return;const ks=new Set
 // ===== «شنو الجديد»: يطلع مرة وحدة بكل جهاز أول ما يفتح الأداة بعد كل تحديث =====
 // كل تحديث جديد: أضفه فوق القائمة (الأحدث أول). f: all للكل · emp للموظفين · adm لصفحة الإدارة
 const WN=[
+  {v:'2026-12-25',d:'25 ديسمبر',items:[
+    {ic:'medal',t:'أبطال الأسبوع بلوحة الصدارة',s:'كل يوم جمعة، أول ما تفتح «الصدارة» تطلع لك احتفالية بأبطال الأسبوع اللي طاف: المركز الأول والثاني والثالث. وتبقى بطاقتهم فوق لوحة الصدارة طول الأسبوع.',f:'emp'},
+    {ic:'team',t:'رسم نقاط الفريق صار أدق',s:'الاشتراك اللي ساهم فيه أكثر من موظف صار ينقسم بينهم بالرسم، عشان طول العمود يطلع نقاط الفريق الصحيحة.',f:'adm'}
+  ]},
   {v:'2026-12-24b',d:'24 ديسمبر',items:[
     {ic:'vvip',t:'باقات VIP الجديدة',s:'شلنا VIP 3 شهور، وصار عندنا «VIP 6 شهور» بـ9 نقاط و«VIP 12 شهر» بـ15 نقطة. تلقاهم بصفحة «سجّل» تحت باقة 12 شهر، وإنجازات VIP تنحسب لأي وحدة منهم.',f:'all'},
     {ic:'team',t:'اشتراك مباشر بدون موظف',s:'العميل الإماراتي اللي اشترك اليوم بدون موظف انضاف لنقاط الفريق (+15)، وما ينحسب لأي موظف.',f:'all'}
@@ -2194,6 +2234,7 @@ document.addEventListener('click',ev=>{
   else if(t.id==='samGo'){const m=S.sam,a0=achGot(S.me);m.by=S.me;m.doneAt=Date.now();const SL=S.samList||[],ats=(m.ids||[]).map(i=>{const x=SL.find(z=>z.id===i);return (x&&x.at)||m.at});(m.ids||[]).forEach((i,j)=>{S.samLocal=S.samLocal||{};S.samLocal[i]={by:S.me,at:ats[j],done:m.doneAt}});send('sam',{ids:m.ids||[],at:m.at});m.ids=[];(ats.length?ats:[m.at]).forEach(a=>{if(a)(S.fastT[S.me]=S.fastT[S.me]||[]).push(m.doneAt-a)});addXP(SAMX,t);setTimeout(()=>achCheck(true),900);buzz(15);taskHead(false,reduce?0:860);renderProfile(EM.find(e=>e.id===S.me))}
   else if(t.id==='samDemo'){const m=S.sam;if(!m.at){m.at=Date.now();m.n=14;m.by=null;chime(false);buzz([20,60,20])}else{m.at=null;m.by=null;m.doneAt=null}taskHead(false)}
   else if(t.id==='lvGo')$('lvup').hidden=true;
+  else if(t.id==='wkcGo')wkcDone();
   else if(t.id==='tcGo'){$('teamc').hidden=true;$('tcFx').innerHTML='';nextOverlay(300)}
   else if(t.id==='shGo')$('shift').hidden=true;
   else if(t.id==='frC'){const v=$('frT').value,done=()=>{t.textContent='انتسخت الأرقام';setTimeout(()=>t.textContent='انسخ الأرقام',1800)};try{navigator.clipboard.writeText(v).then(done,()=>{$('frT').select();document.execCommand('copy');done()})}catch(e){$('frT').select();try{document.execCommand('copy')}catch(_){}done()}}
@@ -2208,7 +2249,7 @@ document.addEventListener('click',ev=>{
   else if(t.id==='pinCancel'){$('pin').hidden=true;$('pinIn').blur()}
   else if(t.id==='dupBack'){$('dup').hidden=true;S.dupOf=null;$('client').focus()}
   else if(t.id==='dupGo'){$('dup').hidden=true;S.dupOk=normNum($('client').value);const b=document.querySelector(`[data-pk="${S.dupPk}"]`);if(b)b.click()}
-  else if(t.dataset.tab){if(S.tab!==t.dataset.tab){S.tabH=(S.tabH||[]).concat(S.tab).slice(-20)}if(t.dataset.tab==='tools'&&S.tab!=='tools'){S.tsub=null}S.tab=t.dataset.tab;render();window.scrollTo(0,0)}
+  else if(t.dataset.tab){if(S.tab!==t.dataset.tab){S.tabH=(S.tabH||[]).concat(S.tab).slice(-20)}if(t.dataset.tab==='tools'&&S.tab!=='tools'){S.tsub=null}S.tab=t.dataset.tab;render();window.scrollTo(0,0);if(S.tab==='board'){clearTimeout(S.wkcT);S.wkcT=setTimeout(wkcCheck,450)}}
   else if(t.dataset.board){S.board=t.dataset.board;render()}
   else if(t.dataset.nq){openNQ(t.dataset.nq==='1'?($('fqIn')&&$('fqIn').value.trim()):t.dataset.nq);return}
   else if(t.dataset.nqx){$('nq').hidden=true;return}
@@ -2253,6 +2294,7 @@ document.addEventListener('click',ev=>{
     ()=>on('lvup')&&tap('#lvGo'),
     ()=>on('alld')&&tap('#adGo'),
     ()=>on('teamc')&&tap('#tcGo'),
+    ()=>on('wkc')&&tap('#wkcGo'),
     ()=>on('mz')&&($('mz').hidden=true,true),
     ()=>on('nq')&&($('nq').hidden=true,true),
     ()=>on('obS')&&($('obS').hidden=true,true),
