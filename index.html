@@ -1956,7 +1956,6 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState!==
   setTimeout(()=>{if(S.fuPend!==p||!$('cf').hidden)return;confirmBox('سجّلت الموعد بالنموذج؟','العميل '+p.client+(p.had?'. مسجّل له موعد قبل، فما بتنحسب خبرة مرة ثانية':'. بتاخذ +'+LXP.fu*XM()+' خبرة'),'إيه، سجّلته',fuDone)},450)});
 // ===== 🔥 عملاء إيميلات سامر: «حاول يدفع وما كمل» و«سوّى حساب وما اشترك». كل عميل يمسكه موظف واحد =====
 const RDY_FROM=LIVE?Date.UTC(2026,11,18,14,30):0; // ما نعرض عملاء الإيميلات اللي وصلت قبل تشغيل الميزة
-const RDY_CARD_FROM=LIVE?Date.UTC(2026,11,26,10,45):0; // كروت الموظفين: إيميلات «حاول يدفع» و«سوّى حساب» اللي وصلت قبل تحديث ٢٦ ديسمبر انحلّت من الإيميل نفسه
 const rdyTy=x=>x&&x.ty==='acc'?{t:'سوّى حساب وما اشترك',c:'acc'}:{t:'حاول يدفع وما كمل',c:''};
 const rdyCh=x=>(x&&x.ch)||'جالابوكس';
 const RDYX=20,RDYP=30;
@@ -1966,7 +1965,7 @@ const t12=x=>{const m=String(x||'').match(/(\d{1,2}):(\d{2})\s*$/);return m?((+m
 const rdyHeld=r=>!!(r&&r.by&&r.st!=='free'&&r.st!=='new');
 function rdyRec(k){const a=(S.state||{})['rdy|'+k],b=(S.rdyLocal||{})[k];return b&&(!a||(b.u||0)>=(a.u||0))?b:a||null}
 function rdyPut(k,v){S.rdyLocal=S.rdyLocal||{};S.rdyLocal[k]=Object.assign({},rdyRec(k)||{},v,{u:Date.now()})}
-function rdyItems(){const now=Date.now();return (S.rdyList||[]).map(x=>({x,r:rdyRec(x.k)})).filter(({x,r})=>Math.max(x.at,(r&&r.at2)||0)>=Math.max(RDY_FROM,RDY_CARD_FROM)&&now-(Math.max(x.at,(r&&r.at2)||0))<16*36e5)}
+function rdyItems(){const now=Date.now();return (S.rdyList||[]).map(x=>({x,r:rdyRec(x.k)})).filter(({x,r})=>Math.max(x.at,(r&&r.at2)||0)>=RDY_FROM&&now-(Math.max(x.at,(r&&r.at2)||0))<16*36e5)}
 const rdyPh=ph=>{const d=String(ph||'').replace(/\D/g,'');return d.length===11&&d.indexOf('965')===0?'+965 '+d.slice(3,7)+' '+d.slice(7):'+'+d};
 const rdyCopyV=ph=>{const d=String(ph||'').replace(/\D/g,'');return d.length===11&&d.indexOf('965')===0?d.slice(3):d};
 function rdyCopy(ph){const v=rdyCopyV(ph);try{navigator.clipboard.writeText(v).catch(()=>fallbackCopy(v))}catch(e){fallbackCopy(v)}}
