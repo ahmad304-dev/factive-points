@@ -1963,7 +1963,10 @@ const RDY_PAY={taly:'تالي',tamara:'تمارا',tabby:'تابي',knet:'كي �
 const RAC='<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',RFL='<path d="M12.5 2c.6 3 3 4.6 4.4 7.1 1.3 2.3 1.4 5.3-.2 7.6A6.2 6.2 0 0 1 6 15.4c-.2-2.4.8-4.4 2.3-5.9.1 1.8.9 3 2 3.4-.5-3.9.6-7.6 2.2-10.9z" fill="currentColor" stroke="none"/>',RLK='<rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',RCP='<rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/>';
 const t12=x=>{const m=String(x||'').match(/(\d{1,2}):(\d{2})\s*$/);return m?((+m[1])%12||12)+':'+m[2]:''};
 const rdyHeld=r=>!!(r&&r.by&&r.st!=='free'&&r.st!=='new');
-function rdyRec(k){const a=(S.state||{})['rdy|'+k],b=(S.rdyLocal||{})[k];return b&&(!a||(b.u||0)>=(a.u||0))?b:a||null}
+function rdyRec0(k){const a=(S.state||{})['rdy|'+k],b=(S.rdyLocal||{})[k];return b&&(!a||(b.u||0)>=(a.u||0))?b:a||null}
+// إذا العميل انسجل اشتراكه بالأداة (من ٦ ساعات قبل إيميله أو بعده)، يتعلم «اشترك» حتى لو أحد ماسكه
+function rdyCl(k){const it=(S.rdyList||[]).find(x=>x.k===k);if(!it)return null;const from=it.at-6*36e5;return (S.allCloses||[]).concat(S.entries||[]).filter(e=>e.client&&e.t>=from&&normNum(e.client)===k).sort((a,b)=>b.t-a.t)[0]||null}
+function rdyRec(k){const r=rdyRec0(k);if(r&&r.st==='paid')return r;const c=rdyCl(k);return c?Object.assign({},r||{},{st:'paid',pb:c.emp,by:(r&&r.by)||c.emp,rt:c.t}):r}
 function rdyPut(k,v){S.rdyLocal=S.rdyLocal||{};S.rdyLocal[k]=Object.assign({},rdyRec(k)||{},v,{u:Date.now()})}
 function rdyItems(){const now=Date.now();return (S.rdyList||[]).map(x=>({x,r:rdyRec(x.k)})).filter(({x,r})=>Math.max(x.at,(r&&r.at2)||0)>=RDY_FROM&&now-(Math.max(x.at,(r&&r.at2)||0))<16*36e5)}
 const rdyPh=ph=>{const d=String(ph||'').replace(/\D/g,'');return d.length===11&&d.indexOf('965')===0?'+965 '+d.slice(3,7)+' '+d.slice(7):'+'+d};
@@ -1999,7 +2002,7 @@ async function rdyClaim(k,el){const it=rdyItems().find(o=>o.x.k===k);if(!it)retu
   catch(e){el.disabled=false;mToast('ما قدرنا نوصل، تأكد من النت وجرّب مرة ثانية')}}
 function rdySet(k,st,extra){rdyPut(k,Object.assign({st,rt:Date.now()},extra||{},st==='free'?{by:null,fb:S.me}:{}));send('rdy',Object.assign({op:st,k},extra||{}));renderRdy();taskBadge()}
 // لما ينسجل اشتراك برقم عميل من إيميلات سامر («حاول يدفع» أو «سوّى حساب»): يتعلم «اشترك» ومكافأة مرة وحدة
-function rdyPaid(client){const n=normNum(client);if(n.length<7)return null;const it=(S.rdyList||[]).map(x=>({x,r:rdyRec(x.k)})).find(o=>(o.x.k===n||normNum(o.x.ph)===n)&&Math.max(o.x.at,(o.r&&o.r.at2)||0)>=RDY_FROM);
+function rdyPaid(client){const n=normNum(client);if(n.length<7)return null;const it=(S.rdyList||[]).map(x=>({x,r:rdyRec0(x.k)})).find(o=>(o.x.k===n||normNum(o.x.ph)===n)&&Math.max(o.x.at,(o.r&&o.r.at2)||0)>=RDY_FROM);
   if(!it||(it.r&&it.r.st==='paid'))return null;rdyPut(it.x.k,{st:'paid',pb:S.me,rt:Date.now(),by:(it.r&&it.r.by)||S.me});send('rdy',{op:'paid',k:it.x.k,n:it.x.n,ph:it.x.ph,at:it.x.at});addXP(RDYP,null,true,'rdy','rdy|p|'+it.x.k);return it.x}
 // ===== صفحة الإدارة: عملاء إيميلات سامر («حاول يدفع» و«سوّى حساب») =====
 const RDO={paid:['اشترك','#4FB477'],dep:['دفع عربون','#F2A33A'],fu:['تاريخ متابعة','#5B9BD5'],no:['ما يبي يكمل','#9AA3AF'],mine:['انمسك','#E8C25A'],new:['محد مسكه','#E5534B']};
