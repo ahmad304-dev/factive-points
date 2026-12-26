@@ -555,14 +555,14 @@ body.mgrm .avx{background:#2A303B;color:var(--di)}
 </section>
 
 <section id="v-board" class="view" hidden>
-<div id="lwk"></div>
-<style>.tg{display:flex;border:1px solid var(--line);border-radius:999px;padding:4px;gap:4px}.tg button{flex:1;height:42px;border:0;border-radius:999px;background:transparent;font-weight:700;color:var(--sub)}.tg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}.lr{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:16px;border:1px solid var(--line);background:var(--bg)}.lr.me{border-color:var(--acc)}.rk{width:36px;height:36px;flex:none;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px}.lb{height:4px;border-radius:999px;background:var(--line);margin-top:8px;position:relative}.lb i{position:absolute;inset-block:0;right:0;border-radius:999px;transition:width .6s}.lwk{background:linear-gradient(160deg,#FFF8E8 0%,#F6EAD0 100%);border:1px solid #E9D3A4}.lwk .phi{background:#111;color:#E2B23F}.lwr{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.75);border:1px solid #EAD9B5;text-align:right}.lwr .md,.lwr .rk{flex:none}.lwr div{flex:1;min-width:0}.lwr b{display:block;font-size:15px;font-weight:800}.lwr small{display:block;font-size:12.5px;color:var(--sub)}.lwr strong{font-size:16px;white-space:nowrap}.lwt{display:flex;align-items:center;gap:8px;justify-content:center;font-size:13.5px;color:var(--sub);font-weight:700}</style>
+<style>.tg{display:flex;border:1px solid var(--line);border-radius:999px;padding:4px;gap:4px}.tg button{flex:1;height:42px;border:0;border-radius:999px;background:transparent;font-weight:700;color:var(--sub)}.tg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}.lr{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:16px;border:1px solid var(--line);background:var(--bg)}.lr.me{border-color:var(--acc)}.rk{width:36px;height:36px;flex:none;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px}.lb{height:4px;border-radius:999px;background:var(--line);margin-top:8px;position:relative}.lb i{position:absolute;inset-block:0;right:0;border-radius:999px;transition:width .6s}.lwk{background:linear-gradient(160deg,#FFF8E8 0%,#F6EAD0 100%);border:1px solid #E9D3A4}.lwk .phi{background:#111;color:#E2B23F}.lwr{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.75);border:1px solid #EAD9B5;text-align:right}.lwr .md,.lwr .rk{flex:none}.lwr div{flex:1;min-width:0}.lwr b{display:block;font-size:15px;font-weight:800}.lwr small{display:block;font-size:12.5px;color:var(--sub)}.lwr strong{font-size:16px;white-space:nowrap}.lwr small.lwk2{font-size:12px;font-weight:800;color:#9A6B12}#wkc .lwr small.lwk2{color:#F7DA7E}.lwp{display:flex;flex-direction:column;align-items:flex-start;gap:3px;flex:none}.lwp em{font-style:normal;font-size:11.5px;font-weight:800;color:#9A6B12;background:#FBEFD2;border-radius:999px;padding:2px 8px;white-space:nowrap}#wkc .lwp em{background:rgba(247,218,126,.16);color:#F7DA7E}.lwt{display:flex;align-items:center;gap:8px;justify-content:center;font-size:13.5px;color:var(--sub);font-weight:700}</style>
 <div class="panel cream">
 <div class="ph"><span class="phi"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg></span><div><h2 class="h">لوحة الصدارة</h2><p class="eyebrow" id="cap" style="margin:4px 0 0;font-size:14px"></p></div></div>
 <div class="tg"><button type="button" data-board="day" aria-pressed="true">اليوم</button><button type="button" data-board="week" aria-pressed="false">الأسبوع</button></div>
 <div id="pod"></div>
 <div id="rows" style="display:flex;flex-direction:column;gap:10px"></div>
 </div>
+<div id="lwk"></div>
 <div class="panel dark" style="flex-direction:row;align-items:center;gap:14px">
 <span style="width:44px;height:44px;flex:none;border-radius:50%;border:1px solid rgba(246,241,231,.25);display:flex;align-items:center;justify-content:center;color:var(--acc)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg></span>
 <div><div style="font-size:13px;color:#E8E0CF">الرقم القياسي للفريق</div><div style="font-size:20px;font-weight:800">60 نقطة باليوم</div></div>
@@ -1175,6 +1175,9 @@ const ACH=[
  {k:'guard',n:'حارس الإيميل',d:'تواصلت 10 مرات خلال 15 دقيقة من وصول إيميل سامر',e:'star',ic:AIC.mail,g:10,t:'×10',v:id=>samN(id,15)},
  {k:'tid',sec:'الفريق',n:'الفريق المثالي',d:'كنت مع الفريق يوم وصل التارقت المثالي',e:'gold',ic:RI.team,g:1,v:id=>(LIFE[id].tid||0)+(total()>=GT[2]&&ptsOf(id)>0?1:0)},{k:'trec',n:'يوم تاريخي',d:'كنت مع الفريق يوم كسر أعلى رقم نقاط بيوم',e:'vvip',ic:AIC2.cup,g:1,v:id=>xst(id).rec},
  {k:'qa3',n:'مرجع الفريق',d:'3 أسئلة جديدة طرحتها وانعتمد جوابها',e:'blue',ic:AIC.q,g:3,t:'×3',v:id=>(S.newQs||[]).filter(q=>q.emp===id&&q.st==='ans'&&q.a).length},
+ {k:'wkw1',sec:'الصدارة',n:'بطل الأسبوع',d:'جيت بالمركز الأول بأسبوع كامل (من الجمعة لين الخميس)',e:'gold',ic:'<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/>',g:1,v:id=>wkWins(id)},
+ {k:'wkw3',n:'بطل 3 أسابيع',d:'جيت بالمركز الأول 3 أسابيع',e:'vvip',ic:'<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/>',g:3,t:'×3',v:id=>wkWins(id)},
+ {k:'wkw5',n:'أسطورة الصدارة',d:'جيت بالمركز الأول 5 أسابيع',e:'diam',ic:'<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/>',g:5,t:'×5',v:id=>wkWins(id)},
  {k:'o100',sec:'الأوت باوند',n:'أول مية',d:'تواصلت مع 100 شخص من الأوت باوند',e:'blue',ic:'<path d="M21 3 3 10.5l7.5 3L13.5 21z"/><path d="M21 3 10.5 13.5"/>',g:100,t:'100',v:id=>outLife(id)},
  {k:'o500',n:'مرسال الأوت باوند',d:'تواصلت مع 500 شخص من الأوت باوند',e:'blue',ic:'<path d="M21 3 3 10.5l7.5 3L13.5 21z"/><path d="M21 3 10.5 13.5"/>',g:500,t:'500',v:id=>outLife(id)},
  {k:'o1k',n:'سفير الأوت باوند',d:'تواصلت مع 1000 شخص من الأوت باوند',e:'purp',ic:'<path d="M21 3 3 10.5l7.5 3L13.5 21z"/><path d="M21 3 10.5 13.5"/>',g:1000,t:'1000',v:id=>outLife(id)},
@@ -1187,7 +1190,7 @@ const ACH=[
  {k:'os100',n:'ملك الأوت باوند',d:'100 اشتراك من الأوت باوند',e:'vvip',ic:'<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1" fill="currentColor"/>',g:100,t:'×100',v:id=>outSubs(id)}];
 const achGot=id=>ACH.filter(a=>a.v(id)>=a.g).map(a=>a.k);
 // ===== وسام نادر جنب الاسم: أندر إنجاز محد غيره بالفريق حققه =====
-const RARE_W={t200:12,day10:11,g25:9,day7:8,pts15:8,hr5:8,sd10:8,s50:8,trec:8,sd5:5,pay3:5,hr3:4,am3:4,dir10:4,vid5:4,os100:12,o5k:11,t100:12,str30:11,os50:10,aziz:10,day5:10,t50:9,o2k:9,vip3:9,full30:9,os25:8,d5:8,str14:8,guard:8,o1k:7,g10:7,allp:7,f3:7,s25:6,t25:6,str7:6,os10:6,price:6,full10:5,perf:5,g5:5,day3:5,f5:5,vip1:4,o500:4,s10:4,fu5:4,dep5:4,wk5:4,f10:4,qa3:4,t10:3.5,d1:3,st5:3,fast:3,os1:3,co5:3,day2:2.5,o100:2,t5:2,tid:2,g1:2,s1:1.5,first:1};
+const RARE_W={wkw1:7,wkw3:10,wkw5:12,t200:12,day10:11,g25:9,day7:8,pts15:8,hr5:8,sd10:8,s50:8,trec:8,sd5:5,pay3:5,hr3:4,am3:4,dir10:4,vid5:4,os100:12,o5k:11,t100:12,str30:11,os50:10,aziz:10,day5:10,t50:9,o2k:9,vip3:9,full30:9,os25:8,d5:8,str14:8,guard:8,o1k:7,g10:7,allp:7,f3:7,s25:6,t25:6,str7:6,os10:6,price:6,full10:5,perf:5,g5:5,day3:5,f5:5,vip1:4,o500:4,s10:4,fu5:4,dep5:4,wk5:4,f10:4,qa3:4,t10:3.5,d1:3,st5:3,fast:3,os1:3,co5:3,day2:2.5,o100:2,t5:2,tid:2,g1:2,s1:1.5,first:1};
 // خبرة الإنجاز حسب صعوبته: سهل 20 · متوسط 50 · صعب 100 · أسطوري 200
 const AXP_FIX={str30:100},axp=a=>AXP_FIX[a.k]!=null?AXP_FIX[a.k]:(w=>w<3?20:w<6?50:w<10?100:200)(RARE_W[a.k]||1);
 let RAREC={t:0,m:{}};
@@ -1545,13 +1548,22 @@ function showTeam(k){const T=$('teamc'),ideal=k==='ideal',fx=$('tcFx');fx.innerH
 // ===== أبطال الأسبوع اللي طاف (الأسبوع من الجمعة لين الخميس) =====
 // نفس حساب ترتيب «الأسبوع» بلوحة الصدارة: كل اشتراك ينحسب كامل لكل اللي ساهموا فيه
 const RKN=['المركز الأول','المركز الثاني','المركز الثالث'];
-function lastWeek(){const days=[];for(let j=WB+7;j>WB;j--){const d=DHj(j);if(d)days.push(d)}
-  const sc=EM.map(e=>{let p=0,n=0;days.forEach(d=>d.c.forEach(x=>{if(has(x,e.id)){p+=pkg(x.pkg).pts;n++}}));return {e,p,n}}).sort((a,b)=>b.p-a.p||b.n-a.n);
-  const team=days.reduce((a,d)=>a+dpts(d),0),fri=new Date();fri.setHours(12,0,0,0);fri.setDate(fri.getDate()-WB-7);const thu=new Date(fri);thu.setDate(fri.getDate()+6);
-  return {sc,top:sc.filter(x=>x.p>0).slice(0,3),team,fri,thu,key:dKey(fri)}}
+const WKX=[500,300,150],WK0='2026-12-18'; // خبرة المركز الأول والثاني والثالث، وأول أسبوع كامل بالأداة
+const rankDays=days=>EM.map(e=>{let p=0,n=0;days.forEach(d=>d.c.forEach(x=>{if(has(x,e.id)){p+=pkg(x.pkg).pts;n++}}));return {e,p,n}}).sort((a,b)=>b.p-a.p||b.n-a.n);
+function weekAt(back){const days=[];for(let j=WB+7*back;j>WB+7*(back-1);j--){const d=DHj(j);if(d)days.push(d)}
+  const sc=rankDays(days),team=days.reduce((a,d)=>a+dpts(d),0),fri=new Date();fri.setHours(12,0,0,0);fri.setDate(fri.getDate()-WB-7*back);const thu=new Date(fri);thu.setDate(fri.getDate()+6);
+  return {sc,top:sc.filter(x=>x.p>0).slice(0,3),team,fri,thu,key:dKey(fri),full:days.length===7}}
+const lastWeek=()=>weekAt(1);
+// كم مرة جا الموظف بالمركز الأول بأسبوع كامل
+function wkWins(id){let n=0;for(let b=1;b<=20;b++){const w=weekAt(b);if(!w.full||(LIVE&&w.key<WK0))break;if(w.top[0]&&w.top[0].e.id===id)n++}return n}
+// خبرة أبطال الأسبوع: تنضاف تلقائيًا أول ما أي أحد يفتح الأداة بعد ما يخلص الأسبوع، والسكربت ما يكررها
+function wkReward(){if(!S.me||S.me==='viewer'||(LIVE&&!S.allCloses))return;const w=lastWeek();if(!w.top.length||(LIVE&&w.key<WK0))return;
+  const fk='fx_wkx|'+w.key;try{if(localStorage.getItem(fk))return;localStorage.setItem(fk,'1')}catch(e){return}
+  w.top.forEach((x,i)=>{const n=WKX[i];if(LIVE)send('xp',{emp:x.e.id,n,why:'week',key:'wkw|'+w.key});S.xp[x.e.id]=(S.xp[x.e.id]||0)+n;S.xpT[x.e.id]=(S.xpT[x.e.id]||0)+n});
+  render();setTimeout(()=>achCheck(true),1200)}
 function wkRange(w){const mn=d=>{try{return d.toLocaleDateString('ar-KW-u-nu-latn',{month:'long'})}catch(e){return (d.getMonth()+1)+''}};
   return 'من الجمعة '+w.fri.getDate()+(w.fri.getMonth()!==w.thu.getMonth()?' '+mn(w.fri):'')+' لين الخميس '+w.thu.getDate()+' '+mn(w.thu)}
-function lwkRows(w,meId){return w.top.map((x,i)=>`<div class="lwr" data-pf="${x.e.id}" style="cursor:pointer">${medal(i,x.p)}<div><b>${RKN[i]}: ${esc(x.e.name)}${x.e.id===meId?' (أنت)':''}</b><small>${x.n===1?'اشتراك واحد':x.n===2?'اشتراكين':x.n<=10?x.n+' اشتراكات':x.n+' اشتراك'} بالأسبوع</small></div><strong>${pw(x.p)}</strong></div>`).join('')}
+function lwkRows(w,meId){return w.top.map((x,i)=>`<div class="lwr" data-pf="${x.e.id}" style="cursor:pointer">${medal(i,x.p)}<div><small class="lwk2">${RKN[i]}</small><b>${esc(x.e.name)}${x.e.id===meId?' (أنت)':''}</b><small>${x.n===1?'اشتراك واحد':x.n===2?'اشتراكين':x.n<=10?x.n+' اشتراكات':x.n+' اشتراك'} بالأسبوع</small></div><span class="lwp"><strong>${pw(x.p)}</strong><em>مكافأة <bdi dir="ltr">+${WKX[i]}</bdi> خبرة</em></span></div>`).join('')}
 function renderLwk(me){const el=$('lwk');if(!el)return;const w=lastWeek();if(!w.top.length){el.innerHTML='';return}
   el.innerHTML=`<div class="panel lwk"><div class="ph"><span class="phi">${ic('<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/>',18,1.8)}</span><div><h2 class="h">أبطال الأسبوع اللي طاف</h2><p class="eyebrow" style="margin:4px 0 0;font-size:14px">${wkRange(w)}</p></div></div><div style="display:flex;flex-direction:column;gap:8px">${lwkRows(w,me.id)}</div><div class="lwt">${ic(RI.team,15,2)}الفريق كله جمع ${pw(w.team)} بالأسبوع</div></div>`}
 const WKCK=id=>'fx_wkc|'+id;
@@ -1559,7 +1571,7 @@ function wkcCheck(){if(!S.me||S.me==='viewer'||S.tab!=='board'||ovOpen())return;
   try{if(localStorage.getItem(WKCK(S.me))===w.key)return}catch(e){return}
   const me=EM.find(e=>e.id===S.me),mi=w.top.findIndex(x=>x.e.id===S.me);
   $('wkcD').textContent=wkRange(w);const noPf=h=>h.replace(/ data-pf="[^"]*"/g,'').replace(/cursor:pointer;?/g,'');$('wkcP').innerHTML=noPf(podium(w.top,S.me));$('wkcL').innerHTML=noPf(lwkRows(w,S.me));
-  $('wkcM').innerHTML=mi>=0?`كفو عليك يا ${esc(short(me))}! أنت <b>ب${RKN[mi]}</b> بالأسبوع اللي طاف`:`الفريق كله جمع <b>${pw(w.team)}</b> بالأسبوع اللي طاف. الأسبوع الجديد بدأ، والصدارة مفتوحة للكل`;
+  $('wkcM').innerHTML=mi>=0?`كفو عليك يا ${esc(short(me))}! أنت <b>ب${RKN[mi]}</b> بالأسبوع اللي طاف، وأخذت <b><bdi dir="ltr">+${WKX[mi]}</bdi> خبرة</b>`:`الفريق كله جمع <b>${pw(w.team)}</b> بالأسبوع اللي طاف. الأسبوع الجديد بدأ، والصدارة مفتوحة للكل`;
   const W=$('wkc'),fx=$('wkcFx');fx.innerHTML='';W.hidden=false;W.scrollTop=0;$('wkcGo').focus({preventScroll:true});
   const C=['#F7DA7E','#E2B23F','#FFF6D6','#F26A1B','#FCEBB0'];chime(true);setTimeout(()=>chime(true),500);buzz([30,60,30,60,80]);rain(fx,140,C,3.5)}
 function wkcDone(){$('wkc').hidden=true;$('wkcFx').innerHTML='';const w=lastWeek();try{localStorage.setItem(WKCK(S.me),w.key)}catch(e){}}
@@ -1797,7 +1809,7 @@ function applyGoals(){const P=GP();
   document.querySelectorAll('.tk[data-gp]').forEach(el=>el.style.right=(GT[+el.dataset.gp]/GT[2]*100).toFixed(1)+'%');
   document.querySelectorAll('[data-p]').forEach(el=>el.textContent=P[+el.dataset.p]);
   document.querySelectorAll('[data-pp]').forEach(el=>el.style.right=(P[+el.dataset.pp]/P[2]*100).toFixed(1)+'%');}
-function render(){applyGoals();RAREC.t=0;rareHide();dxpSync();if(S.me&&!S.wnT)S.wnT=setTimeout(wnCheck,1800);try{renderOB()}catch(e){}try{renderPush()}catch(e){}try{renderFuBar()}catch(e){}
+function render(){applyGoals();RAREC.t=0;rareHide();dxpSync();if(S.me&&!S.wnT)S.wnT=setTimeout(wnCheck,1800);if(S.me&&S.me!=='viewer'&&!S.wkxT)S.wkxT=setTimeout(()=>{S.wkxT=null;wkReward()},2600);try{renderOB()}catch(e){}try{renderPush()}catch(e){}try{renderFuBar()}catch(e){}
   const viewer=S.me==='viewer', me=EM.find(e=>e.id===S.me), inn=!!(me||viewer);
   document.body.classList.toggle('mgrm',viewer&&!!inn);
   $('pick').hidden=inn;$('app').hidden=!inn;$('who').hidden=!inn;
@@ -2006,6 +2018,9 @@ function renderVRdy(per,cur){const box=$('dRdy');if(!box)return;const ks=new Set
 // ===== «شنو الجديد»: يطلع مرة وحدة بكل جهاز أول ما يفتح الأداة بعد كل تحديث =====
 // كل تحديث جديد: أضفه فوق القائمة (الأحدث أول). f: all للكل · emp للموظفين · adm لصفحة الإدارة
 const WN=[
+  {v:'2026-12-26',d:'26 ديسمبر',items:[
+    {ic:'medal',t:'مكافأة أبطال الأسبوع',s:'كل جمعة ياخذ الأول 500 خبرة، والثاني 300، والثالث 150. وفيه إنجاز جديد اسمه «بطل الأسبوع» يحسب كم مرة جيت بالمركز الأول. أبطال الأسبوع اللي طاف أخذوا مكافأتهم بعد.',f:'all'}
+  ]},
   {v:'2026-12-25',d:'25 ديسمبر',items:[
     {ic:'medal',t:'أبطال الأسبوع بلوحة الصدارة',s:'كل يوم جمعة، أول ما تفتح «الصدارة» تطلع لك احتفالية بأبطال الأسبوع اللي طاف: المركز الأول والثاني والثالث. وتبقى بطاقتهم فوق لوحة الصدارة طول الأسبوع.',f:'emp'},
     {ic:'team',t:'رسم نقاط الفريق صار أدق',s:'الاشتراك اللي ساهم فيه أكثر من موظف صار ينقسم بينهم بالرسم، عشان طول العمود يطلع نقاط الفريق الصحيحة.',f:'adm'}
