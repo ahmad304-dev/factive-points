@@ -1983,8 +1983,8 @@ function rdyCard({x,r}){const me=S.me,k=esc(x.k),lm=t12(x.lm),pay=RDY_PAY[String
   if(r.st!=='mine')return '';
   return `<div class="rdy"><div class="rdyr"><span class="rdyi">${ic(I.check,20,2.4)}</span><div class="rdyt"><span class="rdytag">${r.prev?(rdyTy(x).c==='acc'?'رجع وسوّى حساب':'رجع حاول يدفع'):rdyTy(x).t}</span><b>أنت تكلم ${esc(x.n)}</b><small>من الساعة ${hm(r.ct||r.u)} · كمّل معاه من نفس المحادثة (${esc(rdyCh(x))})</small></div></div>
 <div class="rdyn"><bdi dir="ltr">${rdyPh(x.ph)}</bdi><button type="button" class="rdyc" data-rdycp="${k}">${ic(RCP,16,2)}انسخ الرقم</button></div>
-<div class="rdyq">لما توصل مع العميل لنتيجة، اضغطها هني. الكرت يختفي، والعربون وتاريخ المتابعة ينسجلون لك على طول بدون ما تنسخ رقمه</div>
-<div class="rdyo"><button type="button" data-rdyo="paid" data-k="${k}">${ic(I.check,16,2.4)}اشترك</button><button type="button" data-rdyo="dep" data-k="${k}">${ic(RFL,16,2)}دفع عربون<span dir="ltr">+${LXP.dep*XM()}</span></button><button type="button" data-rdyo="fu" data-k="${k}">${ic(RCAL,16,2)}تاريخ متابعة<span dir="ltr">+${LXP.fu*XM()}</span></button><button type="button" data-rdyo="no" data-k="${k}">${ic(RLK,16,2)}غيّر رأيه</button></div>
+${rdyoOn(me)?`<div class="rdyq">لما توصل مع العميل لنتيجة، اضغطها هني. الكرت يختفي، والعربون وتاريخ المتابعة ينسجلون لك على طول بدون ما تنسخ رقمه</div>
+<div class="rdyo"><button type="button" data-rdyo="paid" data-k="${k}">${ic(I.check,16,2.4)}اشترك</button><button type="button" data-rdyo="dep" data-k="${k}">${ic(RFL,16,2)}دفع عربون<span dir="ltr">+${LXP.dep*XM()}</span></button><button type="button" data-rdyo="fu" data-k="${k}">${ic(RCAL,16,2)}تاريخ متابعة<span dir="ltr">+${LXP.fu*XM()}</span></button><button type="button" data-rdyo="no" data-k="${k}">${ic(RLK,16,2)}غيّر رأيه</button></div>`:''}
 <button type="button" class="rdyx" data-rdyx="${k}">ما أقدر أكمل معاه الحين</button></div>`}
 function rdyDoneRow({x,r}){const who=esc(rdyNm(r.st==='paid'?(r.pb||r.by):r.by)),t=hm(r.rt||r.u);
   const [cl,icn,ttl,sub]=r.st==='paid'?['ok',I.check,esc(x.n)+' اشترك',who+' سجّل اشتراكه الساعة '+t]:r.st==='dep'?['',RFL,esc(x.n)+' دفع عربون',who+' · '+t+' · يظل معاه لين يكمل الاشتراك']:r.st==='fu'?['',RFL,esc(x.n)+': تاريخ متابعة',who+' · '+t+' · يظل معاه لين يدفع']:['gr',RLK,esc(x.n)+' ما يبي يكمل',who+' · '+t+(r.why?' · السبب: '+esc(r.why==='آخر'&&r.wt?r.wt:r.why):'')];
@@ -2034,7 +2034,7 @@ function renderVRdy(per,cur){const box=$('dRdy');if(!box)return;const ks=new Set
 // كل تحديث جديد: أضفه فوق القائمة (الأحدث أول). f: all للكل · emp للموظفين · adm لصفحة الإدارة
 const WN=[
   {v:'2026-12-27',d:'27 ديسمبر',items:[
-    {ic:'flame',t:'نتيجة العميل من كرت إيميل سامر',s:'لما تمسك عميل من إيميلات سامر، صار تحت رقمه 4 أزرار: «اشترك» ياخذك لصفحة «سجّل» ورقمه مكتوب، و«دفع عربون» و«تاريخ متابعة» ينسجلون لك على طول بدون ما تنسخ رقمه، و«غيّر رأيه». وأول ما تضغط وحدة منهم، الكرت يختفي من «مهامي».',f:'emp'}
+    {ic:'flame',t:'نتيجة العميل من كرت إيميل سامر',s:'لما تمسك عميل من إيميلات سامر، صار تحت رقمه 4 أزرار: «اشترك» ياخذك لصفحة «سجّل» ورقمه مكتوب، و«دفع عربون» و«تاريخ متابعة» ينسجلون لك على طول بدون ما تنسخ رقمه، و«غيّر رأيه». وأول ما تضغط وحدة منهم، الكرت يختفي من «مهامي».',f:'emp',x:['abbas']}
   ]},
   {v:'2026-12-26b',d:'26 ديسمبر',items:[
     {ic:'flame',t:'عملاء «سوّى حساب وما اشترك»',s:'إيميل سامر الجديد صار يوصل للأداة مثل «حاول يدفع وما كمل»: يوصلك إشعار، وتضغط «أنا أكلمه الحين» عشان تنسخ رقمه والباقين يعرفون إنك ماسكه. كمّل معاه من نفس المحادثة اللي كنا نكلمه فيها.',f:'emp'},
@@ -2063,9 +2063,11 @@ const WN=[
   ]}
 ];
 const APP_VER=WN[0].v;
+// موظفين ما يبون أزرار النتيجة بكرت إيميل سامر (يظل عندهم الكرت القديم)
+const RDYO_OFF=['abbas'],rdyoOn=id=>RDYO_OFF.indexOf(id)<0;
 function wnCheck(){if(!S.me||!WN.length)return;let seen;try{seen=localStorage.getItem('fx_wn')}catch(e){return}
   if(seen===APP_VER)return;const who=S.me==='viewer'?'adm':'emp';
-  const L=WN.filter(u=>!seen||u.v>seen).slice(0,3).map(u=>Object.assign({},u,{items:u.items.filter(i=>i.f==='all'||i.f===who)})).filter(u=>u.items.length).reduce((a,u)=>{const l=a[a.length-1];if(l&&l.d===u.d)l.items=l.items.concat(u.items);else a.push(u);return a},[]);
+  const L=WN.filter(u=>!seen||u.v>seen).slice(0,3).map(u=>Object.assign({},u,{items:u.items.filter(i=>(i.f==='all'||i.f===who)&&!(i.x&&i.x.indexOf(S.me)>=0))})).filter(u=>u.items.length).reduce((a,u)=>{const l=a[a.length-1];if(l&&l.d===u.d)l.items=l.items.concat(u.items);else a.push(u);return a},[]);
   if(!L.length){try{localStorage.setItem('fx_wn',APP_VER)}catch(e){}return}
   if(ovOpen()){clearTimeout(S.wnT);S.wnT=setTimeout(wnCheck,2500);return}
   $('wnD').textContent=L.length>1?'آخر '+L.length+' تحديثات':'تحديث '+L[0].d;
