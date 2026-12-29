@@ -305,7 +305,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
 <div id="feed" style="display:flex;flex-direction:column;gap:8px"></div>
 </div>
 
-<style>.rc{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid var(--line);border-radius:16px;background:var(--surf)}.rc small{display:block;color:var(--sub);font-size:13px}.plus{margin-inline-start:auto;font-weight:800;white-space:nowrap}.panel .rc{background:#fff}.undo{border:1px solid var(--line);background:transparent;border-radius:999px;height:34px;padding:0 12px;font-size:13px;font-weight:700;color:var(--sub)}</style>
+<style>.rc{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid var(--line);border-radius:16px;background:var(--surf)}.rc small{display:block;color:var(--sub);font-size:13px}.plus{margin-inline-start:auto;font-weight:800;white-space:nowrap}.panel .rc{background:#fff}.undo{border:1px solid var(--line);background:transparent;border-radius:999px;height:34px;padding:0 12px;font-size:13px;font-weight:700;color:var(--sub)}.rcb{display:flex;flex-direction:column;gap:6px;flex:none}.undo.edt{display:inline-flex;align-items:center;justify-content:center;gap:5px;color:var(--ink);border-color:var(--ink)}</style>
 <div class="panel cream"><div class="ph"><span class="phi"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3 2"/></svg></span><span class="label">آخر اشتراكاتك</span></div><div id="recent" style="display:flex;flex-direction:column;gap:8px"></div></div>
 </section>
 
@@ -1878,7 +1878,7 @@ function render(){applyGoals();RAREC.t=0;rareHide();dxpSync();if(S.me&&!S.wnT)S.
   $('teamNudge').textContent=teamNudge(team);
   const lastIdx=S.entries.map(e=>e.emp).lastIndexOf(me.id);
   const mine=S.entries.map((e,k)=>({...e,k})).filter(e=>e.emp===me.id).slice(-3).reverse();
-  $('recent').innerHTML=mine.length?mine.map(e=>{const p=pkg(e.pkg);return `<div class="rc"><span class="sw c-${p.vip?'vvip':p.id}"></span><div><strong>${p.name}</strong><small><bdi dir="ltr">${esc(e.client)}</bdi>${e.d?' · '+e.d.platform:''}</small></div><span class="plus" dir="ltr">+${p.pts}</span>${e.k===lastIdx?`<button type="button" class="undo" data-undo="${e.k}">تراجع</button>`:''}</div>`}).join(''):'<span style="color:var(--sub);font-size:14px">ما سجلت شي اليوم للحين</span>';
+  $('recent').innerHTML=mine.length?mine.map(e=>{const p=pkg(e.pkg);return `<div class="rc"><span class="sw c-${p.vip?'vvip':p.id}"></span><div><strong>${p.name}</strong><small><bdi dir="ltr">${esc(e.client)}</bdi>${e.d?' · '+e.d.platform:''}</small></div><span class="plus" dir="ltr">+${p.pts}</span><span class="rcb"><button type="button" class="undo edt" data-edit="${e.k}">${ic('<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/>',14,2)}تعديل</button>${e.k===lastIdx?`<button type="button" class="undo" data-undo="${e.k}">تراجع</button>`:''}</span></div>`}).join(''):'<span style="color:var(--sub);font-size:14px">ما سجلت شي اليوم للحين</span>';
   const wk=weekOf(me), delta=wk-me.last;
   countTo($('myWeek'),wk);
   $('myLast').textContent=me.last;
@@ -1902,7 +1902,7 @@ const OPT={platform:['واتساب بزنس','جالا بوكس'],type:['اشت�
 function missing(){const m=[];if(!S.d.platform)m.push('المنصة');if(!S.d.type)m.push('نوع الاشتراك');if(!S.d.hes)m.push('التردد');else if(S.d.hes==='آخر'&&!$('dHesOther').value.trim())m.push('اكتب التردد');return m}
 function updMiss(){const m=missing();$('detMiss').textContent=m.length?'باقي: '+m.join('، '):'كل شي جاهز';$('detMiss').style.color='';$('detGo').classList.toggle('on',!m.length)}
 function renderDet(){const p=pkg(S.pick);
-  $('detPkg').innerHTML=`<span class="sw c-${p.vip?'vvip':p.id}"></span><div><strong>${p.name}</strong><small><bdi dir="ltr">${esc($('client').value.trim())}</bdi></small></div><span class="plus" dir="ltr">+${p.pts}</span>`;
+  $('detPkg').innerHTML=`<span class="sw c-${p.vip?'vvip':p.id}"></span><div><strong>${p.name}</strong><small><bdi dir="ltr">${esc(S.edit!=null&&S.entries[S.edit]?S.entries[S.edit].client:$('client').value.trim())}</bdi></small></div><span class="plus" dir="ltr">+${p.pts}</span>`;
   document.querySelectorAll('#det [data-q]').forEach(box=>{const q=box.dataset.q;box.innerHTML=OPT[q].map((o,k)=>{const on=q==='extra'?S.d.extra.includes(o):S.d[q]===o,at=`data-dq="${q}" data-o="${o}" aria-pressed="${on}"`;
     if(q==='platform')return `<button type="button" class="pf ${k?'pf-gb':'pf-wa'}" ${at}>${ic(k?I.box:I.chat,20,1.7)}${o}</button>`;
     const IC={type:TI,hes:HI,extra:XI}[q];if(IC)return `<button type="button" class="to" ${at}>${ic(IC[k],18,1.7)}<span>${o}</span></button>`;
@@ -2064,6 +2064,9 @@ function renderVRdy(per,cur){const box=$('dRdy');if(!box)return;const ks=new Set
 // ===== «شنو الجديد»: يطلع مرة وحدة بكل جهاز أول ما يفتح الأداة بعد كل تحديث =====
 // كل تحديث جديد: أضفه فوق القائمة (الأحدث أول). f: all للكل · emp للموظفين · adm لصفحة الإدارة
 const WN=[
+  {v:'2026-12-29c',d:'29 ديسمبر',items:[
+    {ic:'chat',t:'تقدر تعدّل الاشتراك بعد ما تسجله',s:'بصفحة «سجّل» تحت «آخر اشتراكاتك» صار جنب كل اشتراك زر «تعديل». تقدر تضيف أو تشيل اللي ساهموا معك، وتعدّل نوع الاشتراك والتردد والملاحظات. واللي تضيفه ياخذ نقاط الاشتراك وخبرته مثل أي مساهم.',f:'emp'}
+  ]},
   {v:'2026-12-29b',d:'29 ديسمبر',items:[
     {ic:'coin',t:'خيار جديد: على دفعتين',s:'بسؤال «نوع الاشتراك» صار فيه خيار «على دفعتين». اختاره إذا العميل دفع الاشتراك على دفعتين. وتذكّر: الاشتراك ينسجل بس بعد ما يدفع الدفعة الثانية والأخيرة.',f:'emp'}
   ]},
@@ -2182,6 +2185,7 @@ function hydrate(r,full){
   if(r.leads){const pl=pendingIds('lead'),ids=new Set(r.leads.map(x=>x.id));S.leads=r.leads.concat(S.leads.filter(e=>pl.has(e.id)&&!ids.has(e.id)))}
   if(r.closes){const pend=pendingIds('close'),gone=pendingIds('undo'),srv=r.closes.filter(c=>!gone.has(c.id)).map(toEntry),ids=new Set(srv.map(e=>e.id));
     const tod=srv.filter(e=>dKey(e.t)===today),loc=S.entries.filter(e=>e.id&&pend.has(e.id)&&!ids.has(e.id));
+    LQ.filter(x=>x.a==='edit').forEach(x=>{const e=srv.find(y=>y.id===x.data.id);if(e){e.d=x.data.d;e.co=x.data.co||[]}}); // تعديل لسا ما وصل للسيرفر
     S.entries=tod.concat(loc).sort((a,b)=>a.t-b.t);
     if(full){S.allCloses=srv;DH.forEach(d=>{d.c=[];d.tk={};d.sam=null});const idx={};DH.forEach((d,i)=>idx[dKey(d.d)]=i);
       srv.forEach(e=>{const k=dKey(e.t);if(k===today||idx[k]==null)return;const t=new Date(e.t);DH[idx[k]].c.push({emp:e.emp,co:e.co||[],pkg:e.pkg,h:t.getHours()+t.getMinutes()/60,client:e.client,hes:e.d.hes,type:e.d.type,ex:e.d.extra,ho:e.d.hesOther,t:e.t})});
@@ -2241,8 +2245,23 @@ function pinBad(){const el=$('pinIn'),b=$('pinBx');$('pinPad').classList.remove(
 async function pwLive(v){$('pinPad').classList.add('busy');$('pinErr').textContent='الرمز غلط، جرب مرة ثانية';try{const r=await api('login',{role:'admin',pw:v});if(r&&r.err==='locked')$('pinErr').textContent='محاولات غلط كثير. جرب بعد ربع ساعة';if(r&&r.err==='no_admin_pw')$('pinErr').textContent='ما انحط رمز للإدارة للحين';if(r&&r.err&&!['pw','no_admin_pw','locked'].includes(r.err))$('pinErr').textContent='صار خلل بالاتصال بالملف، جرب بعد شوي ('+String(r.err).slice(0,40)+')';
     if(r&&r.ok){TOKEN=r.tk;try{localStorage.setItem(TKK,TOKEN);localStorage.setItem(KEY,'viewer')}catch(e){}$('pin').hidden=true;buzz(12);S.me='viewer';showLoad(true);try{await loadAll()}catch(e){}showLoad(false);render();window.scrollTo(0,0);return}}catch(e){$('pinErr').textContent='تعذر الاتصال، تأكد من الإنترنت'}
   pinBad()}
-function openDet(){S.d={platform:null,type:null,hes:null,extra:[],co:[]};{const n=normNum($('client').value);if(leadOf(n,'dep'))S.d.type='بعد عربون';else if(leadOf(n,'fu'))S.d.type='بعد تاريخ متابعة'}$('dHesOther').value='';$('dNotes').value='';$('dWin').value='';renderDet();$('det').hidden=false;$('detForm').scrollTop=0}
-function closeDet(){$('det').hidden=true;S.pick=null;renderTiles()}
+function detLbl(ed){$('detT').textContent=ed?'تعديل تفاصيل الاشتراك':'تفاصيل الاشتراك';$('detGo').textContent=ed?'احفظ التعديل':'سجّل الاشتراك'}
+// تعديل اشتراك مسجّل: الموظف يقدر يعدل التفاصيل والملاحظات واللي ساهموا معه (الباقة والرقم ما يتغيرون، لها «تراجع»)
+function openEdit(k){const x=S.entries[k];if(!x||x.emp!==S.me)return;const d=x.d||{};S.edit=k;S.pick=x.pkg;
+  S.d={platform:d.platform||null,type:d.type||null,hes:d.hes||null,extra:(d.extra||[]).filter(Boolean),co:(x.co||[]).slice()};
+  $('dHesOther').value=d.hesOther||'';$('dNotes').value=d.notes||'';$('dWin').value=d.win||'';detLbl(true);renderDet();$('det').hidden=false;$('detForm').scrollTop=0}
+function saveEdit(){const k=S.edit,x=S.entries[k];S.edit=null;detLbl(false);S.pick=null;if(!x)return render();
+  const co=(S.d.co||[]).filter(id=>id!==x.emp&&EM.some(e=>e.id===id)),dd={...S.d};delete dd.co;
+  const nd={...dd,hesOther:$('dHesOther').value.trim(),notes:$('dNotes').value.trim(),win:$('dWin').value.trim()};
+  const old=x.co||[],add=co.filter(id=>!old.includes(id)),rem=old.filter(id=>!co.includes(id)),n=pkg(x.pkg).pts*10*XMat(x.t);
+  add.forEach(id=>{S.xp[id]=(S.xp[id]||0)+n;S.xpT[id]=(S.xpT[id]||0)+n});
+  rem.forEach(id=>{S.xp[id]=Math.max(0,(S.xp[id]||0)-n);S.xpT[id]=Math.max(0,(S.xpT[id]||0)-n)});
+  const wo=isOutX(x.d&&x.d.extra),no=isOutX(nd.extra);x.d=nd;x.co=co;
+  if(LIVE&&x.id)send('edit',{id:x.id,d:nd,co});
+  if(wo!==no)addXP(no?OUT_SUBX:-OUT_SUBX,null,true,'edit');
+  render();liveMsg(add.length?'انحفظ التعديل، وانضاف '+add.map(id=>short(EM.find(e=>e.id===id))).join(' و')+' للاشتراك':'انحفظ التعديل');buzz(10)}
+function openDet(){S.edit=null;detLbl(false);S.d={platform:null,type:null,hes:null,extra:[],co:[]};{const n=normNum($('client').value);if(leadOf(n,'dep'))S.d.type='بعد عربون';else if(leadOf(n,'fu'))S.d.type='بعد تاريخ متابعة'}$('dHesOther').value='';$('dNotes').value='';$('dWin').value='';renderDet();$('det').hidden=false;$('detForm').scrollTop=0}
+function closeDet(){$('det').hidden=true;S.pick=null;if(S.edit!=null){S.edit=null;detLbl(false)}renderTiles()}
 
 function submit(){
   const c=$('client').value.trim();
@@ -2354,6 +2373,7 @@ document.addEventListener('click',ev=>{
     if(!$('det').hidden||S.opening)return;{const dp=findDup(c.value);if(dp&&S.dupOk!==normNum(c.value)){showDup(dp,t.dataset.pk);return}if(!dp)S.dupOf=null}S.pick=t.dataset.pk;renderTiles();buzz(12);S.opening=true;setTimeout(()=>{S.opening=false;openDet()},reduce?0:240)}
   else if(t.dataset.co){const id=t.dataset.co;S.d.co=S.d.co.includes(id)?S.d.co.filter(x=>x!==id):S.d.co.concat([id]);renderDet()}
   else if(t.dataset.dq){const q=t.dataset.dq,o=t.dataset.o;if(q==='extra'){S.d.extra=S.d.extra.includes(o)?S.d.extra.filter(x=>x!==o):S.d.extra.concat([o])}else S.d[q]=o;renderDet();if(q==='hes'&&o==='آخر')$('dHesOther').focus()}
+  else if(t.dataset.edit!==undefined)openEdit(+t.dataset.edit);
   else if(t.dataset.undo!==undefined){const x=S.entries[+t.dataset.undo];if(x){if(x.id)send('undo',{id:x.id});if(x.emp===S.me)addXP(-(pkg(x.pkg).pts*10+(isOutX(x.d&&x.d.extra)?OUT_SUBX:0)),null,true,'undo');(x.co||[]).forEach(id=>{const n=pkg(x.pkg).pts*10*XM();S.xp[id]=Math.max(0,(S.xp[id]||0)-n);S.xpT[id]=Math.max(0,(S.xpT[id]||0)-n)})}S.entries.splice(+t.dataset.undo,1);render()}
   else if(t.id==='detClose')closeDet();
   else if(t.id==='liveRetry'){showLoad(true);loadAll().then(()=>{showLoad(false);render();maybeShift()}).catch(()=>showLoad(true,'تعذر الاتصال. تأكد من الإنترنت'))}
@@ -2415,7 +2435,7 @@ $('phIn').addEventListener('change',()=>{const f=$('phIn').files&&$('phIn').file
   im.onload=()=>{const z=192,c=document.createElement('canvas');c.width=c.height=z;const x=c.getContext('2d'),m=Math.min(im.naturalWidth,im.naturalHeight);x.drawImage(im,(im.naturalWidth-m)/2,(im.naturalHeight-m)/2,m,m,0,0,z,z);URL.revokeObjectURL(url);
     const d=c.toDataURL('image/jpeg',.85);PHOTOS[S.me]=d;try{localStorage.setItem(PHK+S.me,d)}catch(e){}closePh();render()};
   im.onerror=()=>URL.revokeObjectURL(url);im.src=url});
-$('detForm').addEventListener('submit',ev=>{ev.preventDefault();const m=missing();if(m.length){$('detMiss').textContent='لازم تعبي: '+m.join('، ');$('detMiss').style.color='var(--ink)';return}$('det').hidden=true;submit()});
+$('detForm').addEventListener('submit',ev=>{ev.preventDefault();const m=missing();if(m.length){$('detMiss').textContent='لازم تعبي: '+m.join('، ');$('detMiss').style.color='var(--ink)';return}$('det').hidden=true;if(S.edit!=null)saveEdit();else submit()});
 $('form').addEventListener('submit',ev=>{ev.preventDefault();$('client').blur();if($('client').value.trim()){$('warn').textContent='اختر الباقة تحت';$('warn').hidden=false}});
 renderMsgs();
 // ===== التنبيهات =====
