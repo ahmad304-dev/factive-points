@@ -1058,6 +1058,7 @@ const DH=LIVE?(()=>{const t0=new Date();t0.setHours(0,0,0,0);const o=[];for(let 
   const HW=[['ما كان عنده تردد',.27],['السعر',.27],['النتائج',.15],['ما عنده وقت',.11],['قال إنه يبي يفكر',.1],['قال إنه مو جاهز الحين',.07],['آخر',.03]],TW=[['اشتراك مباشر',.3],['بعد عربون',.12],['بعد تاريخ متابعة',.14],['بعد رسالة متابعة',.16],['بعد رسالة متابعة مع فيديو',.1],['بعد رسالة متابعة مع الفيديو الثاني',.1],['بعد متابعة مشكلة في الدفع',.08]];
   DH.forEach(d=>d.c.forEach(x=>{x.hes=pick(HW);x.type=pick(TW)}))})();
 const WB=(new Date().getDay()-5+7)%7; // كم يوم مر من الأسبوع قبل اليوم (الأسبوع يبدأ الجمعة)
+var LOAD_DAY=(()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')})(); // يوم فتح الأداة
 const DHj=j=>DH[DH.length-j]; // اليوم اللي قبل j أيام
 const dpts=(day,id)=>day.c.reduce((a,x)=>a+(!id||has(x,id)?pkg(x.pkg).pts:0),0);
 // نصيب كل موظف من نقاط اليوم: الاشتراك المشترك ينقسم بالتساوي بين اللي ساهموا فيه، عشان المجموع يطلع نقاط الفريق الصحيحة
@@ -1588,7 +1589,7 @@ const lastWeek=()=>weekAt(1);
 // كم مرة جا الموظف بالمركز الأول بأسبوع كامل
 function wkWins(id){let n=0;for(let b=1;b<=20;b++){const w=weekAt(b);if(!w.full||(LIVE&&w.key<WK0))break;if(w.top[0]&&w.top[0].e.id===id)n++}return n}
 // خبرة أبطال الأسبوع: تنضاف تلقائيًا أول ما أي أحد يفتح الأداة بعد ما يخلص الأسبوع، والسكربت ما يكررها
-function wkReward(){if(!S.me||S.me==='viewer'||(LIVE&&!S.allCloses))return;const w=lastWeek();if(!w.top.length||(LIVE&&w.key<WK0))return;
+function wkReward(){if(!S.me||S.me==='viewer'||(LIVE&&!S.allCloses)||dKey(Date.now())!==LOAD_DAY)return;const w=lastWeek();if(!w.top.length||(LIVE&&w.key<WK0)||w.fri.getDay()!==5)return;
   const fk='fx_wkx|'+w.key;try{if(localStorage.getItem(fk))return;localStorage.setItem(fk,'1')}catch(e){return}
   w.top.forEach((x,i)=>{const n=WKX[i];if(LIVE)send('xp',{emp:x.e.id,n,why:'week',key:'wkw|'+w.key});S.xp[x.e.id]=(S.xp[x.e.id]||0)+n;S.xpT[x.e.id]=(S.xpT[x.e.id]||0)+n});
   render();setTimeout(()=>achCheck(true),1200)}
@@ -2322,7 +2323,10 @@ async function boot(){if(!LIVE){render();maybeShift();return}
   showLoad(true);
   try{await loadAll();showLoad(false);render();maybeShift();pushSync()}
   catch(e){showLoad(true,'تعذر الاتصال. تأكد من الإنترنت')}
-  setInterval(syncNow,45000);document.addEventListener('visibilitychange',()=>{if(!document.hidden){syncNow();flushQ()}})}
+  setInterval(syncNow,45000);
+// إذا الأداة ظلت مفتوحة لين بعد 12 بالليل، نعيد تحميلها عشان يتغير اليوم والأسبوع (قبل كانت تحسب الأسبوع غلط وتكرر مكافأة الأسبوع)
+function dayRoll(){if(dKey(Date.now())===LOAD_DAY)return;const a=document.activeElement;if(!$('det').hidden||(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)))return;location.reload()}
+setInterval(dayRoll,60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)dayRoll()});document.addEventListener('visibilitychange',()=>{if(!document.hidden){syncNow();flushQ()}})}
 async function pinLive(v){const el=$('pinIn'),id=S.pinFor;$('pinErr').hidden=true;$('pinPad').classList.add('busy');$('pinErr').textContent='الرمز غلط، جرب مرة ثانية';
   try{const r=await api('login',{id,pin:v});
     if(r&&r.ok){TOKEN=r.tk;try{localStorage.setItem(TKK,TOKEN);localStorage.setItem(AUTHK+id,'1')}catch(e){}$('pin').hidden=true;buzz(12);showLoad(true);try{await loadAll()}catch(e){}showLoad(false);enterAs(id);pushSync();return}
