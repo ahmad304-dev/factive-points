@@ -497,7 +497,7 @@ body.mgrm .avx{background:#2A303B;color:var(--di)}
 </style>
 <div class="dtop">
 <div><div class="dk">لوحة الإدارة</div><h2 class="dh" id="dDate"></h2></div>
-<div class="dt2"><span class="dlive"><i></i>مباشر · آخر تحديث <span id="dUpd"></span></span><button type="button" id="toPick" class="dbtn">سجّل باسمك</button></div>
+<div class="dt2"><span class="dlive"><i></i>مباشر · آخر تحديث <span id="dUpd"></span></span><button type="button" id="annNew" class="dbtn">رسالة للفريق</button><button type="button" id="toPick" class="dbtn">سجّل باسمك</button></div>
 </div>
 <div class="dcard"><div class="dch"><span class="dico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></span><div><b>تحتاج انتباهك الحين</b><small>تنبيهات اليوم، تتحدث تلقائي</small></div><span class="dcnt" id="dAlN">0</span></div><div class="dal" id="dAl"></div></div>
 <div class="dsec" role="tablist" aria-label="أقسام الصفحة"><button type="button" role="tab" data-sec="sum" aria-selected="true">الملخص</button><button type="button" role="tab" data-sec="emp" aria-selected="false">الموظفين والمهام</button><button type="button" role="tab" data-sec="sales" aria-selected="false">المبيعات والترددات</button><button type="button" role="tab" data-sec="more" aria-selected="false">التحدي والتقارير</button></div>
@@ -562,6 +562,7 @@ body.mgrm .avx{background:#2A303B;color:var(--di)}
 <div id="pod"></div>
 <div id="rows" style="display:flex;flex-direction:column;gap:10px"></div>
 </div>
+<div id="ttlB"></div>
 <div id="lwk"></div>
 <div id="wkData"></div>
 <div class="panel dark" style="flex-direction:row;align-items:center;gap:14px">
@@ -789,6 +790,71 @@ a.tl3{text-decoration:none;-webkit-tap-highlight-color:transparent}.tl3:active{t
 <div class="tcmz" id="tcMz" hidden><img class="mzimg" alt="المرزوق"><div class="mzb" id="tcMzT"></div></div>
 <button type="button" id="tcGo" style="position:relative;margin-top:10px;width:100%;max-width:360px;height:56px;border:0;border-radius:999px;background:var(--bg);color:var(--ink);font-size:17px;font-weight:800">متابعة</button>
 </div>
+<style>
+.ttc{display:inline-flex;align-items:center;gap:3px;height:20px;padding:0 7px;border-radius:999px;background:linear-gradient(135deg,#F7DA7E,#E2B23F);color:#3B2C12;font-size:11px;font-weight:800;line-height:1;white-space:nowrap;cursor:pointer;vertical-align:middle;margin-inline-start:5px;box-shadow:0 1px 0 rgba(59,44,18,.18);-webkit-tap-highlight-color:transparent}
+.ttc b{font-weight:800;opacity:.72}.ttc.mi{height:18px;padding:0 6px;font-size:10.5px;margin:3px 0 0}.ttc:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.ps .ttc.mi{align-self:center}
+#rarePop .tpp{display:flex;flex-direction:column;gap:9px;width:100%}#rarePop .tpp>small{font-size:12px;color:#F7DA7E;font-weight:800}
+#rarePop .tpr{display:flex;gap:10px;align-items:flex-start}#rarePop .tpi{width:30px;height:30px;flex:none;border-radius:10px;background:linear-gradient(135deg,#F7DA7E,#E2B23F);color:#3B2C12;display:flex;align-items:center;justify-content:center}
+#rarePop .tpr div{display:flex;flex-direction:column;gap:1px;line-height:1.45}#rarePop .tpr b{font-size:14px}#rarePop .tpr span{font-size:12px;color:#CFC6B4}
+.ttlw .ttsum{font-size:13.5px;color:var(--sub);margin-top:-4px}.ttlw .ttsum b{color:var(--ink)}
+.ttg{display:grid;grid-template-columns:1fr;gap:10px}@media(min-width:620px){.ttg{grid-template-columns:1fr 1fr}}
+.ttk{display:flex;flex-direction:column;gap:10px;padding:14px;border-radius:16px;background:var(--bg);border:1px solid var(--line)}
+.ttk.me{border-color:#E2B23F;background:linear-gradient(180deg,#FFF8E4,#FCFAF6 70%);box-shadow:0 0 0 1px #E2B23F inset}
+.tth{display:flex;gap:10px;align-items:center}.tth div{display:flex;flex-direction:column;gap:2px;line-height:1.4;min-width:0}.tth b{font-size:15.5px}.tth small{font-size:12.5px;color:var(--sub)}
+.tti{width:36px;height:36px;flex:none;border-radius:12px;background:linear-gradient(135deg,#F7DA7E,#E2B23F);color:#3B2C12;display:flex;align-items:center;justify-content:center}
+.tto{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;background:#F6EEDC}.tto div{flex:1;display:flex;flex-direction:column;line-height:1.35;min-width:0}.tto b{font-size:14.5px}.tto small{font-size:11.5px;color:#8A6A1E;font-weight:700}.tto strong{font-size:14px;white-space:nowrap}
+.ttf{font-size:12.5px;color:var(--sub);line-height:1.6}.ttme{font-size:12.5px;font-weight:700;color:var(--burnt);line-height:1.6;margin-top:-6px}
+.ysb{display:flex;flex-direction:column;gap:10px;padding:14px;border-radius:18px;background:linear-gradient(160deg,#FFF3E8,#FCFAF6);border:1px solid #F2C9AC;animation:rin .45s cubic-bezier(.2,.8,.2,1) both}
+.ysh{display:flex;align-items:baseline;justify-content:space-between;gap:8px}.ysh b{font-size:16px}.ysh small{font-size:12.5px;color:var(--sub)}
+.ysg{display:grid;grid-template-columns:1fr 1fr;gap:8px}.ysg.one{grid-template-columns:1fr}
+.yst{display:flex;flex-direction:column;gap:5px;padding:12px;border-radius:14px;background:#fff;border:1px solid var(--line);min-width:0}.yst.me{border-color:var(--acc)}
+.yst small{font-size:12px;color:var(--sub);font-weight:700}.yst b{font-size:26px;line-height:1;font-weight:800}.yst b em{font-style:normal;font-size:12px;color:var(--sub);font-weight:700;margin-inline-start:4px}.yst span{font-size:12px;line-height:1.5;font-weight:700}
+.ysbar{position:relative;height:7px;border-radius:99px;background:#EFE6D6;overflow:visible}.ysbar u{position:absolute;top:0;bottom:0;right:0;border-radius:99px;background:linear-gradient(90deg,#F7A440,var(--acc))}.ysbar i{position:absolute;top:-2px;width:2px;height:11px;border-radius:2px;background:#CDBFA6;transform:translateX(50%);z-index:1}.ysbar i.on{background:#5B4A2A}
+.ysl{font-size:13px;line-height:1.7;color:var(--ink);font-weight:700}
+.ysd{font-size:13px;font-weight:800;color:var(--sub);margin:4px 2px -2px}
+#ttlc{position:fixed;inset:0;z-index:9;overflow-y:auto;background:radial-gradient(120% 70% at 50% 25%,#4A3510 0%,#111111 66%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:28px 20px;text-align:center;color:var(--bg);animation:fade .25s}
+#ttcK{position:relative;font-size:14px;font-weight:800;color:#F7DA7E}
+#ttcN{position:relative;display:inline-flex;align-items:center;gap:10px;padding:12px 22px;border-radius:999px;background:linear-gradient(135deg,#F7DA7E,#E2B23F);color:#3B2C12;font-size:24px;font-weight:800;box-shadow:0 0 0 6px rgba(247,218,126,.16),0 12px 40px -8px rgba(247,218,126,.6);animation:pop .6s .15s both}
+#ttcT{position:relative;font-size:24px;font-weight:800;line-height:1.35;max-width:360px}
+#ttcV{position:relative;display:flex;align-items:center;justify-content:center;gap:14px;margin-top:4px}
+#ttcV .tcp{display:flex;flex-direction:column;align-items:center;gap:6px;opacity:.6}#ttcV .tcp.on{opacity:1}#ttcV .tcp b{font-size:14px}#ttcV .tcp small{font-size:12px;color:#E8E0CF}
+#ttcV .tcav{width:56px;height:56px;border-radius:50%;overflow:hidden;display:flex;align-items:center;justify-content:center;background:#2A2418;color:#F6F1E7;font-weight:800;font-size:20px;box-shadow:0 0 0 3px #1c1812,0 0 0 5.5px var(--c)}#ttcV .tcav img{width:100%;height:100%;object-fit:cover}
+#ttcV .tcp.on .tcav{width:66px;height:66px;box-shadow:0 0 0 3px #1c1812,0 0 0 6px #F7DA7E}#ttcV .tca{color:#F7DA7E}
+#ttcS{position:relative;font-size:14px;color:#E8E0CF;max-width:340px;line-height:1.6}
+#ttcX{position:relative;max-width:340px;font-size:15px;line-height:1.6;color:#F6F1E7;font-weight:700}
+#annc{position:fixed;inset:0;z-index:9;background:rgba(17,17,17,.62);display:flex;align-items:center;justify-content:center;padding:20px;animation:fade .2s}
+#annc .anw{width:100%;max-width:380px;border-radius:24px;overflow:hidden;background:#FCFAF6;color:var(--ink);box-shadow:0 30px 60px -20px rgba(0,0,0,.5);animation:pop .45s both}
+#annc .anh{padding:22px 20px 18px;background:linear-gradient(140deg,#F26A1B,#C4521A);color:#fff;display:flex;flex-direction:column;gap:6px;text-align:right}
+#annc .anh small{font-size:12.5px;font-weight:800;opacity:.9;display:flex;align-items:center;gap:6px}#anT{font-size:23px;line-height:1.35;font-weight:800}
+#annc .anb{padding:18px 20px 20px;display:flex;flex-direction:column;gap:12px;text-align:right}#anB{margin:0;font-size:16px;line-height:1.8;white-space:pre-line}#anBy{font-size:12.5px;color:var(--sub)}
+#annF{position:fixed;inset:0;z-index:9;background:rgba(17,17,17,.55);display:flex;align-items:flex-end;justify-content:center}
+#annF .anfw{width:100%;max-width:520px;max-height:92vh;overflow-y:auto;background:#FCFAF6;color:var(--ink);border-radius:24px 24px 0 0;padding:20px;display:flex;flex-direction:column;gap:12px;direction:rtl;text-align:right}
+#annF label{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:800;color:var(--sub)}#annF input,#annF textarea{font:600 15px 'Almarai',system-ui,sans-serif;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px}#annF textarea{min-height:120px;resize:vertical;line-height:1.7}
+#anfOk{padding:12px 14px;border-radius:14px;background:#FFF3E8;border:1px solid #F2C9AC;font-size:13.5px;font-weight:700;line-height:1.6}
+</style>
+<div id="ttlc" hidden role="dialog" aria-modal="true" aria-labelledby="ttcT">
+<span id="ttcFx" style="position:fixed;inset:0;pointer-events:none"></span>
+<span id="ttcK"></span>
+<span id="ttcN"></span>
+<strong id="ttcT"></strong>
+<div id="ttcV"></div>
+<span id="ttcS"></span>
+<p id="ttcX" style="margin:2px 0 0"></p>
+<button type="button" id="ttcGo" style="position:relative;margin-top:6px;width:100%;max-width:360px;min-height:56px;border:0;border-radius:999px;background:var(--bg);color:var(--ink);font-size:17px;font-weight:800">كفو!</button>
+</div>
+<div id="annc" hidden role="dialog" aria-modal="true" aria-labelledby="anT">
+<div class="anw"><div class="anh"><small><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1z"/><path d="M15 9a3.5 3.5 0 0 1 0 6M18 6.5a7 7 0 0 1 0 11"/></svg>رسالة للفريق</small><strong id="anT"></strong></div>
+<div class="anb"><p id="anB"></p><span id="anBy"></span><button class="reg on" id="anGo" type="button">تمام</button></div></div>
+</div>
+<div id="annF" hidden role="dialog" aria-modal="true" aria-labelledby="anfH">
+<div class="anfw"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><strong id="anfH" style="font-size:19px">رسالة لكل الفريق</strong><button type="button" id="anfX" class="dbtn" style="background:#fff;color:var(--ink);border-color:var(--line)">إلغاء</button></div>
+<span style="font-size:13px;color:var(--sub);line-height:1.6">توصل للموظفين كتنبيه على الجوال، وتطلع لكل واحد (والإدارة) مرة وحدة أول ما يفتح الأداة.</span>
+<label>العنوان<input id="anfT" maxlength="80" placeholder="مثال: يعطيكم العافية يا فريق"></label>
+<label>الرسالة<textarea id="anfB" maxlength="600" placeholder="اكتب الرسالة هني"></textarea></label>
+<div id="anfOk" hidden><span id="anfOkT"></span></div>
+<button class="reg on" id="anfSend" type="button">أرسلها للكل</button>
+</div></div>
 <div id="wkc" hidden role="dialog" aria-modal="true" aria-labelledby="wkcT">
 <style>#wkc{position:fixed;inset:0;z-index:8;overflow-y:auto;background:radial-gradient(120% 70% at 50% 22%,#3B2C12 0%,#111111 64%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:28px 20px;text-align:center;color:var(--bg);animation:fade .25s}
 #wkc .wkk{position:relative;font-size:14px;font-weight:700;color:#F7DA7E;letter-spacing:.2px}#wkcT{position:relative;font-size:30px;font-weight:800;animation:pop .6s .2s both}#wkcD{position:relative;font-size:14px;color:#E8E0CF;margin-top:-6px}
@@ -1030,9 +1096,9 @@ setInterval(()=>{if($('app').hidden)return;if(S.me==='viewer')renderViewer();els
 const CROWN='<svg width="26" height="20" viewBox="0 0 26 20" aria-hidden="true"><path d="M2 6l5.5 5L13 2l5.5 9L24 6l-2.2 12H4.2z" fill="currentColor"/><circle cx="2" cy="5" r="2" fill="currentColor"/><circle cx="13" cy="2" r="2" fill="currentColor"/><circle cx="24" cy="5" r="2" fill="currentColor"/></svg>';
 function medal(i,p){return i<3&&p>0?`<span class="md m${i}"><span class="rb"></span>${i+1}</span>`:`<span class="rk" style="width:36px;height:36px;border:1px solid var(--line);color:var(--sub)">${i+1}</span>`}
 function podium(sc,meId){if(!sc.length||sc[0].p<=0)return '';const top=sc.slice(0,3);
-  return `<div class="pod">${[1,0,2].filter(i=>top[i]).map(i=>{const x=top[i],ph=photo(x.e.id);return `<div class="ps p${i}" data-pf="${x.e.id}" style="cursor:pointer;--d:${(.1+[1,0,2].indexOf(i)*.1).toFixed(2)}s;--s:${(1+i*1.7).toFixed(1)}s">${i===0?`<span class="crown">${CROWN}</span>`:''}<span class="pav">${ph?`<img src="${ph}" alt="">`:ini(x.e)}</span><b>${x.e.id===meId?'أنت':short(x.e)}${rareB(x.e.id)}</b>${(xi=>`<span class="plv">${lvMini(xi.i,24)}<span>${xi.name}<small class="lst">${stars(xi.st)}</small></span></span>`)(xpInfo(x.e.id))}<span class="ppt" dir="rtl">${x.p} ${lbl(x.p)}</span><div class="pblk">${i+1}</div></div>`}).join('')}</div>`}
+  return `<div class="pod">${[1,0,2].filter(i=>top[i]).map(i=>{const x=top[i],ph=photo(x.e.id);return `<div class="ps p${i}" data-pf="${x.e.id}" style="cursor:pointer;--d:${(.1+[1,0,2].indexOf(i)*.1).toFixed(2)}s;--s:${(1+i*1.7).toFixed(1)}s">${i===0?`<span class="crown">${CROWN}</span>`:''}<span class="pav">${ph?`<img src="${ph}" alt="">`:ini(x.e)}</span><b>${x.e.id===meId?'أنت':short(x.e)}${rareB(x.e.id)}</b>${(xi=>`<span class="plv">${lvMini(xi.i,24)}<span>${xi.name}<small class="lst">${stars(xi.st)}</small></span></span>`)(xpInfo(x.e.id))}${ttlChip(x.e.id,true)}<span class="ppt" dir="rtl">${x.p} ${lbl(x.p)}</span><div class="pblk">${i+1}</div></div>`}).join('')}</div>`}
 function rankRow(x,i,meId,pct,extra){const p=x.p,ph=photo(x.e.id),tops=p>0&&i<3,xi=xpInfo(x.e.id);
-  return `<div class="lr${tops?' r'+i:''}${x.e.id===meId&&!tops?' me':''}" data-pf="${x.e.id}" style="cursor:pointer">${medal(i,p)}<span class="avx big" style="box-shadow:0 0 0 2px ${x.e.c}">${ph?`<img src="${ph}" alt="">`:ini(x.e)}</span><div style="flex:1;min-width:0"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><strong style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">${x.e.name}${rareB(x.e.id)}${x.e.id===meId?'<span class="youc">أنت</span>':''}${i===0&&p>0?'<span class="lead">'+ic(MONO.vvip,11,2.2)+'المتصدر</span>':''}</strong><strong style="white-space:nowrap;font-size:17px">${p} <small style="font-size:12px;color:var(--sub);font-weight:700">${lbl(p)}</small></strong></div><div class="lrv">${lvMini(xi.i,28)}<b>${xi.name}</b><span class="lst">${stars(xi.st)}</span></div><div class="lb"><i style="width:${pct}%;background:${x.e.c}"></i></div>${extra||''}</div></div>`}
+  return `<div class="lr${tops?' r'+i:''}${x.e.id===meId&&!tops?' me':''}" data-pf="${x.e.id}" style="cursor:pointer">${medal(i,p)}<span class="avx big" style="box-shadow:0 0 0 2px ${x.e.c}">${ph?`<img src="${ph}" alt="">`:ini(x.e)}</span><div style="flex:1;min-width:0"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><strong style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">${x.e.name}${rareB(x.e.id)}${x.e.id===meId?'<span class="youc">أنت</span>':''}${i===0&&p>0?'<span class="lead">'+ic(MONO.vvip,11,2.2)+'المتصدر</span>':''}</strong><strong style="white-space:nowrap;font-size:17px">${p} <small style="font-size:12px;color:var(--sub);font-weight:700">${lbl(p)}</small></strong></div><div class="lrv">${lvMini(xi.i,28)}<b>${xi.name}</b><span class="lst">${stars(xi.st)}</span>${ttlChip(x.e.id)}</div><div class="lb"><i style="width:${pct}%;background:${x.e.c}"></i></div>${extra||''}</div></div>`}
 function deltaLine(cur,last,you){const d=cur-last;
   if(d>0)return `<span class="wi">${ic(I.up,15,2.2)}</span><span>${you?'أكثر من أسبوعك':'أكثر من الأسبوع'} اللي طاف بـ${pw(d)}<small>${you?'كمّل، أنت متقدم على نفسك':'الفريق متقدم على الأسبوع اللي طاف'}</small></span>`;
   if(d<0)return `<span class="wi">${ic('<path d="M12 5v14M6 13l6 6 6-6"/>',15,2.2)}</span><span>${you?'أقل من أسبوعك':'أقل من الأسبوع'} اللي طاف بـ${pw(-d)}<small>${you?'تحتاج':'نحتاج'} ${pw(-d+1)} لين الخميس عشان ${you?'تتعداه':'نتعداه'}</small></span>`;
@@ -1077,7 +1143,7 @@ function xpInfo(id){const x=S.xp[id]||0,k=lvOf(x,id),Lv=LV[k],nx=LV[k+1],blk=!!n
   const name=p>=PRE_MAX?'أسطورة الأساطير':Lv[1]+(p?' · برستيج '+p:'');
   return {x,k,i:Lv[2],st:Lv[3],L:k+1,p,name,full:name+' '+stars(Lv[3]),next,nextName,blk,need:blk?LEG_ACH-achGot(id).length:0,pct:blk?100:next?Math.min(100,(x-cur)/(next-cur)*100):100}}
 // رتبة الموظف جنب اسمه: شعار الرتبة + اسمها + النجوم اللي وصلها (بدون رقم المستوى)
-const rkTag=(id,sz=19)=>{if(!id||!S.xp||S.xp[id]==null)return '';const xi=xpInfo(id);return `<span class="rkt">${lvMini(xi.i,sz)}<span>${xi.name}</span><span class="lst">${stars(xi.st)}</span></span>`};
+const rkTag=(id,sz=19)=>{if(!id||!S.xp||S.xp[id]==null)return '';const xi=xpInfo(id);return `<span class="rkt">${lvMini(xi.i,sz)}<span>${xi.name}</span><span class="lst">${stars(xi.st)}</span></span>${ttlChip(id)}`};
 const nextTxt=(xi,me)=>xi.blk?'باقي '+xi.need+' إنجاز عشان '+(me?'توصل':'يوصل')+' «أسطورة المبيعات»':xi.next?'باقي '+fmt(xi.next-xi.x)+' على «'+xi.nextName+'»':(me?'وصلت':'وصل')+' القمة';
 // شارات المستويات: كل مستوى رمز من المبيعات والفلوس، وتفخم كل ما طلع المستوى
 const LVS=(()=>{
@@ -1165,6 +1231,129 @@ function xst(id){const sig=S.entries.length+'|'+(S.allCloses?S.allCloses.length:
 // كم مرة تواصل مع إيميل سامر خلال m دقيقة (السابق + اليوم)
 const samN=(id,m)=>(m===15?(LIFE[id].fast||0):(LIFE[id]['f'+m]||0))+(((S.fastT||{})[id])||[]).filter(d=>d<=m*6e4).length;
 const strV=id=>Math.max(LIFE[id].bs||0,LIFE[id].streak+(ptsOf(id)>=GP()[0]?1:0));
+// ===== الألقاب: كل لقب عند شخص واحد بس (صاحب أعلى رقم). إذا أحد كسر رقمه ياخذ اللقب منه و300 خبرة =====
+var TTI={moon:'<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>',globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/>',cal:'<rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="M9 15l2 2 4-4"/>',hand:'<path d="M8 13V5.5a1.5 1.5 0 0 1 3 0V11M11 10.5V4.5a1.5 1.5 0 0 1 3 0V11M14 10.5V6a1.5 1.5 0 0 1 3 0v7.5c0 4-2.7 6.5-6 6.5-2.5 0-4-1.2-5.3-3.2L4 13.6a1.5 1.5 0 0 1 2.6-1.5L8 14"/>',doubt:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14"/><circle cx="12" cy="17" r=".6" fill="currentColor"/>',bolt:'<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>',out:'<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1" fill="currentColor"/>',crown:'<path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z"/>'};
+var nSub=n=>n===1?'اشتراك واحد':n===2?'اشتراكين':n<=10?n+' اشتراكات':n+' اشتراك';
+var nTim=n=>n===1?'مرة وحدة':n===2?'مرتين':n<=10?n+' مرات':n+' مرة';
+var nCli=n=>n===1?'عميل واحد':n===2?'عميلين':n<=10?n+' عملاء':n+' عميل';
+var TT=[
+ {k:'bd',n:'ملك اليوم الواحد',d:'أكثر اشتراكات بيوم واحد',ic:TTI.bolt,u:n=>nSub(n)+' بيوم'},
+ {k:'gold',n:'ملك الذهب',d:'أكثر اشتراكات 6 شهور',ic:'<path d="M3 19l1.6-5h6.8l1.6 5zM11 19l1.6-5h6.8L21 19zM7 14l1.6-5h6.8L17 14"/>',u:nSub},
+ {k:'gulf',n:'سفير الخليج',d:'أكثر اشتراكات لعملاء من برا الكويت',ic:TTI.globe,u:nSub},
+ {k:'sam',n:'صياد إيميلات سامر',d:'أكثر عملاء من إيميل سامر اشتركوا معاه',ic:'<rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="M3.5 6.5 12 13l8.5-6.5"/>',u:nCli},
+ {k:'appt',n:'ملك المواعيد',d:'أكثر اشتراكات «بعد تاريخ متابعة»',ic:TTI.cal,u:nSub},
+ {k:'hand',n:'اليد الخفية',d:'أكثر مرات انحسب مساهم مع زميل',ic:TTI.hand,u:nTim},
+ {k:'outb',n:'ملك الأوت باوند',d:'أكثر اشتراكات من الأوت باوند',ic:TTI.out,u:nSub},
+ {k:'night',n:'سيد الليل',d:'أكثر اشتراكات بعد نص الليل (من 12 لين 6 الصبح)',ic:TTI.moon,u:nSub},
+ {k:'doubt',n:'مقنع المشككين',d:'أكثر اشتراكات كان تردد العميل فيها «النتائج»',ic:TTI.doubt,u:nSub},
+ {k:'year',n:'صاحب السنويات',d:'أكثر اشتراكات سنة (12 شهر)',ic:'<path d="M6 4h12l4 5-10 11L2 9z"/><path d="M2 9h20M9 4 7.5 9 12 20l4.5-11L15 4"/>',u:nSub},
+ {k:'price',n:'قاهر السعر',d:'أكثر اشتراكات كان تردد العميل فيها «السعر»',ic:'<path d="M3 12V4h8l9.5 9.5-8 8z"/><circle cx="7.5" cy="8.5" r="1.5"/>',u:nSub}
+];
+var TTX=300;
+// كل الاشتراكات (اللي قبل + اليوم) بشكل واحد
+function allCl(){const td=dKey(Date.now()),N=e=>({emp:e.emp,co:e.co||[],pkg:e.pkg,t:e.t,client:e.client||'',hes:e.d&&e.d.hes,type:e.d&&e.d.type,ex:(e.d&&e.d.extra)||[]});
+  const h=LIVE?(S.allCloses||[]).filter(e=>dKey(e.t)!==td).map(N):DH.flatMap(d=>d.c.map(c=>({emp:c.emp,co:c.co||[],pkg:c.pkg,t:c.t||d.d.getTime()+c.h*36e5,client:c.client||'',hes:c.hes,type:c.type,ex:c.ex||[]})));
+  return h.concat(S.entries.map(N)).sort((a,b)=>a.t-b.t)}
+// أرقام الألقاب لكل موظف: الاشتراك ينحسب لصاحبه (اللي سجله)، و«اليد الخفية» للمساهمين
+var TTC={sig:'',m:{}};
+function ttlStats(){const sig=S.entries.length+'|'+(S.allCloses?S.allCloses.length:0)+'|'+EM.length+'|'+JSON.stringify(S.rp||{})+'|'+S.entries.reduce((a,e)=>a+(e.co?e.co.length:0)+(e.d&&e.d.hes?e.d.hes.length:0)+(e.d&&e.d.type?e.d.type.length:0),0);
+  if(TTC.sig===sig)return TTC.m;const m={},days={};EM.forEach(e=>{m[e.id]={};TT.forEach(t=>m[e.id][t.k]={n:0,t:Infinity})});
+  const add=(id,k,t)=>{const o=m[id]&&m[id][k];if(o){o.n++;o.t=t}};
+  allCl().forEach(c=>{const id=c.emp;if(m[id]){const kk=dKey(c.t),dn=days[id+kk]=(days[id+kk]||0)+1;if(dn>m[id].bd.n){m[id].bd.n=dn;m[id].bd.t=c.t}
+      const dg=String(c.client||'').replace(/\D/g,'');if(dg.length>8&&!dg.startsWith('965'))add(id,'gulf',c.t);
+      if(c.pkg==='m6')add(id,'gold',c.t);if(c.type==='بعد تاريخ متابعة')add(id,'appt',c.t);if(new Date(c.t).getHours()<6)add(id,'night',c.t);
+      if(c.hes==='النتائج')add(id,'doubt',c.t);if(c.hes==='السعر')add(id,'price',c.t);if(c.pkg==='m12'||c.pkg==='vip12')add(id,'year',c.t);if((c.ex||[]).some(x=>x==='أوت باوند (لستة البونص)'||x==='من لستة البونص'))add(id,'outb',c.t)}
+    (c.co||[]).forEach(x=>{if(x!==id)add(x,'hand',c.t)})});
+  EM.forEach(e=>{m[e.id].sam={n:+((S.rp||{})[e.id])||0,t:Infinity}});
+  TTC={sig,m};return m}
+// صاحب كل لقب: المحفوظ بالسيرفر يظل صاحبه لين أحد يتعداه (التعادل لصاحب اللقب)
+function ttlHold(){const st=(S.state&&S.state.ttl)||{},m=ttlStats(),H={};
+  TT.forEach(t=>{const L=EM.map(e=>({id:e.id,n:m[e.id][t.k].n,t:m[e.id][t.k].t})).filter(x=>x.n>0).sort((a,b)=>b.n-a.n||a.t-b.t),s=st[t.k];let h=L[0]||null;
+    if(s&&m[s.id]){const hn=m[s.id][t.k].n;if(!(h&&h.n>hn))h=hn>0?{id:s.id,n:hn}:h}
+    H[t.k]={h,ru:L.find(x=>!h||x.id!==h.id)||null,L,s}});return H}
+function ttlsOf(id){if(!TT||!EM.length)return [];let H;try{H=ttlHold()}catch(e){return []}return TT.filter(t=>H[t.k].h&&H[t.k].h.id===id)}
+function ttlChip(id,mini){const L=ttlsOf(id);if(!L.length)return '';const e=EM.find(x=>x.id===id);
+  return `<span class="ttc${mini?' mi':''}" data-ttl="${id}" role="button" tabindex="0" aria-label="ألقاب ${e?esc(e.name):''}: ${L.map(t=>t.n).join('، ')}">${ic(TTI.crown,mini?10:11,2.2)}${mini?`<span>${L.length}</span>`:`<span>${L[0].n}</span>${L.length>1?`<b>+${L.length-1}</b>`:''}`}</span>`}
+function ttlPop(el){const id=el.dataset.ttl,e=EM.find(x=>x.id===id),L=ttlsOf(id);if(!e||!L.length)return;const H=ttlHold();let p=$('rarePop');
+  if(!p){p=document.createElement('div');p.id='rarePop';p.setAttribute('role','tooltip');document.body.appendChild(p)}
+  p.innerHTML=`<div class="tpp"><small>${L.length===1?'لقب':L.length===2?'لقبين':L.length+' ألقاب'} ${id===S.me?'عندك':'عند '+esc(short(e))}</small>${L.map(t=>`<div class="tpr"><span class="tpi">${ic(t.ic,15,1.9)}</span><div><b>${t.n}</b><span>${t.d}: ${t.u(H[t.k].h.n)}</span></div></div>`).join('')}</div>`;
+  p.hidden=false;const r=el.getBoundingClientRect(),w=Math.min(290,innerWidth-24);p.style.width=w+'px';
+  p.style.left=Math.max(12,Math.min(innerWidth-w-12,r.left+r.width/2-w/2))+'px';const h=p.offsetHeight;let y=r.top-h-10;if(y<8)y=r.bottom+10;p.style.top=y+'px';S.rpEl=el}
+// نرسل للسيرفر أي لقب تغيّر صاحبه (أو لقب جديد ما له صاحب)
+function ttlSync(){if(!LIVE||!TOKEN||!S.allCloses||!S.state||!S.me||S.ttlOff)return;const st=S.state.ttl||{},H=ttlHold(),m=ttlStats(),list=[];S.ttlSent=S.ttlSent||{};
+  TT.forEach(t=>{const x=H[t.k],s=st[t.k];if(!x.h||(s&&s.id===x.h.id))return;const key=t.k+'|'+x.h.id+'|'+x.h.n;if(S.ttlSent[key])return;S.ttlSent[key]=1;
+    list.push({k:t.k,id:x.h.id,n:x.h.n,cn:s&&m[s.id]?m[s.id][t.k].n:0,tn:t.n})});
+  if(!list.length)return;const free=()=>list.forEach(x=>delete S.ttlSent[x.k+'|'+x.id+'|'+x.n]);api('ttl',{list}).then(r=>{free();if(r&&r.err==='unknown'){S.ttlOff=true;return}if(r&&r.ok&&r.ttl){S.state.ttl=r.ttl;ttlCel();if(!ovOpen())render()}}).catch(free)}
+// شاشة الاحتفال لما أحد يخطف لقب
+const TTCK=(k,t)=>'fx_ttlc|'+k+'|'+t;
+function ttlCel(){if(!S.me||!S.state||!S.state.ttl)return;if(ovOpen()||($('annc')&&!$('annc').hidden)){clearTimeout(S.ttlT);S.ttlT=setTimeout(ttlCel,5000);return}
+  const st=S.state.ttl,now=Date.now();let it=null;
+  TT.some(t=>{const s=st[t.k];if(!s||!s.p||!s.t||now-s.t>3*864e5)return false;try{if(localStorage.getItem(TTCK(t.k,s.t)))return false}catch(e){return false}it={t,s};return true});
+  if(!it)return;try{localStorage.setItem(TTCK(it.t.k,it.s.t),'1')}catch(e){}
+  const {t,s}=it,nw=EM.find(e=>e.id===s.id),pv=EM.find(e=>e.id===s.p);if(!nw)return;const mine=s.id===S.me,lost=s.p===S.me,av=e=>{const ph=photo(e.id);return `<span class="tcav" style="--c:${e.c}">${ph?`<img src="${ph}" alt="">`:ini(e)}</span>`};
+  $('ttcK').textContent=mine?'خطفت لقب!':lost?'لقبك انخطف':'لقب انخطف!';
+  $('ttcN').innerHTML=`${ic(t.ic,22,1.9)}<span>${t.n}</span>`;
+  $('ttcT').textContent=mine?'كفو! صار اللقب لك':(short(nw)+' خطف اللقب'+(pv?' من '+(lost?'ك':short(pv)):''));
+  $('ttcV').innerHTML=pv?`<div class="tcp">${av(pv)}<b>${lost?'أنت':esc(short(pv))}</b><small>${t.u(s.pn||0)}</small></div><span class="tca">${ic('<path d="M19 12H5M11 6l-6 6 6 6"/>',22,2)}</span><div class="tcp on">${av(nw)}<b>${mine?'أنت':esc(short(nw))}</b><small>${t.u(s.n)}</small></div>`:'';
+  $('ttcS').textContent=t.d;
+  $('ttcX').innerHTML=mine?`<bdi dir="ltr">+${TTX}</bdi> خبرة، واللقب الحين جنب اسمك بكل مكان`:lost?`ترجعه إذا وصلت ${t.u(s.n+1)}`:`اللقب الحين جنب اسم ${esc(short(nw))}. اللي يتعداه ياخذه`;
+  const W=$('ttlc'),fx=$('ttcFx');fx.innerHTML='';W.hidden=false;W.scrollTop=0;$('ttcGo').focus({preventScroll:true});
+  if(!lost){chime(true);setTimeout(()=>chime(true),450);buzz([30,60,30,60,60]);rain(fx,mine?140:70,['#F7DA7E','#E2B23F','#FFF6D6','#F26A1B'],mine?3.5:2)}}
+// قسم «الألقاب» بلوحة الصدارة
+function renderTtl(meId){const box=$('ttlB');if(!box)return;let H;try{H=ttlHold()}catch(e){box.innerHTML='';return}
+  const nm=id=>{const e=EM.find(x=>x.id===id);return e?(id===meId?'أنت':esc(short(e))):''},av=id=>{const e=EM.find(x=>x.id===id);if(!e)return '';const ph=photo(e.id);return `<span class="avx" style="box-shadow:0 0 0 2px ${e.c};width:34px;height:34px;flex:none">${ph?`<img src="${ph}" alt="">`:ini(e)}</span>`};
+  const mine=TT.filter(t=>H[t.k].h&&H[t.k].h.id===meId).length;
+  box.innerHTML=`<div class="panel cream ttlw"><div class="ph"><span class="phi">${ic(TTI.crown,18,1.8)}</span><div><h2 class="h">الألقاب</h2><p class="eyebrow" style="margin:4px 0 0;font-size:13.5px;line-height:1.6">كل لقب عند شخص واحد بس: صاحب أعلى رقم. إذا أحد تعدى رقمه، ياخذ اللقب منه و<bdi dir="ltr">+${TTX}</bdi> خبرة</p></div></div>
+  ${meId?`<div class="ttsum">${mine?`عندك <b>${mine===1?'لقب واحد':mine===2?'لقبين':mine+' ألقاب'}</b> من ${TT.length}`:`ما عندك لقب للحين. شوف تحت كم باقي لك على كل لقب`}</div>`:''}
+  <div class="ttg">${TT.map(t=>{const x=H[t.k],h=x.h,me=meId&&h&&h.id===meId,my=meId?(ttlStats()[meId]||{})[t.k]:null;
+    const foot=!h?'محد أخذه للحين. أول واحد يسويها ياخذه':x.ru?(x.ru.id===meId?`أنت اللي بعده (${x.ru.n}). باقي لك ${t.u(h.n+1-x.ru.n)} وتخطفه`:`اللي بعده: ${nm(x.ru.id)} (${x.ru.n}). باقي له ${t.u(h.n+1-x.ru.n)} ويخطفه`):'محد ينافسه عليه للحين';
+    const meLine=meId&&h&&!me&&(!x.ru||x.ru.id!==meId)&&my?`<span class="ttme">أنت: ${my.n} · باقي لك ${t.u(h.n+1-my.n)} وتخطفه</span>`:'';
+    return `<div class="ttk${me?' me':''}"><div class="tth"><span class="tti">${ic(t.ic,17,1.9)}</span><div><b>${t.n}</b><small>${t.d}</small></div></div>
+      ${h?`<div class="tto">${av(h.id)}<div><b>${nm(h.id)}</b><small>صاحب اللقب</small></div><strong>${t.u(h.n)}</strong></div>`:''}
+      <span class="ttf">${foot}</span>${meLine}</div>`}).join('')}</div></div>`}
+
+// ===== مكافأة التارقت من الملف الرسمي: إذا الملف الرسمي وصل التارقت أو المثالي حتى لو الأداة أقل =====
+function offBonus(){if(!LIVE||S.teamFile==null||!S.me||S.me==='viewer'||!S.allCloses)return;const td=dKey(Date.now());if(td!==LOAD_DAY)return;
+  let show=null;[[GT[1],50,'target'],[GT[2],100,'ideal']].forEach(([g,n,k])=>{if(S.teamFile<g||total()>=g)return;const key='fx_ob|'+td+'|'+n;try{if(localStorage.getItem(key))return;localStorage.setItem(key,'1')}catch(e){return}teamBonus(n);show=k});
+  if(show){S.pendTeam=show;if(!ovOpen())nextOverlay(600)}}
+const teamPts=()=>Math.max(total(),LIVE&&S.teamFile!=null?S.teamFile:0);
+
+// ===== رسالة من الإدارة للكل =====
+function annCheck(){const a=S.state&&S.state.ann;if(!a||!a.id||!S.me||Date.now()-a.t>4*864e5)return;const k='fx_ann|'+a.id;try{if(localStorage.getItem(k))return}catch(e){return}
+  if(ovOpen()||!$('ttlc').hidden||!$('annF').hidden){clearTimeout(S.annT);S.annT=setTimeout(annCheck,4000);return}
+  $('anT').textContent=a.ti;$('anB').textContent=a.b;$('anBy').textContent='من '+(a.by||'الإدارة')+' · '+dShort(new Date(a.t))+' الساعة '+hm(a.t);
+  $('annc').hidden=false;$('anGo').focus({preventScroll:true});chime(true)}
+function annDone(){const a=S.state&&S.state.ann;$('annc').hidden=true;if(a&&a.id)try{localStorage.setItem('fx_ann|'+a.id,'1')}catch(e){}setTimeout(()=>{ttlCel();nextOverlay(300)},300)}
+function annOpen(){$('anfT').value='';$('anfB').value='';$('anfOk').hidden=true;$('anfSend').hidden=false;$('anfSend').disabled=false;$('anfSend').textContent='أرسلها للكل';$('annF').hidden=false;setTimeout(()=>$('anfT').focus(),60)}
+async function annSend(){const ti=$('anfT').value.trim(),b=$('anfB').value.trim();if(ti.length<2||b.length<2){mToast('اكتب العنوان والرسالة');return}
+  if($('anfOk').hidden){$('anfOk').hidden=false;$('anfOkT').textContent='بتوصل للكل كتنبيه على الجوال، وتطلع لهم بالأداة مرة وحدة. متأكد؟';$('anfSend').textContent='إيه، أرسلها';return}
+  $('anfSend').disabled=true;$('anfSend').textContent='جاري الإرسال...';
+  try{const r=LIVE?await api('ann',{ti,b}):{ok:true,ann:{id:uid(),ti,b,by:'الإدارة',t:Date.now()},sent:0};
+    if(r&&r.ok){S.state=S.state||{};S.state.ann=r.ann;try{localStorage.setItem('fx_ann|'+r.ann.id,'1')}catch(e){}$('annF').hidden=true;mToast('انرسلت للكل'+(r.sent?' · وصل التنبيه لـ'+r.sent+' جهاز':''))}
+    else{$('anfSend').disabled=false;$('anfSend').textContent='جرب مرة ثانية';mToast(r&&r.err==='admin_only'?'الإرسال للإدارة ومسؤول الفريق بس':'ما انرسلت، جرب مرة ثانية')}}
+  catch(e){$('anfSend').disabled=false;$('anfSend').textContent='جرب مرة ثانية';mToast('تعذر الاتصال، جرب مرة ثانية')}}
+
+// ===== ملخص أمس: يطلع أول ما تفتح الأداة بيوم جديد =====
+function ysDay(){for(let j=1;j<=7;j++){const d=DHj(j);if(!d)break;if(teamOfDay(d)>0)return {d,j}}return null}
+const ysLbl=Y=>Y.j===1?'أمس':'آخر يوم شغل';
+const ysDate=d=>{try{return d.toLocaleDateString('ar-KW-u-nu-latn',{weekday:'long',day:'numeric',month:'long'})}catch(e){return WDN[d.getDay()]+' '+d.getDate()+'/'+(d.getMonth()+1)}};
+function ysLv(v,G,me){return v>=G[2]?(me?'وصلت هدفك المثالي':'وصلنا المثالي')+' ('+G[2]+') 🏆':v>=G[1]?(me?'وصلت التارقت':'وصلنا التارقت')+' ('+G[1]+')':v>=G[0]?(me?'وصلت الحد الأدنى':'وصلنا الحد الأدنى')+' ('+G[0]+')':v>0?'كان باقي '+pw(G[0]-v)+' على الحد الأدنى':(me?'ما كان عندك اشتراكات':'ما كان فيه اشتراكات')}
+const ysBar=(v,G)=>`<div class="ysbar">${G.map((g,i)=>`<i style="right:${(g/G[2]*100).toFixed(1)}%" class="${v>=g?'on':''}"></i>`).join('')}<u style="width:${Math.min(100,v/G[2]*100).toFixed(1)}%"></u></div>`;
+function ysBlock(me){const Y=ysDay();if(!Y)return '';const d=Y.d,k=dKey(d.d),P=GP(),my=dpts(d,me.id),n=d.c.filter(x=>has(x,me.id)).length,team=teamOfDay(d),xp=((S.xpDays||{})[k]||{})[me.id];
+  const rk=EM.map(e=>({e,p:dpts(d,e.id)})).filter(x=>x.p>0).sort((a,b)=>b.p-a.p),pos=rk.findIndex(x=>x.e.id===me.id),top=rk[0];
+  const bits=[n?nSub(n):'',pos>=0?'بالمركز '+(RN[pos]||(pos+1)):'',xp>0?'<bdi dir="ltr">+'+fmt(xp)+'</bdi> خبرة':''].filter(Boolean);
+  return `<div class="ysb"><div class="ysh"><b>ملخص ${ysLbl(Y)}</b><small>${ysDate(d.d)}</small></div>
+    <div class="ysg"><div class="yst me"><small>نقاطك</small><b>${my}<em>${lbl(my)}</em></b>${ysBar(my,P)}<span>${ysLv(my,P,true)}</span></div>
+    <div class="yst"><small>نقاط الفريق</small><b>${team}<em>${lbl(team)}</em></b>${ysBar(team,GT)}<span>${ysLv(team,GT,false)}</span></div></div>
+    ${bits.length||top?`<div class="ysl">${bits.join(' · ')}${top&&top.e.id!==me.id?(bits.length?'<br>':'')+'الأول '+ysLbl(Y)+': '+esc(short(top.e))+' ('+pw(top.p)+')':''}</div>`:''}</div>`}
+// ملخص الإدارة: نقاط الفريق ونقاط كل موظف
+function ysAdm(){const Y=ysDay();if(!Y)return;const key='factive-ys-viewer-'+new Date().toDateString();try{if(localStorage.getItem(key))return;localStorage.setItem(key,'1')}catch(e){if(S.ysShown)return}S.ysShown=true;
+  const d=Y.d,team=teamOfDay(d),P=GP(),L=EM.map(e=>({e,p:dpts(d,e.id),n:d.c.filter(x=>has(x,e.id)).length})).sort((a,b)=>b.p-a.p);
+  $('shK').textContent=ysDate(d.d);$('shT').textContent='ملخص '+ysLbl(Y);
+  $('shRows').innerHTML=`<div class="ysb"><div class="ysg one"><div class="yst"><small>نقاط الفريق</small><b>${team}<em>${lbl(team)}</em></b>${ysBar(team,GT)}<span>${ysLv(team,GT,false)}</span></div></div></div>`+
+    L.map((x,i)=>{const ph=photo(x.e.id);return `<div class="shr" style="--d:${(.1+i*.06).toFixed(2)}s"><span class="avx" style="box-shadow:0 0 0 2px ${x.e.c};width:40px;height:40px;flex:none">${ph?`<img src="${ph}" alt="">`:ini(x.e)}</span><div><small>${esc(x.e.name)}${x.n?' · '+nSub(x.n):''}</small><b>${x.p?pw(x.p):'ولا نقطة'}</b><small>${x.p?ysLv(x.p,P,true).replace('وصلت','وصل').replace('هدفك','هدفه'):'ما كان عنده اشتراكات'}</small></div></div>`}).join('');
+  $('shGo').textContent='تمام';setTimeout(()=>{$('shift').hidden=false},450)}
+
 const PKS=['m3','m6','m12','vvip','s'];
 const ACH=[
  {k:'first',sec:'الاشتراكات',n:'أول اشتراك',d:'سجّلت أول اشتراك لك',e:'fire',ic:SPARK,g:1,v:id=>totalOf(id)},
@@ -1219,10 +1408,17 @@ const ACH=[
  {k:'os10',n:'مغناطيس الأوت باوند',d:'10 اشتراكات من الأوت باوند',e:'silv',ic:'<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1" fill="currentColor"/>',g:10,t:'×10',v:id=>outSubs(id)},
  {k:'os25',n:'خبير الأوت باوند',d:'25 اشتراك من الأوت باوند',e:'gold',ic:'<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1" fill="currentColor"/>',g:25,t:'×25',v:id=>outSubs(id)},
  {k:'os50',n:'حوت المبيعات',d:'50 اشتراك من الأوت باوند',e:'diam',ic:'<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1" fill="currentColor"/>',g:50,t:'×50',v:id=>outSubs(id)},
- {k:'os100',n:'ملك الأوت باوند',d:'100 اشتراك من الأوت باوند',e:'vvip',ic:'<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1" fill="currentColor"/>',g:100,t:'×100',v:id=>outSubs(id)}];
+ {k:'os100',n:'ملك الأوت باوند',d:'100 اشتراك من الأوت باوند',e:'vvip',ic:'<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1" fill="currentColor"/>',g:100,t:'×100',v:id=>outSubs(id)},
+ {k:'night5',sec:'الألقاب',n:'سيد الليل',d:'5 اشتراكات بعد نص الليل (من 12 لين 6 الصبح). وفيه لقب «سيد الليل» لصاحب أعلى رقم',e:'purp',ic:TTI.moon,g:5,t:'×5',v:id=>((ttlStats()[id]||{}).night||{n:0}).n},
+ {k:'year3',n:'صاحب السنويات',d:'3 اشتراكات سنة (12 شهر). وفيه لقب «صاحب السنويات» لصاحب أعلى رقم',e:'diam',ic:'<path d="M6 4h12l4 5-10 11L2 9z"/><path d="M2 9h20M9 4 7.5 9 12 20l4.5-11L15 4"/>',g:3,t:'×3',v:id=>((ttlStats()[id]||{}).year||{n:0}).n},
+ {k:'doubt5',n:'مقنع المشككين',d:'5 اشتراكات كان تردد العميل فيها «النتائج». وفيه لقب «مقنع المشككين» لصاحب أعلى رقم',e:'blue',ic:TTI.doubt,g:5,t:'×5',v:id=>((ttlStats()[id]||{}).doubt||{n:0}).n},
+ {k:'gulf10',n:'سفير الخليج',d:'10 اشتراكات لعملاء من برا الكويت. وفيه لقب «سفير الخليج» لصاحب أعلى رقم',e:'gold',ic:TTI.globe,g:10,t:'×10',v:id=>((ttlStats()[id]||{}).gulf||{n:0}).n},
+ {k:'sam10',n:'صياد إيميلات سامر',d:'10 عملاء من إيميل سامر اشتركوا معاك. وفيه لقب «صياد إيميلات سامر» لصاحب أعلى رقم',e:'fire',ic:'<rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="M3.5 6.5 12 13l8.5-6.5"/>',g:10,t:'×10',v:id=>((ttlStats()[id]||{}).sam||{n:0}).n},
+ {k:'appt5',n:'ملك المواعيد',d:'5 اشتراكات «بعد تاريخ متابعة». وفيه لقب «ملك المواعيد» لصاحب أعلى رقم',e:'silv',ic:TTI.cal,g:5,t:'×5',v:id=>((ttlStats()[id]||{}).appt||{n:0}).n},
+ {k:'hand20',n:'اليد الخفية',d:'انحسبت مساهم مع زميل 20 مرة. وفيه لقب «اليد الخفية» لصاحب أعلى رقم',e:'star',ic:TTI.hand,g:20,t:'×20',v:id=>((ttlStats()[id]||{}).hand||{n:0}).n}];
 const achGot=id=>ACH.filter(a=>a.v(id)>=a.g).map(a=>a.k);
 // ===== وسام نادر جنب الاسم: أندر إنجاز محد غيره بالفريق حققه =====
-const RARE_W={wkw1:7,wkw3:10,wkw5:12,t200:12,day10:11,g25:9,day7:8,pts15:8,hr5:8,sd10:8,s50:8,trec:8,sd5:5,pay3:5,hr3:4,am3:4,dir10:4,vid5:4,os100:12,o5k:11,t100:12,str30:11,os50:10,aziz:10,day5:10,t50:9,o2k:9,vip3:9,full30:9,os25:8,d5:8,str14:8,guard:8,o1k:7,g10:7,allp:7,f3:7,s25:6,t25:6,str7:6,os10:6,price:6,full10:5,perf:5,g5:5,day3:5,f5:5,vip1:4,o500:4,s10:4,fu5:4,dep5:4,wk5:4,f10:4,qa3:4,t10:3.5,d1:3,st5:3,fast:3,os1:3,co5:3,day2:2.5,o100:2,t5:2,tid:2,g1:2,s1:1.5,first:1};
+const RARE_W={night5:6,year3:6,doubt5:5,gulf10:6,sam10:6,appt5:5,hand20:6,wkw1:7,wkw3:10,wkw5:12,t200:12,day10:11,g25:9,day7:8,pts15:8,hr5:8,sd10:8,s50:8,trec:8,sd5:5,pay3:5,hr3:4,am3:4,dir10:4,vid5:4,os100:12,o5k:11,t100:12,str30:11,os50:10,aziz:10,day5:10,t50:9,o2k:9,vip3:9,full30:9,os25:8,d5:8,str14:8,guard:8,o1k:7,g10:7,allp:7,f3:7,s25:6,t25:6,str7:6,os10:6,price:6,full10:5,perf:5,g5:5,day3:5,f5:5,vip1:4,o500:4,s10:4,fu5:4,dep5:4,wk5:4,f10:4,qa3:4,t10:3.5,d1:3,st5:3,fast:3,os1:3,co5:3,day2:2.5,o100:2,t5:2,tid:2,g1:2,s1:1.5,first:1};
 // خبرة الإنجاز حسب صعوبته: سهل 20 · متوسط 50 · صعب 100 · أسطوري 200
 const AXP_FIX={str30:100},axp=a=>AXP_FIX[a.k]!=null?AXP_FIX[a.k]:(w=>w<3?20:w<6?50:w<10?100:200)(RARE_W[a.k]||1);
 let RAREC={t:0,m:{}};
@@ -1244,7 +1440,7 @@ function achReady(){const me=S.me;if(!me||me==='viewer')return false;if(S.achSet
   const v=st&&st['achb|'+me];if(Array.isArray(v)){S.achSet=new Set(v);S.achSetFor=me;return true}
   S.achSet=new Set(achGot(me));S.achSetFor=me;send('achb',{list:[...S.achSet]});return true}
 function achTake(L){if(!achReady())return [];const nw=(L||[]).filter(a=>a&&!S.achSet.has(a.k));if(!nw.length)return [];nw.forEach(a=>{S.achSet.add(a.k);addXP(axp(a),null,true,'ach','ach|'+a.k)});send('achb',{list:[...S.achSet]});return nw.map(a=>a.k)}
-const ovOpen=()=>['toast','det','nq','obS','cf','wn','pin','pw','pf','lvup','alld','teamc','achRv','dup','shift','wkc'].some(id=>{const e=$(id);return e&&!e.hidden});
+const ovOpen=()=>['toast','det','nq','obS','cf','wn','pin','pw','pf','lvup','alld','teamc','achRv','dup','shift','wkc','ttlc','annc','annF'].some(id=>{const e=$(id);return e&&!e.hidden});
 function achCheck(show){if(!achReady())return;const L=achGot(S.me).filter(k=>!S.achSet.has(k)).map(k=>ACH.find(a=>a.k===k)).filter(Boolean);if(!L.length)return;const took=achTake(L);
   if(!show)return;if(ovOpen())mToast('إنجاز جديد: '+L.map(a=>'«'+a.n+'»').join(' و')+' · +'+L.reduce((x,a)=>x+axp(a),0)*XM()+' خبرة');else{render();achReveal(L,null,took)}}
 // كشف الإنجاز الجديد بشكل واضح، وبعدها يختفي ويبين باقي تفاصيل الاشتراك
@@ -1262,10 +1458,10 @@ function achReveal(list,done,took){took=took||list.map(a=>a.k);if(!list||!list.l
   R.onclick=ev=>{if(ev.target.closest('.arGo')||ev.target===R||ev.target.closest('.arIn')){clearTimeout(tm);next()}};
   show()}
 function rareHide(){const p=$('rarePop');if(p)p.hidden=true;S.rpEl=null}
-document.addEventListener('click',ev=>{const el=ev.target.closest('[data-rare]');if(el){ev.stopPropagation();ev.preventDefault();rarePop(el);return}if(!ev.target.closest('#rarePop'))rareHide()},true);
+document.addEventListener('click',ev=>{const tl=ev.target.closest('[data-ttl]');if(tl){ev.stopPropagation();ev.preventDefault();ttlPop(tl);return}const el=ev.target.closest('[data-rare]');if(el){ev.stopPropagation();ev.preventDefault();rarePop(el);return}if(!ev.target.closest('#rarePop'))rareHide()},true);
 document.addEventListener('pointerover',ev=>{if(ev.pointerType!=='mouse')return;const el=ev.target.closest('[data-rare]');if(el)rarePop(el)});
 document.addEventListener('pointerout',ev=>{if(ev.pointerType!=='mouse')return;const el=ev.target.closest('[data-rare]');if(el&&!el.contains(ev.relatedTarget))rareHide()});
-document.addEventListener('keydown',ev=>{if(ev.key==='Escape'){rareHide();return}const el=ev.target.closest&&ev.target.closest('[data-rare]');if(el&&(ev.key==='Enter'||ev.key===' ')){ev.preventDefault();ev.stopPropagation();rarePop(el)}},true);
+document.addEventListener('keydown',ev=>{if(ev.key==='Escape'){rareHide();return}const tl=ev.target.closest&&ev.target.closest('[data-ttl]');if(tl&&(ev.key==='Enter'||ev.key===' ')){ev.preventDefault();ev.stopPropagation();ttlPop(tl);return}const el=ev.target.closest&&ev.target.closest('[data-rare]');if(el&&(ev.key==='Enter'||ev.key===' ')){ev.preventDefault();ev.stopPropagation();rarePop(el)}},true);
 addEventListener('scroll',rareHide,{passive:true});
 const embHTML=(a,got,d)=>`<div class="ew"><div class="emb e-${a.e}${got?' got':''}" style="--d:${d||0}s"><span class="ein">${a.secret&&(!got||a.mz)?(got?`<img src="${MZSRC}" alt="" style="width:100%;height:100%;object-fit:cover;object-position:50% 8%">`:'<span style="font-size:24px;font-weight:800">؟</span>'):ic(a.ic,26,1.9)}</span></div>${a.t?`<span class="etn">${a.t}</span>`:''}${got?'':`<span class="elk">${ic(LOCKI,11,2.4)}</span>`}</div>`;
 function fillProf(e,P){const xi=xpInfo(e.id),ph=photo(e.id),got=achGot(e.id),n=LIFE[e.id].streak+(ptsOf(e.id)>=GP()[0]?1:0);
@@ -1567,9 +1763,9 @@ function teamBonus(n){EM.forEach(e=>{if(ptsOf(e.id)<=0)return;if(e.id===S.me)add
 function showTeam(k){const T=$('teamc'),ideal=k==='ideal',fx=$('tcFx');fx.innerHTML='';clearTimeout(S.mzT);$('mz').hidden=true;
   T.className=ideal?'ideal':'';T.style.setProperty('--tc',ideal?'#F7DA7E':'#F26A1B');T.style.setProperty('--tcs',ideal?'rgba(247,218,126,.55)':'rgba(242,106,27,.55)');T.style.setProperty('--rc',ideal?'#E2B23F':'#F26A1B');
   T.querySelector('.rays').style.opacity=ideal?'.3':'.18';
-  $('tcK').textContent=ideal?'إنجاز أسطوري للفريق':'إنجاز جماعي';$('tcN').textContent=total();
+  $('tcK').textContent=ideal?'إنجاز أسطوري للفريق':'إنجاز جماعي';$('tcN').textContent=teamPts();
   $('tcT').textContent=ideal?'التارقت المثالي!':'الفريق وصل التارقت!';
-  $('tcS').textContent=ideal?'وصلنا '+pw(total())+' اليوم. هذا مستوى ثاني يا شباب':'كل اشتراك اليوم كان له دور. كمّلوا، المثالي قريب';
+  $('tcS').textContent=ideal?'وصلنا '+pw(teamPts())+' اليوم. هذا مستوى ثاني يا شباب':'كل اشتراك اليوم كان له دور. كمّلوا، المثالي قريب';
   $('tcX').innerHTML=ideal?'<bdi dir="ltr">+100</bdi> خبرة لكل اللي اشتغلوا اليوم، وشارة «الفريق المثالي»':'<bdi dir="ltr">+50</bdi> خبرة لكل اللي اشتغلوا اليوم';
   $('tcMz').hidden=!ideal;if(ideal)$('tcMzT').textContent='شكرًا يا شباب على هذا الأداء الخيالي. فخور فيكم';
   T.hidden=false;$('tcGo').focus({preventScroll:true});
@@ -1681,11 +1877,12 @@ function wkcCheck(){if(!S.me||S.me==='viewer'||S.tab!=='board'||ovOpen())return;
   const C=['#F7DA7E','#E2B23F','#FFF6D6','#F26A1B','#FCEBB0'];chime(true);setTimeout(()=>chime(true),500);buzz([30,60,30,60,80]);rain(fx,140,C,3.5)}
 function wkcDone(){$('wkc').hidden=true;$('wkcFx').innerHTML='';const w=lastWeek();try{localStorage.setItem(WKCK(S.me),w.key)}catch(e){}}
 function nextOverlay(d){setTimeout(()=>{if(S.pendTeam){const k=S.pendTeam;S.pendTeam=null;showTeam(k)}else if(S.pendLv!=null){const L=S.pendLv;S.pendLv=null;showLv(L)}},d||400)}
-function maybeShift(){const me=EM.find(e=>e.id===S.me);if(!me)return;const key='factive-shift-'+me.id+'-'+new Date().toDateString();try{if(localStorage.getItem(key))return;localStorage.setItem(key,'1')}catch(e){if(S.shiftShown)return}S.shiftShown=true;
+function maybeShift(){if(S.me==='viewer'){try{ysAdm()}catch(e){console.error(e)}return}const me=EM.find(e=>e.id===S.me);if(!me)return;const key='factive-shift-'+me.id+'-'+new Date().toDateString();try{if(localStorage.getItem(key))return;localStorage.setItem(key,'1')}catch(e){if(S.shiftShown)return}S.shiftShown=true;
   const dn=S.done[me.id]||{},left=TK.filter(t=>!dn[t.id]).length,team=total(),my=ptsOf(me.id);
-  $('shK').textContent='دوامك اليوم '+me.shift;$('shT').textContent='هلا '+me.name.split(' ')[0];
+  $('shK').textContent='دوامك اليوم '+me.shift;$('shT').textContent='هلا '+me.name.split(' ')[0];$('shGo').textContent='يلا نبدأ';
   const row=(icn,k,v,d)=>`<div class="shr" style="--d:${d}s"><span class="tki">${ic(icn,19,1.8)}</span><div><small>${k}</small><b>${v}</b></div></div>`;
   $('shRows').innerHTML=row(CHKL,'مهامك اليوم',left?'باقي لك '+(left===1?'مهمة وحدة':left===2?'مهمتين':left+' مهام'):'خلصت كل مهامك',.1)+row(RI.team,'الفريق لحد الحين',pw(team)+(team<GT[0]?' · باقي '+pw(GT[0]-team)+' على الحد الأدنى':team<GT[1]?' · باقي '+pw(GT[1]-team)+' على التارقت':team<GT[2]?' · باقي '+pw(GT[2]-team)+' على المثالي':' · حققنا المثالي'),.18)+row(RI.target,'المطلوب منك اليوم',pw(GP()[0])+' للحد الأدنى · '+GP()[1]+' للتارقت · '+GP()[2]+' للمثالي'+(my>0?'<small style="display:block;margin-top:2px">عندك '+pw(my)+' للحين</small>':''),.26);
+  {let yb='';try{yb=ysBlock(me)}catch(e){console.error(e)}if(yb)$('shRows').innerHTML=yb+'<div class="ysd">اليوم</div>'+$('shRows').innerHTML}
   setTimeout(()=>{$('shift').hidden=false},350)}
 const WK={};EM.forEach(e=>{let cl=0,v=0,days=0;for(let j=WB;j>=1;j--){const d=DHj(j);d.c.forEach(x=>{if(has(x,e.id)){cl++;if(pkg(x.pkg).vip)v++}});if(d.tk[e.id]>=TK.length)days++}WK[e.id]={cl,v,days}});
 const tasksDone=id=>TK.filter(t=>(S.done[id]||{})[t.id]).length;
@@ -1969,7 +2166,7 @@ function render(){applyGoals();RAREC.t=0;rareHide();dxpSync();if(S.me&&!S.wnT)S.
   const sc=EM.map(e=>({e,p:S.board==='day'?ptsOf(e.id):weekOf(e)})).sort((a,b)=>b.p-a.p), mb=Math.max(1,...sc.map(x=>x.p)), MC=['#C9A96E','#B8BCC2','#B08A6E'];
   $('cap').textContent=(S.board==='day'?'ترتيب اليوم، يتحدث مع كل تسجيل':'ترتيب الأسبوع، من الجمعة إلى الخميس')+'. اضغط على أي واحد تشوف إنجازاته';
   document.querySelectorAll('[data-board]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.board===S.board));
-  $('pod').innerHTML=podium(sc,me.id);renderLwk(me);if(S.tab==='board')try{renderWkData(me)}catch(e){console.error(e)}
+  $('pod').innerHTML=podium(sc,me.id);renderLwk(me);if(S.tab==='board'){try{renderTtl(me.id)}catch(e){console.error(e)}try{renderWkData(me)}catch(e){console.error(e)}}
   $('rows').innerHTML=sc.map((x,i)=>rankRow(x,i,me.id,Math.round(x.p/mb*100))).join('');
 }
 
@@ -2140,6 +2337,14 @@ function renderVRdy(per,cur){const box=$('dRdy');if(!box)return;const ks=new Set
 // ===== «شنو الجديد»: يطلع مرة وحدة بكل جهاز أول ما يفتح الأداة بعد كل تحديث =====
 // كل تحديث جديد: أضفه فوق القائمة (الأحدث أول). f: all للكل · emp للموظفين · adm لصفحة الإدارة
 const WN=[
+  {v:'2026-12-31b',d:'31 ديسمبر',items:[
+    {ic:'medal',t:'الألقاب',s:'11 لقب، كل لقب عند شخص واحد بس: صاحب أعلى رقم (مثل «ملك اليوم الواحد» و«سيد الليل» و«اليد الخفية»). اللقب يطلع بشارة ذهبية جنب اسم صاحبه بكل الأداة، واضغط عليها تشوف كل ألقابه. إذا أحد تعدى رقمك ياخذ اللقب منك و+300 خبرة، ويوصل تنبيه للكل. شوف قسم «الألقاب» بلوحة الصدارة: مين ماسك كل لقب، واللي بعده، وكم باقي لك.',f:'all'},
+    {ic:'flame',t:'7 إنجازات جديدة بقسم «الألقاب»',s:'كل لقب صار له إنجاز بعد: سيد الليل، صاحب السنويات، مقنع المشككين، سفير الخليج، صياد إيميلات سامر، ملك المواعيد، اليد الخفية. شوفها بملفك الشخصي.',f:'all'},
+    {ic:'target',t:'ملخص أمس',s:'أول ما تفتح الأداة بيوم جديد يطلع لك ملخص أمس: نقاطك ونقاط الفريق، وكم هدف وصلتوا، وكم اشتراك سجلت، ومركزك، والخبرة اللي أخذتها.',f:'emp'},
+    {ic:'target',t:'ملخص أمس',s:'أول ما تفتح لوحة الإدارة بيوم جديد يطلع ملخص أمس: نقاط الفريق وكم هدف وصلوا، ونقاط كل موظف وكم اشتراك سجل.',f:'adm'},
+    {ic:'team',t:'مكافأة التارقت والمثالي من الملف الرسمي',s:'إذا الملف الرسمي للنقاط وصل التارقت أو المثالي، تنصرف المكافأة (+50 أو +100 خبرة) لكل اللي اشتغلوا اليوم، حتى لو المسجل بالأداة أقل.',f:'all'},
+    {ic:'chat',t:'رسالة للفريق',s:'زر «رسالة للفريق» فوق بلوحة الإدارة: تكتب عنوان ورسالة، وتوصل للموظفين كتنبيه على الجوال وتطلع لهم بالأداة مرة وحدة.',f:'adm'}
+  ]},
   {v:'2026-12-31',d:'31 ديسمبر',items:[
     {ic:'medal',t:'شعار الرتبة رجع جنب اسم كل موظف',s:'جنب اسم كل موظف بكل الأداة صار يبين شعار رتبته واسمها ونجومها (مثل: ساحر الإقناع ★)، وانشال «Lvl». رقم المستوى يبين بس بصفحة «ملفي» و«مهامي».',f:'all'}
   ]},
@@ -2267,7 +2472,7 @@ function hydrate(r,full){
   const today=dKey(Date.now());
   if(r.xp){const tot=r.xp.tot||r.xp,td=r.xp.today||{};EM.forEach(e=>{S.xp[e.id]=tot[e.id]||0;S.xpT[e.id]=td[e.id]||0});
     LQ.filter(x=>x.a==='xp').forEach(x=>{const k=x.data.emp;S.xp[k]=(S.xp[k]||0)+x.data.n;S.xpT[k]=(S.xpT[k]||0)+x.data.n});
-    S.bon={};Object.entries(r.xp.why||{}).forEach(([k,w])=>{if((w.allx||0)>0)S.bon[k]=true})}
+    S.bon={};Object.entries(r.xp.why||{}).forEach(([k,w])=>{if((w.allx||0)>0)S.bon[k]=true});if(r.xp.days)S.xpDays=r.xp.days;if(r.xp.rp)S.rp=r.xp.rp}
   if(r.outc){const po=pendingIds('outc'),gone=pendingIds('outdel'),ids=new Set(r.outc.map(x=>x.id));S.outRows=r.outc.filter(x=>!gone.has(x.id)).concat(S.outRows.filter(e=>po.has(e.id)&&!ids.has(e.id)))}
   if(r.qs){const pq=pendingIds('q'),pa=pendingIds('qans'),ids=new Set(r.qs.map(x=>x.id)),old={};S.newQs.forEach(e=>old[e.id]=e);
     S.newQs=r.qs.map(x=>{const o=old[x.id];if(o&&(pa.has(x.id)||o.editing))return {...x,a:o.a,st:o.st,editing:o.editing};return x}).concat(S.newQs.filter(e=>pq.has(e.id)&&!ids.has(e.id)));fqSyncNew()}
@@ -2292,7 +2497,8 @@ function hydrate(r,full){
     S.fastT={};done.forEach(m=>{const x=h(m.id);if(x&&x.by&&x.done&&m.at)(S.fastT[x.by]=S.fastT[x.by]||[]).push(x.done-m.at)})}
   if(full){computeLife();derive()}
   if(r.state&&S.achSetFor===S.me&&S.achSet){const v=r.state['achb|'+S.me];if(Array.isArray(v))v.forEach(k=>S.achSet.add(k))}
-  if(full||r.state)setTimeout(()=>achCheck(true),400)}
+  if(full||r.state)setTimeout(()=>achCheck(true),400);
+  if(LIVE)setTimeout(()=>{try{offBonus()}catch(e){console.error(e)}try{ttlSync();ttlCel()}catch(e){console.error(e)}try{annCheck()}catch(e){console.error(e)}},1200)}
 function computeLife(){const P=GP(),today=dKey(Date.now());const st=S.state||{};
   EM.forEach(e=>{const L=ZL();(S.allCloses||[]).forEach(c=>{if(!has(c,e.id)||dKey(c.t)===today)return;const k=c.pkg[0]==='s'?'s':c.pkg;L[k]=(L[k]||0)+1});
     DH.forEach(d=>{const p=dpts(d,e.id);if(p>=P[2])L.perfect++;if((d.tk[e.id]||0)>=TK.length)L.full++;const tp=teamOfDay(d);if(tp>=GT[2]&&p>0)L.tid++});
@@ -2318,7 +2524,7 @@ async function loadAll(){const r=await api(TOKEN?'init':'pub');
   if(TOKEN&&r.who){if(r.who.role==='admin')S.me='viewer';else if(r.who.id&&S.me!==r.who.id&&S.me!=='viewer')S.me=r.who.id}
   flushQ()}
 async function syncNow(){if(!LIVE||!TOKEN||document.hidden||S.syncing)return;S.syncing=true;
-  try{const r=await api('sync');if(r&&r.ok){hydrate(r,false);const busy=[...document.querySelectorAll('#det,#toast,#lvup,#teamc,#alld,#pin,#dup,#cf,#pf,#phs,#pw,#shift')].some(x=>x&&!x.hidden)||document.activeElement&&/INPUT|TEXTAREA/.test(document.activeElement.tagName);if(!busy)render()}else if(r&&r.err==='auth')authLost()}catch(e){}finally{S.syncing=false}}
+  try{const r=await api('sync');if(r&&r.ok){hydrate(r,false);const busy=[...document.querySelectorAll('#det,#toast,#lvup,#teamc,#alld,#pin,#dup,#cf,#pf,#phs,#pw,#shift,#ttlc,#annc,#annF')].some(x=>x&&!x.hidden)||document.activeElement&&/INPUT|TEXTAREA/.test(document.activeElement.tagName);if(!busy)render()}else if(r&&r.err==='auth')authLost()}catch(e){}finally{S.syncing=false}}
 async function boot(){if(!LIVE){render();maybeShift();return}
   showLoad(true);
   try{await loadAll();showLoad(false);render();maybeShift();pushSync()}
@@ -2433,7 +2639,12 @@ document.addEventListener('click',ev=>{
   else if(t.id==='lvGo')$('lvup').hidden=true;
   else if(t.id==='wkcGo')wkcDone();
   else if(t.id==='tcGo'){$('teamc').hidden=true;$('tcFx').innerHTML='';nextOverlay(300)}
-  else if(t.id==='shGo')$('shift').hidden=true;
+  else if(t.id==='shGo'){$('shift').hidden=true;setTimeout(()=>{try{annCheck();ttlCel()}catch(e){}},500)}
+  else if(t.id==='ttcGo'){$('ttlc').hidden=true;$('ttcFx').innerHTML='';setTimeout(()=>{ttlCel();annCheck()},400)}
+  else if(t.id==='anGo')annDone();
+  else if(t.id==='annNew')annOpen();
+  else if(t.id==='anfX')$('annF').hidden=true;
+  else if(t.id==='anfSend')annSend();
   else if(t.id==='frC'){const v=$('frT').value,done=()=>{t.textContent='انتسخت الأرقام';setTimeout(()=>t.textContent='انسخ الأرقام',1800)};try{navigator.clipboard.writeText(v).then(done,()=>{$('frT').select();document.execCommand('copy');done()})}catch(e){$('frT').select();try{document.execCommand('copy')}catch(_){}done()}}
   else if(t.dataset.cmsgid){const m=MSGS.find(x=>x.id===t.dataset.cmsgid);if(m)copyBtn(t,m.t)}
   else if(t.dataset.msmore){const b=$('msb-'+t.dataset.msmore),o=b.classList.toggle('open');t.textContent=o?'اختصر الرسالة':'اعرض الرسالة كاملة';t.setAttribute('aria-expanded',String(o))}
