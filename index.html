@@ -1315,7 +1315,8 @@ function renderTtl(meId){const box=$('ttlB');if(!box)return;let H;try{H=ttlHold(
 // ===== مكافأة التارقت من الملف الرسمي: إذا الملف الرسمي وصل التارقت أو المثالي حتى لو الأداة أقل =====
 function offBonus(){if(!LIVE||S.teamFile==null||!S.me||S.me==='viewer'||!S.allCloses)return;const td=dKey(Date.now());if(td!==LOAD_DAY)return;
   let show=null;[[GT[1],50,'target'],[GT[2],100,'ideal']].forEach(([g,n,k])=>{if(S.teamFile<g||total()>=g)return;const key='fx_ob|'+td+'|'+n;try{if(localStorage.getItem(key))return;localStorage.setItem(key,'1')}catch(e){return}teamBonus(n);show=k});
-  if(show){S.pendTeam=show;if(!ovOpen())nextOverlay(600)}}
+  if(show){S.pendTeam=show;teamPend()}}
+function teamPend(){if(!S.pendTeam)return;if(ovOpen()){clearTimeout(S.tpT);S.tpT=setTimeout(teamPend,3000);return}nextOverlay(400)}
 const teamPts=()=>Math.max(total(),LIVE&&S.teamFile!=null?S.teamFile:0);
 
 // ===== رسالة من الإدارة للكل =====
@@ -1760,7 +1761,7 @@ function mzSay(t){const m=$('mz');clearTimeout(S.mzT);m.classList.remove('out');
   S.mzT=setTimeout(()=>{m.classList.add('out');S.mzT=setTimeout(()=>{m.hidden=true;m.classList.remove('out')},420)},4200)}
 function rain(box,n,cols,dur){if(reduce)return;for(let i=0;i<n;i++){const b=document.createElement('i'),z=4+Math.random()*6;b.style.cssText=`position:absolute;top:-24px;left:${Math.random()*100}%;width:${z}px;height:${z*(1.4+Math.random())}px;border-radius:2px;background:${cols[i%cols.length]};--x:${(Math.random()*120-60).toFixed(0)}px;--r:${(Math.random()*720-360).toFixed(0)}deg;animation:fall ${(2.2+Math.random()*1.8).toFixed(2)}s linear ${(Math.random()*dur).toFixed(2)}s forwards`;box.appendChild(b);setTimeout(()=>b.remove(),(dur+4.5)*1000)}}
 function teamBonus(n){EM.forEach(e=>{if(ptsOf(e.id)<=0)return;if(e.id===S.me)addXP(n,null,true,'team','team'+n);else{const m=n*XM();S.xp[e.id]+=m;S.xpT[e.id]=(S.xpT[e.id]||0)+m;send('xp',{emp:e.id,n:m,why:'team',key:'team'+n})}})}
-function showTeam(k,o){const T=$('teamc'),ideal=k==='ideal',fx=$('tcFx'),N=o?o.n:teamPts();fx.innerHTML='';clearTimeout(S.mzT);$('mz').hidden=true;
+function showTeam(k,o){const T=$('teamc'),ideal=k==='ideal',fx=$('tcFx'),N=o?o.n:teamPts();if(ideal)try{localStorage.setItem('fx_tcs|'+(o?o.d:dKey(Date.now())),'1')}catch(e){}fx.innerHTML='';clearTimeout(S.mzT);$('mz').hidden=true;
   T.className=ideal?'ideal':'';T.style.setProperty('--tc',ideal?'#F7DA7E':'#F26A1B');T.style.setProperty('--tcs',ideal?'rgba(247,218,126,.55)':'rgba(242,106,27,.55)');T.style.setProperty('--rc',ideal?'#E2B23F':'#F26A1B');
   T.querySelector('.rays').style.opacity=ideal?'.3':'.18';
   $('tcK').textContent=ideal?'إنجاز أسطوري للفريق':'إنجاز جماعي';$('tcN').textContent=N;T.querySelector('.tcn small').textContent=o?'نقطة للفريق أمس':'نقطة للفريق اليوم';
@@ -1878,7 +1879,7 @@ function wkcCheck(){if(!S.me||S.me==='viewer'||S.tab!=='board'||ovOpen())return;
 function wkcDone(){$('wkc').hidden=true;$('wkcFx').innerHTML='';const w=lastWeek();try{localStorage.setItem(WKCK(S.me),w.key)}catch(e){}}
 // احتفالية المثالي ليوم 31 ديسمبر: تطلع مرة وحدة لكل واحد (الموظفين والإدارة) أول ما يفتح الأداة بعدها، إلا اللي شافها ليلتها
 const RPL={d:'2026-12-31',to:'2027-01-02',n:48,s:'الخميس 31 ديسمبر، آخر يوم بعرض رأس السنة، وصلنا 48 نقطة. هذا مستوى ثاني يا شباب'};
-function rplCheck(){if(!S.me)return;const td=dKey(Date.now());if(td<=RPL.d||td>RPL.to)return;const k='fx_rpl|'+RPL.d;try{if(localStorage.getItem(k)||localStorage.getItem('fx_ob|'+RPL.d+'|100'))return}catch(e){return}
+function rplCheck(){if(!S.me)return;const td=dKey(Date.now());if(td<=RPL.d||td>RPL.to)return;const k='fx_rpl|'+RPL.d;try{if(localStorage.getItem(k)||localStorage.getItem('fx_tcs|'+RPL.d))return}catch(e){return}
   if(ovOpen()||!$('app')||$('app').hidden){clearTimeout(S.rplT);S.rplT=setTimeout(rplCheck,3000);return}
   try{localStorage.setItem(k,'1')}catch(e){}showTeam('ideal',RPL)}
 function nextOverlay(d){setTimeout(()=>{if(S.pendTeam){const k=S.pendTeam;S.pendTeam=null;showTeam(k)}else if(S.pendLv!=null){const L=S.pendLv;S.pendLv=null;showLv(L)}},d||400)}
