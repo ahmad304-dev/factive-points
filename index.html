@@ -1760,13 +1760,13 @@ function mzSay(t){const m=$('mz');clearTimeout(S.mzT);m.classList.remove('out');
   S.mzT=setTimeout(()=>{m.classList.add('out');S.mzT=setTimeout(()=>{m.hidden=true;m.classList.remove('out')},420)},4200)}
 function rain(box,n,cols,dur){if(reduce)return;for(let i=0;i<n;i++){const b=document.createElement('i'),z=4+Math.random()*6;b.style.cssText=`position:absolute;top:-24px;left:${Math.random()*100}%;width:${z}px;height:${z*(1.4+Math.random())}px;border-radius:2px;background:${cols[i%cols.length]};--x:${(Math.random()*120-60).toFixed(0)}px;--r:${(Math.random()*720-360).toFixed(0)}deg;animation:fall ${(2.2+Math.random()*1.8).toFixed(2)}s linear ${(Math.random()*dur).toFixed(2)}s forwards`;box.appendChild(b);setTimeout(()=>b.remove(),(dur+4.5)*1000)}}
 function teamBonus(n){EM.forEach(e=>{if(ptsOf(e.id)<=0)return;if(e.id===S.me)addXP(n,null,true,'team','team'+n);else{const m=n*XM();S.xp[e.id]+=m;S.xpT[e.id]=(S.xpT[e.id]||0)+m;send('xp',{emp:e.id,n:m,why:'team',key:'team'+n})}})}
-function showTeam(k){const T=$('teamc'),ideal=k==='ideal',fx=$('tcFx');fx.innerHTML='';clearTimeout(S.mzT);$('mz').hidden=true;
+function showTeam(k,o){const T=$('teamc'),ideal=k==='ideal',fx=$('tcFx'),N=o?o.n:teamPts();fx.innerHTML='';clearTimeout(S.mzT);$('mz').hidden=true;
   T.className=ideal?'ideal':'';T.style.setProperty('--tc',ideal?'#F7DA7E':'#F26A1B');T.style.setProperty('--tcs',ideal?'rgba(247,218,126,.55)':'rgba(242,106,27,.55)');T.style.setProperty('--rc',ideal?'#E2B23F':'#F26A1B');
   T.querySelector('.rays').style.opacity=ideal?'.3':'.18';
-  $('tcK').textContent=ideal?'إنجاز أسطوري للفريق':'إنجاز جماعي';$('tcN').textContent=teamPts();
-  $('tcT').textContent=ideal?'التارقت المثالي!':'الفريق وصل التارقت!';
-  $('tcS').textContent=ideal?'وصلنا '+pw(teamPts())+' اليوم. هذا مستوى ثاني يا شباب':'كل اشتراك اليوم كان له دور. كمّلوا، المثالي قريب';
-  $('tcX').innerHTML=ideal?'<bdi dir="ltr">+100</bdi> خبرة لكل اللي اشتغلوا اليوم، وشارة «الفريق المثالي»':'<bdi dir="ltr">+50</bdi> خبرة لكل اللي اشتغلوا اليوم';
+  $('tcK').textContent=ideal?'إنجاز أسطوري للفريق':'إنجاز جماعي';$('tcN').textContent=N;T.querySelector('.tcn small').textContent=o?'نقطة للفريق أمس':'نقطة للفريق اليوم';
+  $('tcT').textContent=o?'أمس وصلنا المثالي!':ideal?'التارقت المثالي!':'الفريق وصل التارقت!';
+  $('tcS').textContent=o?o.s:ideal?'وصلنا '+pw(N)+' اليوم. هذا مستوى ثاني يا شباب':'كل اشتراك اليوم كان له دور. كمّلوا، المثالي قريب';
+  $('tcX').innerHTML=o?'انضافت <bdi dir="ltr">+100</bdi> خبرة لكل اللي اشتغلوا أمس، وشارة «الفريق المثالي»':ideal?'<bdi dir="ltr">+100</bdi> خبرة لكل اللي اشتغلوا اليوم، وشارة «الفريق المثالي»':'<bdi dir="ltr">+50</bdi> خبرة لكل اللي اشتغلوا اليوم';
   $('tcMz').hidden=!ideal;if(ideal)$('tcMzT').textContent='شكرًا يا شباب على هذا الأداء الخيالي. فخور فيكم';
   T.hidden=false;$('tcGo').focus({preventScroll:true});
   const C=ideal?['#F7DA7E','#E2B23F','#FFF6D6','#F26A1B','#FCEBB0']:['#F26A1B','#F7A440','#F6F1E7','#C4521A'];
@@ -1876,6 +1876,11 @@ function wkcCheck(){if(!S.me||S.me==='viewer'||S.tab!=='board'||ovOpen())return;
   const W=$('wkc'),fx=$('wkcFx');fx.innerHTML='';W.hidden=false;W.scrollTop=0;$('wkcGo').focus({preventScroll:true});
   const C=['#F7DA7E','#E2B23F','#FFF6D6','#F26A1B','#FCEBB0'];chime(true);setTimeout(()=>chime(true),500);buzz([30,60,30,60,80]);rain(fx,140,C,3.5)}
 function wkcDone(){$('wkc').hidden=true;$('wkcFx').innerHTML='';const w=lastWeek();try{localStorage.setItem(WKCK(S.me),w.key)}catch(e){}}
+// احتفالية المثالي ليوم 31 ديسمبر: تطلع مرة وحدة لكل واحد (الموظفين والإدارة) أول ما يفتح الأداة بعدها، إلا اللي شافها ليلتها
+const RPL={d:'2026-12-31',to:'2027-01-02',n:48,s:'الخميس 31 ديسمبر، آخر يوم بعرض رأس السنة، وصلنا 48 نقطة. هذا مستوى ثاني يا شباب'};
+function rplCheck(){if(!S.me)return;const td=dKey(Date.now());if(td<=RPL.d||td>RPL.to)return;const k='fx_rpl|'+RPL.d;try{if(localStorage.getItem(k)||localStorage.getItem('fx_ob|'+RPL.d+'|100'))return}catch(e){return}
+  if(ovOpen()||!$('app')||$('app').hidden){clearTimeout(S.rplT);S.rplT=setTimeout(rplCheck,3000);return}
+  try{localStorage.setItem(k,'1')}catch(e){}showTeam('ideal',RPL)}
 function nextOverlay(d){setTimeout(()=>{if(S.pendTeam){const k=S.pendTeam;S.pendTeam=null;showTeam(k)}else if(S.pendLv!=null){const L=S.pendLv;S.pendLv=null;showLv(L)}},d||400)}
 function maybeShift(){if(S.me==='viewer'){try{ysAdm()}catch(e){console.error(e)}return}const me=EM.find(e=>e.id===S.me);if(!me)return;const key='factive-shift-'+me.id+'-'+new Date().toDateString();try{if(localStorage.getItem(key))return;localStorage.setItem(key,'1')}catch(e){if(S.shiftShown)return}S.shiftShown=true;
   const dn=S.done[me.id]||{},left=TK.filter(t=>!dn[t.id]).length,team=total(),my=ptsOf(me.id);
@@ -2498,7 +2503,7 @@ function hydrate(r,full){
   if(full){computeLife();derive()}
   if(r.state&&S.achSetFor===S.me&&S.achSet){const v=r.state['achb|'+S.me];if(Array.isArray(v))v.forEach(k=>S.achSet.add(k))}
   if(full||r.state)setTimeout(()=>achCheck(true),400);
-  if(LIVE)setTimeout(()=>{try{offBonus()}catch(e){console.error(e)}try{ttlSync();ttlCel()}catch(e){console.error(e)}try{annCheck()}catch(e){console.error(e)}},1200)}
+  if(LIVE)setTimeout(()=>{try{offBonus()}catch(e){console.error(e)}try{ttlSync();ttlCel()}catch(e){console.error(e)}try{rplCheck()}catch(e){console.error(e)}try{annCheck()}catch(e){console.error(e)}},1200)}
 function computeLife(){const P=GP(),today=dKey(Date.now());const st=S.state||{};
   EM.forEach(e=>{const L=ZL();(S.allCloses||[]).forEach(c=>{if(!has(c,e.id)||dKey(c.t)===today)return;const k=c.pkg[0]==='s'?'s':c.pkg;L[k]=(L[k]||0)+1});
     DH.forEach(d=>{const p=dpts(d,e.id);if(p>=P[2])L.perfect++;if((d.tk[e.id]||0)>=TK.length)L.full++;const tp=teamOfDay(d);if(tp>=GT[2]&&p>0)L.tid++});
@@ -2638,8 +2643,8 @@ document.addEventListener('click',ev=>{
   else if(t.id==='samDemo'){const m=S.sam;if(!m.at){m.at=Date.now();m.n=14;m.by=null;chime(false);buzz([20,60,20])}else{m.at=null;m.by=null;m.doneAt=null}taskHead(false)}
   else if(t.id==='lvGo')$('lvup').hidden=true;
   else if(t.id==='wkcGo')wkcDone();
-  else if(t.id==='tcGo'){$('teamc').hidden=true;$('tcFx').innerHTML='';nextOverlay(300)}
-  else if(t.id==='shGo'){$('shift').hidden=true;setTimeout(()=>{try{annCheck();ttlCel()}catch(e){}},500)}
+  else if(t.id==='tcGo'){$('teamc').hidden=true;$('tcFx').innerHTML='';nextOverlay(300);setTimeout(()=>{try{annCheck();ttlCel()}catch(e){}},900)}
+  else if(t.id==='shGo'){$('shift').hidden=true;setTimeout(()=>{try{rplCheck();annCheck();ttlCel()}catch(e){}},500)}
   else if(t.id==='ttcGo'){$('ttlc').hidden=true;$('ttcFx').innerHTML='';setTimeout(()=>{ttlCel();annCheck()},400)}
   else if(t.id==='anGo')annDone();
   else if(t.id==='annNew')annOpen();
