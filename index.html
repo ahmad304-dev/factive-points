@@ -340,6 +340,9 @@ body.mgrm .avx{background:#2A303B;color:var(--di)}
 .dsec{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:14px;background:rgba(22,26,34,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--dl)}.dsec::-webkit-scrollbar{display:none}.dsec button{height:42px;padding:0 10px;border:0;border-radius:10px;background:transparent;color:var(--ds);font:800 13.5px 'Almarai',system-ui,sans-serif;cursor:pointer;white-space:nowrap}.dsec button[aria-selected=true]{background:#F26A1B;color:#fff}@media (min-width:900px){.dsec{grid-template-columns:repeat(4,1fr)}}.dseg{position:sticky;top:8px;z-index:4;display:flex;align-items:center;gap:4px;padding:4px;border-radius:14px;background:rgba(22,26,34,.88);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--dl);align-self:flex-start;max-width:100%}
 .dseg button{height:36px;padding:0 16px;border:0;border-radius:10px;background:transparent;color:var(--ds);font:800 13.5px 'Almarai',system-ui,sans-serif;cursor:pointer}
 .dseg button[aria-selected=true]{background:var(--di);color:#0D1016}
+.dpast{display:flex;flex-direction:column;gap:10px;padding:14px;border-radius:18px;background:var(--dc);border:1px solid var(--dl)}.dpl{font-size:13px;font-weight:800;color:var(--ds)}
+.dpc{display:flex;flex-wrap:wrap;gap:6px}.dpc button{min-height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--dl);background:var(--dc2);color:#E8E3D8;font:800 13px 'Almarai',system-ui,sans-serif;cursor:pointer}.dpc button[aria-pressed=true]{background:linear-gradient(135deg,#F26A1B,#C4521A);border-color:#C4521A;color:#fff}.dpc .dpm{border-color:#5A4A2A}
+.dpn{font-size:13px;line-height:1.6;color:#E8E3D8}.dpn b{color:#F7A06A}
 .dgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .dgrid>.dcard,.dgrid>.dkpi.hero,.dgrid>#k4{grid-column:1/-1}
 .dkpi{background:var(--dc);border:1px solid var(--dl);border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:6px;min-width:0}
@@ -501,7 +504,8 @@ body.mgrm .avx{background:#2A303B;color:var(--di)}
 </div>
 <div class="dcard"><div class="dch"><span class="dico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></span><div><b>تحتاج انتباهك الحين</b><small>تنبيهات اليوم، تتحدث تلقائي</small></div><span class="dcnt" id="dAlN">0</span></div><div class="dal" id="dAl"></div></div>
 <div class="dsec" role="tablist" aria-label="أقسام الصفحة"><button type="button" role="tab" data-sec="sum" aria-selected="true">الملخص</button><button type="button" role="tab" data-sec="emp" aria-selected="false">الموظفين والمهام</button><button type="button" role="tab" data-sec="sales" aria-selected="false">المبيعات والترددات</button><button type="button" role="tab" data-sec="more" aria-selected="false">التحدي والتقارير</button></div>
-<div class="dseg" id="dPer" role="tablist" aria-label="الفترة"><button type="button" role="tab" data-per="day" aria-selected="true">اليوم</button><button type="button" role="tab" data-per="week" aria-selected="false">هالأسبوع</button><button type="button" role="tab" data-per="month" aria-selected="false">هالشهر</button></div>
+<div class="dseg" id="dPer" role="tablist" aria-label="الفترة"><button type="button" role="tab" data-per="day" aria-selected="true">اليوم</button><button type="button" role="tab" data-per="week" aria-selected="false">هالأسبوع</button><button type="button" role="tab" data-per="month" aria-selected="false">هالشهر</button><button type="button" role="tab" data-per="past" aria-selected="false">فترة سابقة</button></div>
+<div class="dpast" id="dPast" hidden><span class="dpl">اختر الفترة اللي تبي تشوف أداء الفريق فيها:</span><div class="dpc" id="dPastC"></div><div class="dpn" id="dPastN"></div></div>
 <div class="dgrid">
 <div class="dkpi hero" id="k1" data-s="sum"></div><div class="dkpi" id="k2" data-s="sum"></div><div class="dkpi" id="k3" data-s="sum"></div><div class="dkpi" id="k4" data-s="sum"></div>
 <div class="dcard s12" data-s="sum" id="dSamC"><div class="dch"><span class="dico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 6.5 12 13l8.5-6.5"/></svg></span><div><b>إيميل سامر اليوم</b><small>متى وصل كل إيميل بالضبط، ومين تواصل مع الأسماء وبعد كم دقيقة</small></div></div><div id="dSamL" class="dsml"></div></div>
@@ -1931,10 +1935,24 @@ function todayDay(){const d=new Date();d.setHours(0,0,0,0);const tk={};EM.forEac
   return {d,today:true,c:S.entries.map(x=>{const t=new Date(x.t);return {emp:x.emp,co:x.co||[],pkg:x.pkg,h:t.getHours()+t.getMinutes()/60,client:x.client,t:x.t,dup:x.dup,hes:x.d&&x.d.hes,type:x.d&&x.d.type,ex:x.d&&x.d.extra,ho:x.d&&x.d.hesOther}}).sort((a,b)=>a.h-b.h),tk,sam:S.sam.by&&S.sam.doneAt?Math.round((S.sam.doneAt-S.sam.at)/6e4):null}}
 const cut=(day,h)=>({d:day.d,c:day.c.filter(x=>x.h<=h),tk:day.tk,sam:day.sam,part:h});
 function period(per){const T=todayDay(),h=nowH(),cur=[],prv=[];
+  if(per==='past'){const P=S.pst||{t:'lm'};
+    if(P.t==='wk'){const k=P.k||1;for(let j=WB+7*k;j>=WB+7*k-6;j--){const x=DHj(j);if(x)cur.push(x)}for(let j=WB+7*(k+1);j>=WB+7*k+1;j--){const x=DHj(j);if(x)prv.push(x)}}
+    else{const m1=new Date(T.d.getFullYear(),T.d.getMonth()-1,1),m2=new Date(T.d.getFullYear(),T.d.getMonth()-2,1),same=(x,m)=>x.d.getMonth()===m.getMonth()&&x.d.getFullYear()===m.getFullYear();DH.forEach(x=>{if(same(x,m1))cur.push(x);else if(same(x,m2))prv.push(x)})}
+    if(!cur.length)cur.push(T);return {cur,prv}}
   if(per==='day'){cur.push(T);prv.push(cut(DHj(7),h))}
   else if(per==='week'){for(let j=WB;j>=1;j--)cur.push(DHj(j));cur.push(T);for(let j=WB+7;j>=8;j--)prv.push(DHj(j));prv.push(cut(DHj(7),h))}
   else{const dm=T.d.getDate();for(let j=dm-1;j>=1;j--)cur.push(DHj(j));cur.push(T);const pm=new Date(T.d);pm.setDate(0);DH.forEach(x=>{if(x.d.getMonth()===pm.getMonth()&&x.d.getFullYear()===pm.getFullYear()){if(x.d.getDate()<dm)prv.push(x);else if(x.d.getDate()===dm)prv.push(cut(x,h))}})}
   return {cur,prv}}
+// الفترات السابقة بلوحة الإدارة: الشهر اللي طاف، وكل أسبوع (من الجمعة للخميس) من يوم بدينا نستخدم الأداة
+function pastWeeks(){const L=[];for(let k=1;k<=9;k++){const a=DHj(WB+7*k),b=DHj(WB+7*k-6);if(!a||!b)break;if(dKey(b.d)<TOOL_START)break;L.push({k,a:a.d,b:b.d})}return L}
+const rngTxt=(a,b)=>a.getMonth()===b.getMonth()?'من '+a.getDate()+' إلى '+b.getDate()+' '+MON(b):'من '+a.getDate()+' '+MON(a)+' إلى '+b.getDate()+' '+MON(b);
+function pastLbl(){const P=S.pst||{t:'lm'};if(P.t==='wk'){const w=pastWeeks().find(x=>x.k===(P.k||1));return w?'أسبوع '+rngTxt(w.a,w.b):'الأسبوع اللي طاف'}const T=new Date();return 'شهر '+MON(new Date(T.getFullYear(),T.getMonth()-1,1))}
+const perTxt=p=>S.per==='past'?pastLbl():p==='day'?'اليوم':p==='week'?'هالأسبوع':'هالشهر';
+const cmpTxt=p=>{if(S.per!=='past')return CMP[p];const P=S.pst||{t:'lm'};if(P.t==='wk')return 'عن الأسبوع اللي قبله';const T=new Date();return 'عن شهر '+MON(new Date(T.getFullYear(),T.getMonth()-2,1))};
+function renderPast(){const box=$('dPast');if(!box)return;const on=S.per==='past'&&(S.sec||'sum')!=='more';box.hidden=!on;if(!on)return;const P=S.pst||{t:'lm'},T=new Date(),lm=new Date(T.getFullYear(),T.getMonth()-1,1);
+  $('dPastC').innerHTML=`<button type="button" class="dpm" data-pst="lm" aria-pressed="${P.t!=='wk'}">الشهر اللي طاف · ${MON(lm)}</button>`+pastWeeks().map(w=>`<button type="button" data-pst="wk" data-pk="${w.k}" aria-pressed="${P.t==='wk'&&(P.k||1)===w.k}">${w.k===1?'الأسبوع اللي طاف · ':''}${rngTxt(w.a,w.b)}</button>`).join('');
+  const pe=period('past').prv.every(d=>!d.c.length);
+  $('dPastN').innerHTML=`تشوف الحين: <b>${pastLbl()}</b>. `+(pe?'الفترة اللي قبلها ما فيها أرقام بالأداة (بدينا نستخدمها 15 ديسمبر)، فالزيادة والنقص هالمرة مو دقيقة':`والأرقام الملونة (زيادة أو نقص) مقارنة ${cmpTxt('month').replace(/^عن /,'ب')}`)}
 function agg(days){const E={},TM={s3:0,s6:0,m3:0,m6:0,m12:0,vvip:0};let p=0,n=0;const daily=[];
   EM.forEach(e=>E[e.id]={p:0,sp:0,n:0,shN:0,with:{},mix:{s3:0,s6:0,m3:0,m6:0,m12:0,vvip:0},hrs:0,tk:0,tkN:0,full:0,ok:0,daily:[]});
   days.forEach(d=>{const dp={};let dt=0;EM.forEach(e=>dp[e.id]=0);
@@ -2000,9 +2018,9 @@ function chartCols(el,leg,per,cur){const w=Math.max(280,el.clientWidth||600),nar
     if(t)s+=`<text x="${xC(i).toFixed(1)}" y="${H-8}" font-size="11.5" fill="${td?'#EEF0F3':fut?'#5C6573':'#9AA3AF'}" font-weight="${td?800:400}" text-anchor="middle">${t}</text>`}
   el.innerHTML=s+'</svg>';el.onpointermove=null;el.onpointerleave=null;el.onpointerdown=null;
   leg.innerHTML=EM.map(e=>`<span><i style="background:${e.c}"></i>${e.name}</span>`).join('')+(anyNone?`<span><i style="background:${NE.c}"></i>${NE.name}</span>`:'')+(nar?REFLEG.replace('أهداف الفريق','أهداف الفريق: '+GT.join(' · ')):REFLEG)+'<span style="flex-basis:100%;font-size:11.5px;opacity:.8">الاشتراك اللي ساهم فيه أكثر من موظف ينقسم بينهم بالتساوي، عشان طول العمود يطلع نقاط الفريق الصحيحة</span>'}
-function renderKPIs(per,C,P,cur,prv){const cmp=CMP[per],N=cur.length,T=cur[N-1].c;
+function renderKPIs(per,C,P,cur,prv){const cmp=cmpTxt(per),N=cur.length,T=cur[N-1].c;
   const sTeam=per==='day'?hourly(T):C.daily,sN=per==='day'?(()=>{const o=[],now=Math.min(24,nowH());for(let H=9;H<now;H++)o.push(T.filter(x=>x.h<=H).length);o.push(T.length);return o})():cur.map(d=>d.c.length);
-  const per_=per==='day'?'اليوم':per==='week'?'هالأسبوع':'هالشهر';
+  const per_=perTxt(per);
   let k1=`<span class="dkl">نقاط الفريق ${per_}</span><div class="dkv"><b>${C.p}</b><small>${per==='day'?'من التارقت '+GT[1]:'معدل '+(C.p/N).toFixed(1)+' باليوم'}</small></div>`;
   if(per==='day'){const f=v=>(Math.min(1,v/GT[2])*100).toFixed(1);k1+=`<div class="dmtr" role="img" aria-label="${C.p} من ${GT[2]}"><i style="width:${f(C.p)}%"></i><s style="right:${f(GT[0])}%"></s><s style="right:${f(GT[1])}%"></s></div><div class="dmtl"><span style="right:${f(GT[0])}%">${GT[0]}</span><span style="right:${f(GT[1])}%">${GT[1]}</span><span style="right:96%">${GT[2]}</span></div>`}
   if(LIVE&&S.teamFile!=null){const offD=cur.map(d=>d.today?S.teamFile:((S.teamDays||{})[dKey(d.d)]||0)),off=offD.reduce((a,b)=>a+b,0),pre=dKey(cur[0].d)<TOOL_START,f=v=>(Math.min(1,v/GT[2])*100).toFixed(1);
@@ -2018,7 +2036,7 @@ function renderKPIs(per,C,P,cur,prv){const cmp=CMP[per],N=cur.length,T=cur[N-1].
     $('k3').innerHTML=`<span class="dkl">سرعة التواصل مع أسماء سامر</span><div class="dkv"><b${k?` style="color:${ST[k][1]}"`:''}>${a!=null?a:'—'}</b><small>${sub}</small></div><div class="dkd">${chip}${cmp}</div><div class="dkd">من وصول الإيميل لين أول ضغطة «تواصلت». الممتاز 15 دقيقة أو أقل</div>`}
   if(per==='day'){const end=nowH()>=24,pj=projOf(C.p),k=pj>=GT[1]?'good':pj>=GT[0]?'serious':'critical',msg=pj>=GT[2]?'فوق المثالي':pj>=GT[1]?'فوق التارقت':pj>=GT[0]?'أقل من التارقت بـ'+pw(GT[1]-pj):'تحت الحد الأدنى';
     $('k4').innerHTML=`<span class="dkl">المتوقع لنهاية اليوم</span><div class="dkv"><b>${pj}</b><small>تقريبًا</small></div><div class="dkd"><span class="dcp" style="background:${ST[k][0]}22;color:${ST[k][1]}">${ic(ST[k][3],12,2.2)}${msg}</span></div><div class="dkd">${end?'اليوم خلص':'إذا كمّل اليوم مثل آخر 4 أسابيع'}</div>`}
-  else{const tg=C.daily.filter(v=>v>=GT[1]).length,id=C.daily.filter(v=>v>=GT[2]).length,fut=per==='week'?7-N:0;
+  else{const tg=C.daily.filter(v=>v>=GT[1]).length,id=C.daily.filter(v=>v>=GT[2]).length,fut=per==='week'&&S.per!=='past'?7-N:0;
     $('k4').innerHTML=`<span class="dkl">أيام وصلنا فيها التارقت</span><div class="dkv"><b>${tg}</b><small>من ${nDays(N)}${id?' · المثالي '+nDays(id):''}</small></div><div style="display:flex;gap:4px;flex-wrap:wrap;margin-top:2px">${C.daily.map((v,i)=>`<i data-tip="${tipAttr(dLong(cur[i].d),[['','الفريق',pw(v)]])}" style="width:13px;height:13px;border-radius:4px;background:${v>=GT[2]?'#E2C27E':v>=GT[1]?'#53C556':'#2E3440'}"></i>`).join('')}${'<i style="width:13px;height:13px;border-radius:4px;border:1px dashed #3A414D;box-sizing:border-box"></i>'.repeat(fut)}</div><div class="dleg" style="font-size:11px"><span><i class="dot" style="background:#53C556"></i>التارقت</span><span><i class="dot" style="background:#E2C27E"></i>المثالي</span><span><i class="dot" style="background:#2E3440"></i>أقل</span></div>`}}
 // حصة كل موظف من نقاط الفريق: الاشتراك المشترك ينقسم بالتساوي بين اللي اشتغلوا عليه، عشان المجموع يطلع 100%
 const pws=n=>{n=Math.round(n*10)/10;return n%1?String(n)+' نقطة':pw(n)};
@@ -2029,7 +2047,7 @@ function renderShare(C){const tot=C.p,sc=EM.map(e=>({e,p:C.E[e.id].sp,o:C.E[e.id
   const anySh=sc.some(x=>x.o.shN);
   $('dShareL').innerHTML=sc.map((x,i)=>`<div class="dsr" data-pf="${x.e.id}"><i style="background:${x.e.c}"></i><b>${x.e.name}${rkTag(x.e.id)}${rareB(x.e.id)}${withTxt(x.o)}</b><strong>${pw(x.o.p)}</strong><small>${pc[i]}%</small></div>`).join('')+(anySh?'<p class="dshn">النقاط جنب كل اسم كاملة. والنسبة تحسب الاشتراك اللي ساهم فيه أكثر من موظف مرة وحدة وتقسمه بينهم بالتساوي، عشان مجموع النسب يطلع 100%.</p>':'')}
 function renderEmp(per,C,P,cur){const sc=EM.map(e=>({e,o:C.E[e.id],q:P.E[e.id]})).sort((a,b)=>b.o.p-a.o.p),hr=nowH(),N=cur.length,GPv=GP();
-  $('dEmpS').textContent='اضغط على أي موظف تشوف ملفه · التغيير '+CMP[per];$('dSpkH').textContent=per==='day'?'نقاطه ساعة بساعة':'نقاطه كل يوم';
+  $('dEmpS').textContent='اضغط على أي موظف تشوف ملفه · التغيير '+cmpTxt(per);$('dSpkH').textContent=per==='day'?'نقاطه ساعة بساعة':'نقاطه كل يوم';
   $('dEmp').innerHTML=sc.map((x,i)=>{const e=x.e,o=x.o,on=hr>=e.h[0]&&hr<e.h[1],ppc=o.n?(o.p/o.n).toFixed(1):'—',pph=o.hrs>=.25?(o.p/o.hrs).toFixed(1):'—';
     const tkTxt=per==='day'?o.tk+' من '+TK.length:Math.round(o.tk/Math.max(1,o.tkN)*100)+'%',tkW=per==='day'?(hr>=e.h[1]&&o.tk<TK.length):o.tk/Math.max(1,o.tkN)<.8;
     let g;if(per==='day'){const p=o.p;g=p>=GPv[2]?['dok','حقق المثالي']:p>=GPv[1]?['dok','وصل التارقت']:p>=GPv[0]?['dok','حقق الحد الأدنى']:['','باقي '+pw(GPv[0]-p)+' للحد الأدنى']}else g=[o.ok>=Math.ceil(N*.6)?'dok':'','الحد الأدنى '+o.ok+' من '+nDays(N)];
@@ -2076,7 +2094,7 @@ function renderDTasks(per,C,cur){const hr=nowH(),m=S.sam;
     $('dTk').innerHTML=EM.map(e=>{const o=C.E[e.id],pc=Math.round(o.tk/Math.max(1,o.tkN)*100);
       return `<div class="dtr" data-pf="${e.id}"><div class="dth">${avx(e,true)}<b>${e.name}${rkTag(e.id)}${rareB(e.id)}<small>خلّص كل مهامه ${o.full} من ${nDays(cur.length)}</small></b><span class="dtc${pc>=90?' dok':''}">${pc}%</span></div><div class="dtb"><i style="width:${pc}%;background:${e.c}"></i></div>${obLine(e.id,cur)}</div>`}).join('')}}
 function renderLog(per,cur){const L=[];cur.forEach(d=>d.c.forEach(x=>L.push({...x,d:d.d})));L.sort((a,b)=>b.d-a.d||b.h-a.h);
-  const per_=per==='day'?'اليوم':per==='week'?'هالأسبوع':'هالشهر',show=S.logAll?L:L.slice(0,8);
+  const per_=perTxt(per),show=S.logAll?L:L.slice(0,8);
   $('dLogS').textContent=per_+' · '+cntC(L.length)+(L.length?' · اضغط على أي اشتراك تشوف ملف الموظف':'');
   $('dLog').innerHTML=show.length?show.map(x=>{const e=EM.find(y=>y.id===x.emp)||NONE_E,p=pkg(x.pkg);return `<div${x.emp==='_none'?'':` data-pf="${x.emp}"`}><time>${hh(x.h)}${per!=='day'?`<small style="display:block">${dShort(x.d)}</small>`:''}</time><span class="dwho">${x.emp==='_none'?avNone():avx(e,true)}<span><b>${x.emp==='_none'?'اشتراك مباشر (بدون موظف)':short(e)}${x.emp==='_none'||!e?'':rkTag(e.id)}</b><small>${esc(x.client||'')}${x.co&&x.co.length?' · '+esc(coTxt(x).trim()):''}${x.dup?' · <span style="color:#FBC04A;font-weight:800">مكرر</span>':''}</small></span></span><span class="dpk">${x.pkg[0]==='s'?`<span style="color:${PKT[pkK(x.pkg)]};display:inline-flex">${ic(CAP,14,1.8)}</span>`:`<i style="background:${PKC[pkK(x.pkg)]}"></i>`}${p.name}</span><strong dir="ltr">+${p.pts}</strong></div>`}).join(''):'<span style="grid-column:1/-1;color:var(--ds)">ما في اشتراكات للحين</span>';
   const b=$('dLogMore');b.hidden=L.length<=8;b.textContent=S.logAll?'اعرض أقل':'اعرض الكل ('+L.length+')'}
@@ -2088,14 +2106,14 @@ function showTip(o,x,y){const t=$('dtip');if(!t)return;t.textContent='';const h=
   (o.r||[]).forEach(([c,l,v])=>{const r=document.createElement('div');r.className='tr';const i=document.createElement('i');i.style.background=c||'transparent';const s=document.createElement('span');s.textContent=l;const b=document.createElement('b');b.textContent=v;r.append(i,s,b);t.appendChild(r)});
   t.hidden=false;const W=t.offsetWidth,H=t.offsetHeight;let L=x-W/2,T=y-H-14;if(T<8)T=y+18;L=Math.max(8,Math.min(innerWidth-W-8,L));t.style.left=L+'px';t.style.top=T+'px'}
 function hideTip(){const t=$('dtip');if(t)t.hidden=true}
-function renderViewer(){RAREC.t=0;rareHide();{const sec=S.sec||'sum';document.querySelectorAll('#v-view [data-s]').forEach(el=>el.hidden=el.dataset.s!==sec);document.querySelectorAll('[data-sec]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.sec===sec)));$('dPer').hidden=sec==='more'}const per=S.per||'day',{cur,prv}=period(per),C=agg(cur),P=agg(prv);hideTip();
+function renderViewer(){RAREC.t=0;rareHide();{const sec=S.sec||'sum';document.querySelectorAll('#v-view [data-s]').forEach(el=>el.hidden=el.dataset.s!==sec);document.querySelectorAll('[data-sec]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.sec===sec)));$('dPer').hidden=sec==='more'}const per0=S.per||'day',per=per0==='past'?((S.pst||{}).t==='wk'?'week':'month'):per0,{cur,prv}=period(per0),C=agg(cur),P=agg(prv);hideTip();renderPast();
   $('dDate').textContent=dLong(new Date());$('dUpd').textContent=hm(Date.now());
-  document.querySelectorAll('[data-per]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.per===per)));
+  document.querySelectorAll('[data-per]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.per===per0)));
   document.querySelectorAll('[data-tv]').forEach(b=>b.setAttribute('aria-pressed',String(!!S.tv[b.dataset.tv])));
   const A=dAlerts();$('dAlN').textContent=A.length;
   $('dAl').innerHTML=(A.length?A:[['good','كل شي ماشي صح','ما في شي يحتاج تدخلك الحين']]).map(([k,t,s])=>`<div class="dalr"><span class="dai" style="background:${ST[k][0]}26;color:${ST[k][1]}">${ic(ST[k][3],16,2)}</span><div><b>${esc(t)}<em style="background:${ST[k][0]}26;color:${ST[k][1]}">${ST[k][2]}</em></b><small>${esc(s)}</small></div></div>`).join('');
   renderKPIs(per,C,P,cur,prv);
-  $('dMainT').textContent=per==='day'?'نقاط الفريق اليوم ساعة بساعة':'نقاط الفريق كل يوم';
+  $('dMainT').textContent=per==='day'?'نقاط الفريق اليوم ساعة بساعة':'نقاط الفريق كل يوم'+(per0==='past'?' · '+pastLbl():'');
   $('dMainS').textContent=per==='day'?'مقارنة مع نفس اليوم الأسبوع اللي طاف':'كل لون موظف، والخطوط المتقطعة أهداف الفريق';
   const el=$('dMain'),lg=$('dMainL');
   if(S.tv.main){el.onpointermove=null;el.onpointerleave=null;el.onpointerdown=null;lg.innerHTML='';
@@ -2103,12 +2121,12 @@ function renderViewer(){RAREC.t=0;rareHide();{const sec=S.sec||'sum';document.qu
     else{const nn=cur.some(d=>dnone(d)>0);el.innerHTML=tbl(['اليوم'].concat(EM.map(e=>short(e)),nn?['بدون موظف']:[],['الفريق']),cur.map(d=>[d.today?'اليوم':dShort(d.d)].concat(EM.map(e=>r1(dsp(d,e.id))),nn?[dnone(d)]:[],[dpts(d)])))}}
   else if(per==='day')chartDay(el,lg);else chartCols(el,lg,per,cur);
   renderShare(C);renderEmp(per,C,P,cur);renderMix(C);renderHeat(per,cur);renderHes(per,cur);try{renderVRdy(per,cur)}catch(e){};renderDCh();renderDTasks(per,C,cur);renderSamC();renderNQ();renderOut(cur);renderLog(per,cur);renderLeads(cur);renderFriday();renderRec()}
-function renderOut(cur){const from=dKey(cur[0].d),td=dKey(Date.now()),R0=S.outRows.filter(r=>r.d>=from),subs=id=>(S.allCloses||[]).filter(c=>dKey(c.t)>=from&&dKey(c.t)!==td&&(!id||c.emp===id)&&isOutX(c.d&&c.d.extra)).length+S.entries.filter(x=>(!id||x.emp===id)&&isOutX(x.d&&x.d.extra)).length,
+function renderOut(cur){const from=dKey(cur[0].d),to=dKey(cur[cur.length-1].d),td=dKey(Date.now()),R0=S.outRows.filter(r=>r.d>=from&&r.d<=to),subs=id=>(S.allCloses||[]).filter(c=>dKey(c.t)>=from&&dKey(c.t)<=to&&dKey(c.t)!==td&&(!id||c.emp===id)&&isOutX(c.d&&c.d.extra)).length+(to>=td?S.entries.filter(x=>(!id||x.emp===id)&&isOutX(x.d&&x.d.extra)).length:0),
   row=id=>{const n=R0.filter(r=>!id||r.e===id).reduce((a,r)=>a+r.n,0),s=subs(id);return [fmt(n),s,n?(s/n*100).toFixed(1)+'%':'—']};
   $('dOut').innerHTML=tbl(['','تواصل','اشتراكات','نسبة التحويل'],EM.map(e=>[e.name].concat(row(e.id))).concat([['الفريق'].concat(row(null))]));
   $('dOutI').textContent='الموظف يكتب عدد اللي تواصل معهم بنفسه من صفحة المهام، وكل شخص بنص نقطة خبرة. والاشتراك من الأوت باوند ياخذ +'+OUT_SUBX+' خبرة زيادة. نسبة التحويل: كم اشتراك من كل 100 تواصل'}
 function subAfter(l){const n=normNum(l.client);return (S.allCloses||[]).concat(S.entries).some(c=>normNum(c.client)===n&&c.t>=l.t)||(!LIVE&&DH.some(d=>d.c.some(c=>normNum(c.client)===n)))}
-function renderLeads(cur){const from=dKey(cur[0].d),L=S.leads.filter(x=>dKey(x.t)>=from),row=a=>{const d=a.filter(x=>x.kind==='dep'),f=a.filter(x=>x.kind==='fu'),cv=a.filter(subAfter).length;return [d.length,f.length,a.length?cv+' من '+a.length:'—']};
+function renderLeads(cur){const from=dKey(cur[0].d),to=dKey(cur[cur.length-1].d),L=S.leads.filter(x=>dKey(x.t)>=from&&dKey(x.t)<=to),row=a=>{const d=a.filter(x=>x.kind==='dep'),f=a.filter(x=>x.kind==='fu'),cv=a.filter(subAfter).length;return [d.length,f.length,a.length?cv+' من '+a.length:'—']};
   $('dLead').innerHTML=tbl(['','عربون','تاريخ متابعة','اشتركوا'],EM.map(e=>[e.name].concat(row(L.filter(x=>x.emp===e.id)))).concat([['الفريق'].concat(row(L))]));
   $('dLeadI').textContent=L.length?'كل عربون +'+LXP.dep+' خبرة، وكل تاريخ متابعة +'+LXP.fu+'، مرة وحدة لكل عميل. وأرقام العملاء محفوظة بتبويب «العرابين والمواعيد» بملف سجل الاشتراكات':'ما في عربون ولا تاريخ متابعة بهالفترة'}
 $('v-view').addEventListener('pointermove',ev=>{const el=ev.target.closest('[data-tip]');if(el){showTip(JSON.parse(el.dataset.tip),ev.clientX,ev.clientY);return}if(!ev.target.closest('[data-xh]'))hideTip()});
@@ -2350,6 +2368,9 @@ function renderVRdy(per,cur){const box=$('dRdy');if(!box)return;const ks=new Set
 // ===== «شنو الجديد»: يطلع مرة وحدة بكل جهاز أول ما يفتح الأداة بعد كل تحديث =====
 // كل تحديث جديد: أضفه فوق القائمة (الأحدث أول). f: all للكل · emp للموظفين · adm لصفحة الإدارة
 const WN=[
+  {v:'2027-01-01c',d:'1 يناير',items:[
+    {ic:'target',t:'فترة سابقة',s:'زر «فترة سابقة» جنب اليوم وهالأسبوع وهالشهر: تختار الشهر اللي طاف أو أي أسبوع (من الجمعة للخميس) من يوم بدينا نستخدم الأداة، وكل الصفحة تتغير على هالفترة. والزيادة أو النقص تنحسب مقارنة بالفترة اللي قبلها.',f:'adm'}
+  ]},
   {v:'2027-01-01b',d:'1 يناير',items:[
     {ic:'check',t:'نوع الاشتراك: أكثر من خيار',s:'بتسجيل الاشتراك تقدر الحين تختار أكثر من نوع بنفس الوقت، مثلًا «بعد تاريخ متابعة» و«بعد رسالة متابعة مع فيديو» مع بعض. «اشتراك مباشر» يظل لحاله، لو اخترته تنشال الباقية.',f:'emp'}
   ]},
@@ -2643,7 +2664,7 @@ document.addEventListener('click',ev=>{
   if(ev.target.closest('header h1')){S.tap=(S.tapT&&Date.now()-S.tapT<2500)?(S.tap||0)+1:1;S.tapT=Date.now();if(S.tap>=7){S.tap=0;mzSay(MZ.tap)}return}
   const pfe=ev.target.closest('[data-pf]');if(pfe&&!ev.target.closest('button')){openPf(pfe.dataset.pf);return}
   const t=ev.target.closest('button');if(!t)return;
-  if(t.dataset.sec){S.sec=t.dataset.sec;renderViewer();const n=document.querySelector('.dsec');if(n&&n.getBoundingClientRect().top<0)n.scrollIntoView({block:'start'});return}if(t.dataset.per){S.per=t.dataset.per;S.logAll=false;renderViewer();return}if(t.dataset.hesemp){S.hesEmp=t.dataset.hesemp;renderViewer();return}if(t.dataset.chk){S.chd.k=t.dataset.chk;S.chd.v=CHT[t.dataset.chk][2];renderDCh();return}if(t.dataset.chv){S.chd.v=Math.max(1,(parseInt($('dChV').value)||1)+(+t.dataset.chv));$('dChV').value=S.chd.v;renderDCh();return}if(t.dataset.chpub){S.chd.v=Math.max(1,parseInt($('dChV').value)||1);S.chd.r=$('dChR').value.trim();const c={...S.chd,from:Date.now()};confirmBox('تنشر التحدي للفريق؟','«'+chType(c)+': '+chTitle(c)+'»'+(c.r?' والجائزة: '+c.r:'')+'. التحدي بيطلع لكل الموظفين بصفحتهم الرئيسية لين الخميس.','انشره',()=>{CH=c;try{localStorage.setItem(CHK,JSON.stringify(CH))}catch(e){}send('challenge',{ch:c,txt:chType(c)+': '+chTitle(c)});renderViewer()});return}if(t.dataset.chstop){confirmBox('توقف التحدي؟','بيختفي من صفحة كل الموظفين.','أوقفه',()=>{CH=null;try{localStorage.removeItem(CHK)}catch(e){}send('challenge',{ch:null});renderViewer()});return}if(t.id==='wnOk'){wnDone();return}if(t.id==='cfOk'){$('cf').hidden=true;const f=S.cfFn;S.cfFn=null;S.cfAltFn=null;if(f)f();return}if(t.id==='cfAlt'){$('cf').hidden=true;const f=S.cfAltFn;S.cfFn=null;S.cfAltFn=null;if(f)f();return}if(t.id==='cfNo'){$('cf').hidden=true;S.cfFn=null;S.cfAltFn=null;return}if(t.dataset.tv){S.tv[t.dataset.tv]=!S.tv[t.dataset.tv];renderViewer();return}if(t.id==='dLogMore'){S.logAll=!S.logAll;renderViewer();return}if(t.dataset.rdyall){S.rdyAll=!S.rdyAll;renderViewer();return}
+  if(t.dataset.sec){S.sec=t.dataset.sec;renderViewer();const n=document.querySelector('.dsec');if(n&&n.getBoundingClientRect().top<0)n.scrollIntoView({block:'start'});return}if(t.dataset.per){S.per=t.dataset.per;S.logAll=false;renderViewer();return}if(t.dataset.pst){S.pst=t.dataset.pst==='wk'?{t:'wk',k:+t.dataset.pk||1}:{t:'lm'};S.per='past';S.logAll=false;renderViewer();return}if(t.dataset.hesemp){S.hesEmp=t.dataset.hesemp;renderViewer();return}if(t.dataset.chk){S.chd.k=t.dataset.chk;S.chd.v=CHT[t.dataset.chk][2];renderDCh();return}if(t.dataset.chv){S.chd.v=Math.max(1,(parseInt($('dChV').value)||1)+(+t.dataset.chv));$('dChV').value=S.chd.v;renderDCh();return}if(t.dataset.chpub){S.chd.v=Math.max(1,parseInt($('dChV').value)||1);S.chd.r=$('dChR').value.trim();const c={...S.chd,from:Date.now()};confirmBox('تنشر التحدي للفريق؟','«'+chType(c)+': '+chTitle(c)+'»'+(c.r?' والجائزة: '+c.r:'')+'. التحدي بيطلع لكل الموظفين بصفحتهم الرئيسية لين الخميس.','انشره',()=>{CH=c;try{localStorage.setItem(CHK,JSON.stringify(CH))}catch(e){}send('challenge',{ch:c,txt:chType(c)+': '+chTitle(c)});renderViewer()});return}if(t.dataset.chstop){confirmBox('توقف التحدي؟','بيختفي من صفحة كل الموظفين.','أوقفه',()=>{CH=null;try{localStorage.removeItem(CHK)}catch(e){}send('challenge',{ch:null});renderViewer()});return}if(t.id==='wnOk'){wnDone();return}if(t.id==='cfOk'){$('cf').hidden=true;const f=S.cfFn;S.cfFn=null;S.cfAltFn=null;if(f)f();return}if(t.id==='cfAlt'){$('cf').hidden=true;const f=S.cfAltFn;S.cfFn=null;S.cfAltFn=null;if(f)f();return}if(t.id==='cfNo'){$('cf').hidden=true;S.cfFn=null;S.cfAltFn=null;return}if(t.dataset.tv){S.tv[t.dataset.tv]=!S.tv[t.dataset.tv];renderViewer();return}if(t.id==='dLogMore'){S.logAll=!S.logAll;renderViewer();return}if(t.dataset.rdyall){S.rdyAll=!S.rdyAll;renderViewer();return}
   if(t.id==='goView'){askAdmin()}
   else if(t.id==='pwCancel')$('pw').hidden=true;
   else if(t.dataset.task){toggleTask(t.dataset.task,t);setTimeout(()=>achCheck(true),2600)}
