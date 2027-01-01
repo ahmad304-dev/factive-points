@@ -936,7 +936,7 @@ a.tl3{text-decoration:none;-webkit-tap-highlight-color:transparent}.tl3:active{t
 <div style="display:flex;justify-content:space-between;align-items:center"><strong id="detT" style="font-size:20px">تفاصيل الاشتراك</strong><button type="button" class="btn2" id="detClose" aria-label="إغلاق" style="width:44px;padding:0;display:flex;align-items:center;justify-content:center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
 <div id="detPkg" class="rc"></div>
 <div class="q" data-qq="platform"><div class="qh"><span class="qn">1</span><b>المنصة</b></div><div class="plat" data-q="platform"></div></div>
-<div class="q" data-qq="type"><div class="qh"><span class="qn">2</span><b>نوع الاشتراك</b></div><div class="tgrid" data-q="type"></div></div>
+<div class="q" data-qq="type"><div class="qh"><span class="qn">2</span><b>نوع الاشتراك <small>(تقدر تختار أكثر من وحدة)</small></b></div><div class="tgrid" data-q="type"></div></div>
 <div class="q" data-qq="hes"><div class="qh"><span class="qn">3</span><b>التردد</b></div><div class="tgrid" data-q="hes"></div><input id="dHesOther" hidden autocomplete="off" placeholder="اكتب التردد"></div>
 <div class="q opt" data-qq="co"><div class="qh"><span class="qn">4</span><b>ساهم معاك أحد بالاشتراك؟ <small>(اختياري، كل واحد تختاره تنحسب له نقاط الاشتراك كاملة)</small></b></div><div class="tgrid cop" id="dCo"></div></div>
 <div class="q opt" data-qq="extra"><div class="qh"><span class="qn">5</span><b>إضافات <small>(اختياري)</small></b></div><div class="tgrid" data-q="extra"></div></div>
@@ -1215,6 +1215,8 @@ const AIC2={sun:'<path d="M4 18h16M7 15a5 5 0 0 1 10 0"/><path d="M12 5v3M5.6 8.
 const AIC={up:'<path d="M4 19h16"/><path d="M5 15l4-4 3 3 6-7"/><path d="M14 7h4v4"/>',grid:'<rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/>',cal:'<rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="M9 15l2 2 4-4"/>',tag:'<path d="M3 12V4h8l9.5 9.5-8 8z"/><circle cx="7.5" cy="8.5" r="1.5"/>',coin:'<circle cx="12" cy="12" r="8.5"/><path d="M14.5 9.2c-.6-.8-1.5-1.2-2.6-1.2-1.6 0-2.6.8-2.6 2s1.1 1.7 2.7 2c1.7.3 2.8.9 2.8 2.2 0 1.2-1.1 2-2.8 2-1.2 0-2.2-.5-2.8-1.3M12 6.5V8M12 16v1.5"/>',shield:'<path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/>',mail:'<rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="M3.5 6.5 12 13l8.5-6.5"/>',q:'<circle cx="12" cy="12" r="8.5"/><path d="M9.6 9.3a2.5 2.5 0 0 1 4.8.9c0 1.7-2.4 2.1-2.4 3.6"/><circle cx="12" cy="16.9" r=".6" fill="currentColor"/>'};
 // إحصائيات الإنجازات من كل الاشتراكات (السابقة + اليوم)
 let XSC={sig:'',m:{}};
+// نوع الاشتراك ممكن يكون أكثر من خيار، ينحفظ مفصول بفاصلة «، »
+const TSEP='، ',tyL=t=>String(t||'').split(/\s*[،,]\s*/).filter(Boolean),tyHas=(t,o)=>tyL(t).includes(o);
 function histCl(){const td=dKey(Date.now());if(LIVE)return (S.allCloses||[]).filter(e=>dKey(e.t)!==td).map(e=>({emp:e.emp,co:e.co||[],pkg:e.pkg,t:e.t,hes:e.d.hes,type:e.d.type}));
   return DH.flatMap(d=>d.c.map(c=>({emp:c.emp,co:c.co||[],pkg:c.pkg,t:d.d.getTime()+c.h*36e5,hes:c.hes,type:c.type})))}
 function xst(id){const sig=S.entries.length+'|'+(S.allCloses?S.allCloses.length:0)+'|'+S.entries.reduce((a,e)=>a+(e.co?e.co.length:0)+(e.d&&e.d.hes?e.d.hes.length:0),0)+'|'+EM.length;
@@ -1222,7 +1224,7 @@ function xst(id){const sig=S.entries.length+'|'+(S.allCloses?S.allCloses.length:
     // أيام كسر الرقم القياسي لنقاط الفريق (بعد 7 أيام سجل على الأقل)
     const tp={};all.forEach(c=>{const k=dKey(c.t);tp[k]=(tp[k]||0)+((pkg(c.pkg)||{}).pts||0)});const recD=new Set();let mx=-1,nd=0;Object.keys(tp).sort().forEach(k=>{if(nd>=7&&tp[k]>mx)recD.add(k);mx=Math.max(mx,tp[k]);nd++});
     const dnum=k=>Math.round(new Date(k+'T12:00:00').getTime()/864e5);
-    EM.forEach(em=>{const o={bd:0,hp:0,fu:0,dep:0,co:0,wk:0,bp:0,hr:0,am:0,sd:0,dr:0,vd:0,pf:0,rec:0},days={},dpts={},ams={},ts=[],rd=new Set();all.forEach(c=>{if(!has(c,em.id))return;const k=dKey(c.t);days[k]=(days[k]||0)+1;dpts[k]=(dpts[k]||0)+((pkg(c.pkg)||{}).pts||0);if(new Date(c.t).getHours()<12)ams[k]=(ams[k]||0)+1;ts.push(c.t);if(recD.has(k))rd.add(k);if(c.hes==='السعر')o.hp++;if(/^بعد (رسالة|تاريخ) متابعة/.test(c.type||''))o.fu++;if(c.type==='بعد عربون')o.dep++;if(c.type==='اشتراك مباشر')o.dr++;if(c.type==='بعد رسالة متابعة مع فيديو')o.vd++;if(c.type==='بعد متابعة مشكلة في الدفع')o.pf++;if(c.co&&c.co.length)o.co++;if(XMat(c.t)===2)o.wk++});
+    EM.forEach(em=>{const o={bd:0,hp:0,fu:0,dep:0,co:0,wk:0,bp:0,hr:0,am:0,sd:0,dr:0,vd:0,pf:0,rec:0},days={},dpts={},ams={},ts=[],rd=new Set();all.forEach(c=>{if(!has(c,em.id))return;const k=dKey(c.t);days[k]=(days[k]||0)+1;dpts[k]=(dpts[k]||0)+((pkg(c.pkg)||{}).pts||0);if(new Date(c.t).getHours()<12)ams[k]=(ams[k]||0)+1;ts.push(c.t);if(recD.has(k))rd.add(k);if(c.hes==='السعر')o.hp++;if(tyL(c.type).some(x=>/^بعد (رسالة|تاريخ) متابعة/.test(x)))o.fu++;if(tyHas(c.type,'بعد عربون'))o.dep++;if(tyHas(c.type,'اشتراك مباشر'))o.dr++;if(tyHas(c.type,'بعد رسالة متابعة مع فيديو'))o.vd++;if(tyHas(c.type,'بعد متابعة مشكلة في الدفع'))o.pf++;if(c.co&&c.co.length)o.co++;if(XMat(c.t)===2)o.wk++});
       o.bd=Math.max(0,...Object.values(days));o.bp=Math.max(0,...Object.values(dpts));o.am=Math.max(0,...Object.values(ams));o.rec=rd.size;
       ts.sort((a,b)=>a-b);for(let i=0,j=0;i<ts.length;i++){while(ts[i]-ts[j]>36e5)j++;o.hr=Math.max(o.hr,i-j+1)}
       const dn=Object.keys(days).map(dnum).sort((a,b)=>a-b);let run=0,prev=null;dn.forEach(n=>{run=prev!=null&&n===prev+1?run+1:1;prev=n;o.sd=Math.max(o.sd,run)});
@@ -1261,13 +1263,13 @@ function ttlStats(){const sig=S.entries.length+'|'+(S.allCloses?S.allCloses.leng
   const add=(id,k,t)=>{const o=m[id]&&m[id][k];if(o){o.n++;o.t=t}};
   allCl().forEach(c=>{const id=c.emp;if(m[id]){const kk=dKey(c.t),dn=days[id+kk]=(days[id+kk]||0)+1;if(dn>m[id].bd.n){m[id].bd.n=dn;m[id].bd.t=c.t}
       const dg=String(c.client||'').replace(/\D/g,'');if(dg.length>8&&!dg.startsWith('965'))add(id,'gulf',c.t);
-      if(c.pkg==='m6')add(id,'gold',c.t);if(c.type==='بعد تاريخ متابعة')add(id,'appt',c.t);if(new Date(c.t).getHours()<6)add(id,'night',c.t);
+      if(c.pkg==='m6')add(id,'gold',c.t);if(tyHas(c.type,'بعد تاريخ متابعة'))add(id,'appt',c.t);if(new Date(c.t).getHours()<6)add(id,'night',c.t);
       if(c.hes==='النتائج')add(id,'doubt',c.t);if(c.hes==='السعر')add(id,'price',c.t);if(c.pkg==='m12'||c.pkg==='vip12')add(id,'year',c.t);if((c.ex||[]).some(x=>x==='أوت باوند (لستة البونص)'||x==='من لستة البونص'))add(id,'outb',c.t)}
     (c.co||[]).forEach(x=>{if(x!==id)add(x,'hand',c.t)})});
   EM.forEach(e=>{m[e.id].sam={n:+((S.rp||{})[e.id])||0,t:Infinity}});
   // أرقام الإنجازات: تنحسب لكل اللي في الاشتراك (اللي سجل والمساهمين)
   const A={};EM.forEach(e=>A[e.id]={night:0,year:0,doubt:0,gulf:0,appt:0});
-  allCl().forEach(c=>{const dg=String(c.client||'').replace(/\D/g,''),f={gulf:dg.length>8&&!dg.startsWith('965'),appt:c.type==='بعد تاريخ متابعة',night:new Date(c.t).getHours()<6,doubt:c.hes==='النتائج',year:c.pkg==='m12'||c.pkg==='vip12'};
+  allCl().forEach(c=>{const dg=String(c.client||'').replace(/\D/g,''),f={gulf:dg.length>8&&!dg.startsWith('965'),appt:tyHas(c.type,'بعد تاريخ متابعة'),night:new Date(c.t).getHours()<6,doubt:c.hes==='النتائج',year:c.pkg==='m12'||c.pkg==='vip12'};
     [c.emp].concat(c.co||[]).filter((x,i,a)=>a.indexOf(x)===i).forEach(id=>{if(A[id])Object.keys(f).forEach(k=>{if(f[k])A[id][k]++})})});
   TTC={sig,m,A};return m}
 function ttlA(id,k){return (((ttlStats()[id]||{})[k])||{n:0}).n}
@@ -1623,13 +1625,13 @@ S.hesEmp='all';
 const pctS=(v,n)=>n?Math.round(v/n*100)+'%':'0%';
 function renderHes(per,cur){const f=S.hesEmp,cs=[];cur.forEach(d=>d.c.forEach(x=>{if((f==='all'||has(x,f))&&x.hes)cs.push(x)}));const n=cs.length;
   $('dHesF').innerHTML=[['all','الكل']].concat(EM.map(e=>[e.id,short(e)])).map(([k,l])=>`<button type="button" data-hesemp="${k}" aria-pressed="${f===k}">${l}</button>`).join('');
-  const cnt=(k,opts)=>opts.map(o=>[o,cs.filter(x=>x[k]===o).length]).filter(r=>r[1]).sort((a,b)=>b[1]-a[1]);
+  const cnt=(k,opts)=>opts.map(o=>[o,cs.filter(x=>k==='type'?tyHas(x.type,o):x[k]===o).length]).filter(r=>r[1]).sort((a,b)=>b[1]-a[1]);
   const H=cnt('hes',OPT.hes),T=cnt('type',OPT.type);
   const rows=(L,title)=>`<div class="dhb"><h4>${title}</h4>${L.map(([o,v],i)=>`<div class="dhr"><b>${o}</b><div class="dhb2"><i style="width:${(v/L[0][1]*100).toFixed(1)}%;opacity:${i?.55:1}"></i></div><small><bdi dir="ltr">${pctS(v,n)}</bdi> · ${v}</small></div>`).join('')}</div>`;
   $('dHes').innerHTML=n?rows(H,'التردد اللي صادفه الشباب قبل ما يشترك العميل')+rows(T,'شلون اشترك العميل بالنهاية'):'<div style="color:var(--ds);font-size:13.5px">ما في اشتراكات بهالفترة للحين</div>';
   const top=H.find(([o])=>o!=='ما كان عنده تردد'&&o!=='آخر');let t;
   if(!n)t='جرب «هالأسبوع» أو «هالشهر» عشان تبين الصورة';
-  else if(top){const sub=cs.filter(x=>x.hes===top[0]),tt=OPT.type.map(o=>[o,sub.filter(x=>x.type===o).length]).sort((a,b)=>b[1]-a[1])[0];t=`أكثر تردد صادفه الشباب مع العملاء قبل ما يشتركون: «${top[0]}» (<bdi dir="ltr">${pctS(top[1],n)}</bdi>). وأغلب هالعملاء اشتركوا بطريقة «${tt[0]}».`}
+  else if(top){const sub=cs.filter(x=>x.hes===top[0]),tt=OPT.type.map(o=>[o,sub.filter(x=>tyHas(x.type,o)).length]).sort((a,b)=>b[1]-a[1])[0];t=`أكثر تردد صادفه الشباب مع العملاء قبل ما يشتركون: «${top[0]}» (<bdi dir="ltr">${pctS(top[1],n)}</bdi>). وأغلب هالعملاء اشتركوا بطريقة «${tt[0]}».`}
   else t='أغلب الاشتراكات كانت بدون تردد';
   $('dHesI').innerHTML=ic('<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8v.01"/>',15,2)+'<span>'+t+'</span>'}
 // ===== تحدي الأسبوع =====
@@ -2186,7 +2188,7 @@ function missing(){const m=[];if(!S.d.platform)m.push('المنصة');if(!S.d.ty
 function updMiss(){const m=missing();$('detMiss').textContent=m.length?'باقي: '+m.join('، '):'كل شي جاهز';$('detMiss').style.color='';$('detGo').classList.toggle('on',!m.length)}
 function renderDet(){const p=pkg(S.pick);
   $('detPkg').innerHTML=`<span class="sw c-${p.vip?'vvip':p.id}"></span><div><strong>${p.name}</strong><small><bdi dir="ltr">${esc(S.edit!=null&&S.entries[S.edit]?S.entries[S.edit].client:$('client').value.trim())}</bdi></small></div><span class="plus" dir="ltr">+${p.pts}</span>`;
-  document.querySelectorAll('#det [data-q]').forEach(box=>{const q=box.dataset.q;box.innerHTML=OPT[q].map((o,k)=>{const on=q==='extra'?S.d.extra.includes(o):S.d[q]===o,at=`data-dq="${q}" data-o="${o}" aria-pressed="${on}"`;
+  document.querySelectorAll('#det [data-q]').forEach(box=>{const q=box.dataset.q;box.innerHTML=OPT[q].map((o,k)=>{const on=q==='extra'?S.d.extra.includes(o):q==='type'?tyHas(S.d.type,o):S.d[q]===o,at=`data-dq="${q}" data-o="${o}" aria-pressed="${on}"`;
     if(q==='platform')return `<button type="button" class="pf ${k?'pf-gb':'pf-wa'}" ${at}>${ic(k?I.box:I.chat,20,1.7)}${o}</button>`;
     const IC={type:TI,hes:HI,extra:XI}[q];if(IC)return `<button type="button" class="to" ${at}>${ic(IC[k],18,1.7)}<span>${o}</span></button>`;
     return `<button type="button" ${at}>${o}</button>`}).join('')});
@@ -2348,6 +2350,9 @@ function renderVRdy(per,cur){const box=$('dRdy');if(!box)return;const ks=new Set
 // ===== «شنو الجديد»: يطلع مرة وحدة بكل جهاز أول ما يفتح الأداة بعد كل تحديث =====
 // كل تحديث جديد: أضفه فوق القائمة (الأحدث أول). f: all للكل · emp للموظفين · adm لصفحة الإدارة
 const WN=[
+  {v:'2027-01-01b',d:'1 يناير',items:[
+    {ic:'check',t:'نوع الاشتراك: أكثر من خيار',s:'بتسجيل الاشتراك تقدر الحين تختار أكثر من نوع بنفس الوقت، مثلًا «بعد تاريخ متابعة» و«بعد رسالة متابعة مع فيديو» مع بعض. «اشتراك مباشر» يظل لحاله، لو اخترته تنشال الباقية.',f:'emp'}
+  ]},
   {v:'2027-01-01',d:'1 يناير',items:[
     {ic:'check',t:'روابط الباقات الجديدة',s:'بالأدوات، قسم «الباقات» صار فيه: الأساسية 3 شهور، والمميزة 6 شهور، وVIP، والطلاب. وانشالت باقات عرض رأس السنة (الفضية والذهبية والبلاتينية).',f:'emp'}
   ]},
@@ -2690,7 +2695,7 @@ document.addEventListener('click',ev=>{
     if(!c.value.trim()){$('warn').textContent='اكتب رقم العميل أول';$('warn').hidden=false;c.focus();c.classList.remove('shake');void c.offsetWidth;c.classList.add('shake');return}
     if(!$('det').hidden||S.opening)return;{const dp=findDup(c.value);if(dp&&S.dupOk!==normNum(c.value)){showDup(dp,t.dataset.pk);return}if(!dp)S.dupOf=null}S.pick=t.dataset.pk;renderTiles();buzz(12);S.opening=true;setTimeout(()=>{S.opening=false;openDet()},reduce?0:240)}
   else if(t.dataset.co){const id=t.dataset.co;S.d.co=S.d.co.includes(id)?S.d.co.filter(x=>x!==id):S.d.co.concat([id]);renderDet()}
-  else if(t.dataset.dq){const q=t.dataset.dq,o=t.dataset.o;if(q==='extra'){S.d.extra=S.d.extra.includes(o)?S.d.extra.filter(x=>x!==o):S.d.extra.concat([o])}else S.d[q]=o;renderDet();if(q==='hes'&&o==='آخر')$('dHesOther').focus()}
+  else if(t.dataset.dq){const q=t.dataset.dq,o=t.dataset.o;if(q==='extra'){S.d.extra=S.d.extra.includes(o)?S.d.extra.filter(x=>x!==o):S.d.extra.concat([o])}else if(q==='type'){let L=tyL(S.d.type);L=L.includes(o)?L.filter(x=>x!==o):(o==='اشتراك مباشر'?[o]:L.filter(x=>x!=='اشتراك مباشر').concat([o]));L=OPT.type.filter(x=>L.includes(x)).concat(L.filter(x=>!OPT.type.includes(x)));S.d.type=L.length?L.join(TSEP):null}else S.d[q]=o;renderDet();if(q==='hes'&&o==='آخر')$('dHesOther').focus()}
   else if(t.dataset.edit!==undefined)openEdit(+t.dataset.edit);
   else if(t.dataset.undo!==undefined){const x=S.entries[+t.dataset.undo];if(x){if(x.id)send('undo',{id:x.id});if(x.emp===S.me)addXP(-(pkg(x.pkg).pts*10+(isOutX(x.d&&x.d.extra)?OUT_SUBX:0)),null,true,'undo');(x.co||[]).forEach(id=>{const n=pkg(x.pkg).pts*10*XM();S.xp[id]=Math.max(0,(S.xp[id]||0)-n);S.xpT[id]=Math.max(0,(S.xpT[id]||0)-n)})}S.entries.splice(+t.dataset.undo,1);render()}
   else if(t.id==='detClose')closeDet();
