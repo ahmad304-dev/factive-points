@@ -533,7 +533,8 @@ body.mgrm .avx{background:#2A303B;color:var(--di)}
 .smt{flex:1;display:flex;flex-direction:column;gap:2px;line-height:1.4}.smt b{font-size:15px}.smt small{font-size:13px;color:var(--sub)}
 .sam.wait{opacity:.8}.sam.on{background:linear-gradient(135deg,#F26A1B,#C4521A);border-color:#C4521A;color:#fff;animation:samp 2s ease-in-out infinite}.sam.on .smi{background:#fff;color:var(--acc)}.sam.on .smt small{color:rgba(255,255,255,.9)}
 .smtag{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:800;color:#fff;opacity:.95}.smtag i{width:7px;height:7px;border-radius:50%;background:#fff;animation:lv 1.4s ease-in-out infinite}
-.smgo{height:50px;border:0;border-radius:999px;background:#fff;color:var(--ink);font-size:16px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:10px}.smgo span{font-size:12px;padding:2px 8px;border-radius:999px;background:var(--soft);color:var(--acc)}
+.smgo{height:50px;border:0;border-radius:999px;background:#fff;color:var(--ink);font-size:16px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:10px}.smb2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.smx{min-height:46px;padding:6px 10px;border:1.5px solid #FFD9C2;border-radius:14px;background:linear-gradient(135deg,#C9561B,#A9410F);color:#fff;font:800 14px 'Almarai',system-ui,sans-serif;display:flex;align-items:center;justify-content:center;gap:7px;text-decoration:none;cursor:pointer;text-align:center;line-height:1.3}.smx.ok{background:#fff;color:var(--acc)}.smh{font-size:12.5px;line-height:1.6;color:rgba(255,255,255,.92);margin-top:-4px}
+.smgo span{font-size:12px;padding:2px 8px;border-radius:999px;background:var(--soft);color:var(--acc)}
 .sam.dn .smi{background:var(--acc);color:#fff}
 .smdemo{align-self:flex-start;border:0;background:transparent;padding:0;font-size:11.5px;color:inherit;opacity:.6;text-decoration:underline}
 .tk2{display:flex;align-items:center;gap:12px;width:100%;padding:12px;border-radius:16px;border:1px solid var(--line);background:#fff;text-align:right;transition:background .25s,border-color .25s,transform .15s;animation:rin .45s cubic-bezier(.2,.8,.2,1) both;animation-delay:var(--d)}
@@ -1499,7 +1500,7 @@ function showAllDone(){const me=S.me;$('adEm').innerHTML=`<div style="position:r
 const taskRow=(t,done,i)=>`<button type="button" class="tk2${done?' dn':''}" data-task="${t.id}" style="--d:${(i*.05).toFixed(2)}s"><span class="tki">${ic(t.ic,18,1.8)}</span><span class="tkt"><b>${t.t}</b><small>${done?'خلصتها الساعة '+hm(done):t.s}</small></span><span class="tkx"><bdi dir="ltr">+${t.x*XM()}</bdi></span><span class="tkc">${done?ic(I.check,14,2.8):''}</span></button>`;
 function renderSam(){const c=$('samCard'),m=S.sam,demo=LIVE?'':'<button type="button" class="smdemo" id="samDemo">للتجربة: غيّر حالة البطاقة</button>';
   if(!m.at){c.className='panel sam wait cream';c.innerHTML=`<div class="smr"><span class="smi">${ic(MAIL,20,1.8)}</span><div class="smt"><b>إيميل سامر</b><small>ما وصل للحين اليوم. أول ما يوصل بيطلع لك هني</small></div></div>${demo}`}
-  else if(!m.by){c.className='panel sam on';c.innerHTML=`<div class="smr"><span class="smi">${ic(MAIL,20,1.8)}</span><div class="smt"><span class="smtag"><i></i>وصل إيميل جديد</span><b>وصل إيميل سامر الساعة ${hm(m.at)}</b><small>فيه ${m.n} شخص · تواصل معاهم على طول</small></div></div><button type="button" class="smgo" id="samGo">نعم، تواصلت معاهم<span><bdi dir="ltr">+${SAMX*XM()}</bdi> خبرة</span></button>${demo}`}
+  else if(!m.by){c.className='panel sam on';c.innerHTML=`<div class="smr"><span class="smi">${ic(MAIL,20,1.8)}</span><div class="smt"><span class="smtag"><i></i>وصل إيميل جديد</span><b>وصل إيميل سامر الساعة ${hm(m.at)}</b><small>فيه ${m.n} شخص · تواصل معاهم على طول</small></div></div><div class="smb2"><button type="button" class="smx" id="samCopy">${ic('<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/>',17,2)}<span>انسخ رابط الشيت</span></button><a class="smx" href="https://sam96sd.github.io/WhatsAppSendingTool/" target="_blank" rel="noopener">${ic('<path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.6-5.2A8.5 8.5 0 1 1 21 11.5z"/>',17,2)}<span>افتح مِرسال</span></a></div><small class="smh">الرابط ثابت: إذا مِرسال عندك فيه الرابط، افتحه واضغط «تحديث» بس. وإذا طلبه منك، انسخه والصقه</small><button type="button" class="smgo" id="samGo">نعم، تواصلت معاهم<span><bdi dir="ltr">+${SAMX*XM()}</bdi> خبرة</span></button>${demo}`}
   else{const who=m.by===S.me?'أنت':EM.find(e=>e.id===m.by).name;c.className='panel sam dn cream';c.innerHTML=`<div class="smr"><span class="smi">${ic(I.check,20,2.4)}</span><div class="smt"><b>تم التواصل مع إيميل سامر</b><small>وصل ${hm(m.at)} · تواصل ${who} الساعة ${hm(m.doneAt)}</small></div></div>${demo}`}}
 function taskBadge(){const me=S.me;if(!EM.some(e=>e.id===me)){$('tBadge').textContent='';return}const dn=S.done[me]||{},n=TK.filter(t=>!dn[t.id]).length+(S.sam.at&&!S.sam.by?1:0)+rdyOpen();$('tBadge').textContent=n||''}
 function renderTasks(){const me=S.me,dn=S.done[me]||(S.done[me]={});$('tList').innerHTML=TK.map((t,i)=>taskRow(t,dn[t.id],i)).join('');taskHead(true)}
@@ -2368,6 +2369,9 @@ function renderVRdy(per,cur){const box=$('dRdy');if(!box)return;const ks=new Set
 // ===== «شنو الجديد»: يطلع مرة وحدة بكل جهاز أول ما يفتح الأداة بعد كل تحديث =====
 // كل تحديث جديد: أضفه فوق القائمة (الأحدث أول). f: all للكل · emp للموظفين · adm لصفحة الإدارة
 const WN=[
+  {v:'2027-01-02',d:'2 يناير',items:[
+    {ic:'check',t:'إيميل سامر: زر مِرسال وزر رابط الشيت',s:'بطاقة «وصل إيميل سامر» صار فيها زرين: «افتح مِرسال» يفتحه على طول، و«انسخ رابط الشيت» ينسخ الرابط الثابت. إذا مِرسال عندك فيه الرابط من قبل، افتحه واضغط «تحديث» بس.',f:'emp'}
+  ]},
   {v:'2027-01-01c',d:'1 يناير',items:[
     {ic:'target',t:'فترة سابقة',s:'زر «فترة سابقة» جنب اليوم وهالأسبوع وهالشهر: تختار الشهر اللي طاف أو أي أسبوع (من الجمعة للخميس) من يوم بدينا نستخدم الأداة، وكل الصفحة تتغير على هالفترة. والزيادة أو النقص تنحسب مقارنة بالفترة اللي قبلها.',f:'adm'}
   ]},
@@ -2529,6 +2533,7 @@ function hydrate(r,full){
     if(full){const idx={};DH.forEach((d,i)=>idx[dKey(d.d)]=i);Object.entries(r.tasks).forEach(([k,o])=>{if(k===today||idx[k]==null)return;const d=DH[idx[k]];Object.entries(o).forEach(([emp,t])=>{d.tk[emp]=TK.filter(x=>t[x.id]).length})})}}
   if(r.state){S.state=r.state;CH=r.state.challenge||null;if(CH&&Date.now()>chEnd().getTime()+864e5-1)CH=null}
   if(r.rdy)S.rdyList=r.rdy;
+  if(r.samUrl)S.samUrl=r.samUrl;
   if(r.sam){S.samList=r.sam;const st=S.state||{},h=id=>st['sam|'+id]||(S.samLocal||{})[id];
     const pend=r.sam.filter(m=>!h(m.id)),done=r.sam.filter(m=>h(m.id));
     if(pend.length){S.sam={at:pend[pend.length-1].at,n:pend.reduce((a,m)=>a+(m.n||0),0)||pend.length,by:null,doneAt:null,ids:pend.map(m=>m.id)}}
@@ -2674,6 +2679,7 @@ document.addEventListener('click',ev=>{
   else if(t.dataset.rdyw){rdySet(t.dataset.rdyw,'wait');mToast('تمام، اختفى من «مهامي». إذا رجع حاول يدفع يرجع لك على طول');buzz(10)}
   else if(t.dataset.rdyot){const on=!rdyoOn(S.me);try{localStorage.setItem(RDYOK(S.me),on?'1':'0')}catch(e){}renderRdy();mToast(on?'رجعت أزرار النتيجة':'خفيت أزرار النتيجة. ترجعها من نفس المفتاح متى ما تبي');buzz(10)}
   else if(t.dataset.rdyx){const k=t.dataset.rdyx,it=(S.rdyList||[]).find(x=>x.k===k);confirmBox('ما تقدر تكمل معاه الحين؟','العميل '+(it?it.n:'')+' بيرجع مفتوح لباقي الموظفين، ويوصلهم تنبيه عشان واحد ثاني يمسكه','إيه، خله لغيري',()=>rdySet(k,'free'))}
+  else if(t.id==='samCopy'){const u=S.samUrl,sp=t.querySelector('span');if(!u){mToast('ما لقيت رابط الشيت للحين، افتحه من إيميل سامر');return}const done=()=>{t.classList.add('ok');sp.textContent='انتسخ الرابط';buzz(10);setTimeout(()=>{t.classList.remove('ok');sp.textContent='انسخ رابط الشيت'},1800)};try{navigator.clipboard.writeText(u).then(done,()=>{fallbackCopy(u);done()})}catch(e){fallbackCopy(u);done()}}
   else if(t.id==='samGo'){const m=S.sam,a0=achGot(S.me);m.by=S.me;m.doneAt=Date.now();const SL=S.samList||[],ats=(m.ids||[]).map(i=>{const x=SL.find(z=>z.id===i);return (x&&x.at)||m.at});(m.ids||[]).forEach((i,j)=>{S.samLocal=S.samLocal||{};S.samLocal[i]={by:S.me,at:ats[j],done:m.doneAt}});send('sam',{ids:m.ids||[],at:m.at});m.ids=[];(ats.length?ats:[m.at]).forEach(a=>{if(a)(S.fastT[S.me]=S.fastT[S.me]||[]).push(m.doneAt-a)});addXP(SAMX,t);setTimeout(()=>achCheck(true),900);buzz(15);taskHead(false,reduce?0:860);renderProfile(EM.find(e=>e.id===S.me))}
   else if(t.id==='samDemo'){const m=S.sam;if(!m.at){m.at=Date.now();m.n=14;m.by=null;chime(false);buzz([20,60,20])}else{m.at=null;m.by=null;m.doneAt=null}taskHead(false)}
   else if(t.id==='lvGo')$('lvup').hidden=true;
