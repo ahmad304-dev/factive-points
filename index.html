@@ -805,10 +805,14 @@ a.tl3{text-decoration:none;-webkit-tap-highlight-color:transparent}.tl3:active{t
 .ttlw .ttsum{font-size:13.5px;color:var(--sub);margin-top:-4px}.ttlw .ttsum b{color:var(--ink)}
 .ttg{display:grid;grid-template-columns:1fr;gap:10px}
 .tgg{display:grid;grid-template-columns:1fr;gap:10px}@media(min-width:620px){.tgg{grid-template-columns:1fr 1fr}}
-.tgp{padding:12px 14px;border-radius:16px;background:var(--bg);border:1px solid var(--line)}.tgp.me{border-color:#E2B23F;background:linear-gradient(180deg,#FFF8E4,#FCFAF6 70%);box-shadow:0 0 0 1px #E2B23F inset}
-.tgh{display:flex;align-items:center;gap:10px;padding-bottom:8px}.tgh b{font-size:15.5px}.tgc{margin-inline-start:auto;font-size:12px;font-weight:800;padding:3px 10px;border-radius:999px;background:linear-gradient(135deg,#F7DA7E,#E2B23F);color:#3B2C12;white-space:nowrap}
+.tgp{padding:12px 12px;border-radius:16px;background:var(--bg);border:1px solid var(--line)}.tgp.me{border-color:#E2B23F;background:linear-gradient(180deg,#FFF8E4,#FCFAF6 70%);box-shadow:0 0 0 1px #E2B23F inset}
+.tgh{display:flex;align-items:center;gap:10px;padding-bottom:10px}.tgh b{font-size:15.5px}.tgc{margin-inline-start:auto;font-size:12px;font-weight:800;padding:3px 10px;border-radius:999px;background:linear-gradient(135deg,#F7DA7E,#E2B23F);color:#3B2C12;white-space:nowrap}
 .tgr{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line)}.tgi{width:30px;height:30px;flex:none;border-radius:10px;background:linear-gradient(135deg,#F7DA7E,#E2B23F);color:#3B2C12;display:flex;align-items:center;justify-content:center}
 .tgr{align-items:flex-start}.tgr div{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px;line-height:1.45}.tgt{margin:0;display:flex;align-items:baseline;justify-content:space-between;gap:8px}.tgr b{font-size:14.5px}.tgr small{font-size:12px;color:var(--sub)}.tgr strong{font-size:12.5px;white-space:nowrap;color:#8A6A1E}
+.tgl{display:flex;flex-wrap:wrap;gap:6px}
+.tgch{display:flex;align-items:center;gap:5px;min-height:34px;padding:4px 6px 4px 10px;max-width:100%;border-radius:12px;background:#fff;border:1px solid #EAD9A8;color:var(--ink);font:inherit;text-align:right;cursor:pointer;-webkit-tap-highlight-color:transparent}.tgch.cl{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc) inset}
+.tgch .tgi{width:24px;height:24px;border-radius:8px}.tgch b{font-size:12.5px;line-height:1.3;white-space:nowrap}.tgch em{font-style:normal;font-size:11.5px;font-weight:800;min-width:20px;height:20px;padding:0 5px;border-radius:999px;background:#F6EEDC;color:#8A6A1E;display:flex;align-items:center;justify-content:center}
+.tghint{font-size:12.5px;color:var(--sub);line-height:1.6;margin-top:-4px}#rarePop .tpl{font-size:12.5px;color:#E8E0CF;line-height:1.6}#rarePop .tpl b{color:#F7DA7E}
 .tgn{font-size:13px;line-height:1.7;color:var(--sub);padding:10px 12px;border-radius:12px;background:var(--bg);border:1px dashed var(--line)}@media(min-width:620px){.ttg{grid-template-columns:1fr 1fr}}
 .ttk{display:flex;flex-direction:column;gap:10px;padding:14px;border-radius:16px;background:var(--bg);border:1px solid var(--line)}
 .ttk.me{border-color:#E2B23F;background:linear-gradient(180deg,#FFF8E4,#FCFAF6 70%);box-shadow:0 0 0 1px #E2B23F inset}
@@ -1297,6 +1301,13 @@ function ttlPop(el){const id=el.dataset.ttl,e=EM.find(x=>x.id===id),L=ttlsOf(id)
   p.innerHTML=`<div class="tpp"><small>${L.length===1?'لقب':L.length===2?'لقبين':L.length+' ألقاب'} ${id===S.me?'عندك':'عند '+esc(short(e))}</small>${L.map(t=>`<div class="tpr"><span class="tpi">${ic(t.ic,15,1.9)}</span><div><b>${t.n}</b><span>${t.d}: ${t.u(H[t.k].h.n)}</span></div></div>`).join('')}</div>`;
   p.hidden=false;const r=el.getBoundingClientRect(),w=Math.min(290,innerWidth-24);p.style.width=w+'px';
   p.style.left=Math.max(12,Math.min(innerWidth-w-12,r.left+r.width/2-w/2))+'px';const h=p.offsetHeight;let y=r.top-h-10;if(y<8)y=r.bottom+10;p.style.top=y+'px';S.rpEl=el}
+function ttkPop(el){const t=TT.find(x=>x.k===el.dataset.ttk);if(!t)return;const H=ttlHold(),x=H[t.k],h=x.h,me=S.me,nm=id=>{const e=EM.find(y=>y.id===id);return e?(id===me?'أنت':esc(short(e))):''};let p=$('rarePop');
+  if(!p){p=document.createElement('div');p.id='rarePop';p.setAttribute('role','tooltip');document.body.appendChild(p)}
+  const my=EM.some(e=>e.id===me)?((ttlStats()[me]||{})[t.k]||{n:0}):null;
+  const lines=[h?`صاحب اللقب: <b>${nm(h.id)}</b> (${t.u(h.n)})`:'محد أخذه للحين',x.ru?`اللي بعده: ${nm(x.ru.id)} (${x.ru.n})${x.ru.id===me?`، باقي لك ${t.u(h.n+1-x.ru.n)} وتخطفه`:''}`:'',my&&h&&h.id!==me&&(!x.ru||x.ru.id!==me)?`أنت: ${my.n}، باقي لك ${t.u(h.n+1-my.n)} وتخطفه`:''].filter(Boolean);
+  p.innerHTML=`<div class="tpp"><div class="tpr"><span class="tpi">${ic(t.ic,15,1.9)}</span><div><b>${t.n}</b><span>${t.d}</span></div></div>${lines.map(l=>`<span class="tpl">${l}</span>`).join('')}</div>`;
+  p.hidden=false;const r=el.getBoundingClientRect(),w=Math.min(290,innerWidth-24);p.style.width=w+'px';
+  p.style.left=Math.max(12,Math.min(innerWidth-w-12,r.left+r.width/2-w/2))+'px';const hh=p.offsetHeight;let y=r.top-hh-10;if(y<8)y=r.bottom+10;p.style.top=y+'px';S.rpEl=el}
 // نرسل للسيرفر أي لقب تغيّر صاحبه (أو لقب جديد ما له صاحب)
 function ttlSync(){if(!LIVE||!TOKEN||!S.allCloses||!S.state||!S.me||S.ttlOff)return;const st=S.state.ttl||{},H=ttlHold(),m=ttlStats(),list=[];S.ttlSent=S.ttlSent||{};
   TT.forEach(t=>{const x=H[t.k],s=st[t.k];if(!x.h||(s&&s.id===x.h.id))return;const key=t.k+'|'+x.h.id+'|'+x.h.n;if(S.ttlSent[key])return;S.ttlSent[key]=1;
@@ -1325,10 +1336,10 @@ function renderTtl(meId){const box=$('ttlB');if(!box)return;let H;try{H=ttlHold(
   const G=EM.map(e=>({e,L:TT.filter(t=>H[t.k].h&&H[t.k].h.id===e.id)})).filter(g=>g.L.length).sort((a,b)=>b.L.length-a.L.length||(a.e.id===meId?-1:b.e.id===meId?1:0));
   const free=TT.filter(t=>!H[t.k].h),mine=meId?TT.filter(t=>H[t.k].h&&H[t.k].h.id===meId).length:0;
   let near=null;if(meId)TT.forEach(t=>{const h=H[t.k].h;if(!h||h.id===meId)return;const my=(st[meId]||{})[t.k]||{n:0},left=h.n+1-my.n;if(!near||left<near.left)near={t,left}});
-  const row=t=>{const x=H[t.k],h=x.h,ru=x.ru;const sub=t.d+(ru&&ru.id===meId?` · أنت اللي بعده، باقي لك ${t.u(h.n+1-ru.n)}`:'');
-    return `<div class="tgr"><span class="tgi">${ic(t.ic,15,1.9)}</span><div><p class="tgt"><b>${t.n}</b><strong>${t.u(h.n)}</strong></p><small>${sub}</small></div></div>`};
+  const row=t=>{const h=H[t.k].h,ru=H[t.k].ru,close=ru&&ru.id===meId;
+    return `<button type="button" class="tgch${close?' cl':''}" data-ttk="${t.k}" aria-label="${t.n}: ${t.u(h.n)}. اضغط تشوف الشرح"><b>${t.n}</b><em>${h.n}</em></button>`};
   box.innerHTML=`<div class="panel cream ttlw"><div class="ph"><span class="phi">${ic(TTI.crown,18,1.8)}</span><div><h2 class="h">الألقاب</h2><p class="eyebrow" style="margin:4px 0 0;font-size:13.5px;line-height:1.6">كل لقب عند شخص واحد بس: صاحب أعلى رقم. اللي يتعداه ياخذ اللقب منه و<bdi dir="ltr">+${TTX}</bdi> خبرة. الاشتراك ينحسب بالألقاب للي سجّله (إلا «اليد الخفية» للمساهمين)</p></div></div>
-  ${meId?`<div class="ttsum">${mine?`عندك <b>${cntT(mine)}</b> من ${TT.length}`:'ما عندك لقب للحين'}${near?` · أقرب لقب لك: <b>«${near.t.n}»</b>، باقي لك ${near.t.u(near.left)}`:''}</div>`:''}
+  ${meId?`<div class="ttsum">${mine?`عندك <b>${cntT(mine)}</b> من ${TT.length}`:'ما عندك لقب للحين'}${near?` · أقرب لقب لك: <b>«${near.t.n}»</b>، باقي لك ${near.t.u(near.left)}`:''}</div>`:''}<div class="tghint">الرقم جنب كل لقب هو رقم صاحبه${meId?"، والإطار البرتقالي يعني أنت اللي بعد صاحب اللقب":""}. اضغط على أي لقب تشوف شرحه ومين اللي بعده</div>
   <div class="tgg">${G.map(g=>`<div class="tgp${g.e.id===meId?' me':''}"><div class="tgh">${av(g.e.id)}<b>${g.e.id===meId?'أنت':esc(g.e.name)}</b><span class="tgc">${cntT(g.L.length)}</span></div><div class="tgl">${g.L.map(row).join('')}</div></div>`).join('')}</div>
   ${free.length?`<div class="tgn">ألقاب محد أخذها للحين (أول واحد يسويها ياخذها): ${free.map(t=>'«'+t.n+'»').join('، ')}</div>`:''}</div>`}
 
@@ -1479,7 +1490,7 @@ function achReveal(list,done,took){took=took||list.map(a=>a.k);if(!list||!list.l
   R.onclick=ev=>{if(ev.target.closest('.arGo')||ev.target===R||ev.target.closest('.arIn')){clearTimeout(tm);next()}};
   show()}
 function rareHide(){const p=$('rarePop');if(p)p.hidden=true;S.rpEl=null}
-document.addEventListener('click',ev=>{const tl=ev.target.closest('[data-ttl]');if(tl){ev.stopPropagation();ev.preventDefault();ttlPop(tl);return}const el=ev.target.closest('[data-rare]');if(el){ev.stopPropagation();ev.preventDefault();rarePop(el);return}if(!ev.target.closest('#rarePop'))rareHide()},true);
+document.addEventListener('click',ev=>{const tk=ev.target.closest('[data-ttk]');if(tk){ev.stopPropagation();ev.preventDefault();ttkPop(tk);return}const tl=ev.target.closest('[data-ttl]');if(tl){ev.stopPropagation();ev.preventDefault();ttlPop(tl);return}const el=ev.target.closest('[data-rare]');if(el){ev.stopPropagation();ev.preventDefault();rarePop(el);return}if(!ev.target.closest('#rarePop'))rareHide()},true);
 document.addEventListener('pointerover',ev=>{if(ev.pointerType!=='mouse')return;const el=ev.target.closest('[data-rare]');if(el)rarePop(el)});
 document.addEventListener('pointerout',ev=>{if(ev.pointerType!=='mouse')return;const el=ev.target.closest('[data-rare]');if(el&&!el.contains(ev.relatedTarget))rareHide()});
 document.addEventListener('keydown',ev=>{if(ev.key==='Escape'){rareHide();return}const tl=ev.target.closest&&ev.target.closest('[data-ttl]');if(tl&&(ev.key==='Enter'||ev.key===' ')){ev.preventDefault();ev.stopPropagation();ttlPop(tl);return}const el=ev.target.closest&&ev.target.closest('[data-rare]');if(el&&(ev.key==='Enter'||ev.key===' ')){ev.preventDefault();ev.stopPropagation();rarePop(el)}},true);
