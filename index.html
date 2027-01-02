@@ -1013,7 +1013,9 @@ const LV=RKX.flatMap((a,r)=>a.map((v,k)=>[v,RK[r],r,k+1])),LEG0=LV.findIndex(l=>
 const stars=n=>'★'.repeat(n),lvName=k=>LV[k][1]+' '+stars(LV[k][3]);
 const atT=(h,m)=>{const d=new Date();d.setHours(h,m,0,0);return d.getTime()};
 const LIFE={ali:{m3:34,m6:9,m12:4,vvip:0,s:6,streak:3,perfect:2,full:6,fast:0,tid:1},abbas:{m3:28,m6:12,m12:2,vvip:2,s:2,streak:5,perfect:4,full:11,fast:1,tid:1},abdullah:{m3:19,m6:7,m12:6,vvip:0,s:9,streak:2,perfect:1,full:9,fast:0,tid:0},halabi:{m3:11,m6:2,m12:0,vvip:5,s:1,streak:1,perfect:0,full:2,fast:0,tid:1}};
-let GT=[17,25,39]; // أهداف الفريق: الحد الأدنى، التارقت، المثالي (تنقرا من ملف النقاط)
+let GT=[12,23,28]; // أهداف الفريق: الحد الأدنى، التارقت، المثالي (تنقرا من ملف النقاط)
+// من يناير 2027: الحد الأدنى = الهدف 1، التارقت = الهدف 3، المثالي = الهدف 4 بملف النقاط
+const gtOf=g=>g.length>=4?[g[0],g[2],g[3]]:[g[0],g[1],g[g.length-1]];
 const GP=()=>GT.map(v=>Math.ceil(v/4));
 const API='https://script.google.com/macros/s/AKfycbyjMv5_OYIu8ppe1rm5f6DA495LZfhwjdI-6CwP0uAADZHEX3W-X2bgdkNOP4RFatki/exec';
 const LIVE=!!API,TKK='factive-points-tk';let TOKEN=null;try{TOKEN=localStorage.getItem(TKK)}catch(e){}
@@ -2390,6 +2392,9 @@ function renderVRdy(per,cur){const box=$('dRdy');if(!box)return;const ks=new Set
 // ===== «شنو الجديد»: يطلع مرة وحدة بكل جهاز أول ما يفتح الأداة بعد كل تحديث =====
 // كل تحديث جديد: أضفه فوق القائمة (الأحدث أول). f: all للكل · emp للموظفين · adm لصفحة الإدارة
 const WN=[
+  {v:'2027-01-02b',d:'2 يناير',items:[
+    {ic:'target',t:'أهداف الفريق الجديدة',s:'مع بداية يناير تغيّرت أهداف الفريق بملف النقاط. الحين الحد الأدنى هو الهدف الأول، والتارقت هو الهدف الثالث، والتارقت المثالي هو الهدف الرابع. الأرقام تشوفها تحت نقاط الفريق بالصفحة الرئيسية.',f:'all'}
+  ]},
   {v:'2027-01-02',d:'2 يناير',items:[
     {ic:'check',t:'إيميل سامر: زر مِرسال وزر رابط الشيت',s:'بطاقة «وصل إيميل سامر» صار فيها زرين: «افتح مِرسال» يفتحه على طول، و«انسخ رابط الشيت» ينسخ الرابط الثابت. إذا مِرسال عندك فيه الرابط من قبل، افتحه واضغط «تحديث» بس.',f:'emp'}
   ]},
@@ -2530,7 +2535,7 @@ function hydrate(r,full){
     r.emps.forEach(x=>{const o=old[x.id]||{};EM.push(Object.assign({},o,{id:x.id,name:x.name,shift:x.shift||o.shift||'',h:x.h,c:x.c||o.c||'#F26A1B',manager:!!x.manager,prev:o.prev||[],last:o.last||0}));
       if(S.xp[x.id]==null)S.xp[x.id]=0;if(S.xpT[x.id]==null)S.xpT[x.id]=0;if(!S.done[x.id])S.done[x.id]={};if(!LIFE[x.id])LIFE[x.id]=ZL()})}
   if(r.pk)r.pk.forEach(p=>{const k=pkg(p.id);if(k&&p.pts)k.pts=p.pts});
-  if(r.goals&&r.goals.length>=2){const g=r.goals;GT=[g[0],g[1],g[g.length-1]]}
+  if(r.goals&&r.goals.length>=2)GT=gtOf(r.goals);
   if(r.team!==undefined)S.teamFile=r.team;
   if(r.vapid)S.vapid=r.vapid;
   if(r.teamDays)S.teamDays=r.teamDays;
